@@ -1,0 +1,81 @@
+HTTrack3.49-2+htsswf+htsjava launched on Wed, 03 Dec 2025 22:32:28 at https://web.archive.org/web/20250728055610/https://wiki.videolan.org/ +*.png +*.gif +*.jpg +*.jpeg +*.css +*.js -ad.doubleclick.net/* -mime:application/foobar
+(winhttrack -qwr2C2%Ps2u1%s%uN0%I0p3DaK0H0%kf2A25000%f#f -F "Mozilla/4.5 (compatible; HTTrack 3.0x; Windows 98)" -%F "<!-- Mirrored from %s%s by HTTrack Website Copier/3.x [XR&CO'2014], %s -->" -%l "en, *" https://web.archive.org/web/20250728055610/https://wiki.videolan.org/ -O1 "D:\work\vlc\vlc-wiki\vlc-wiki" +*.png +*.gif +*.jpg +*.jpeg +*.css +*.js -ad.doubleclick.net/* -mime:application/foobar )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VideoLAN/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VideoLAN/ to https://web.archive.org/web/20250726132900/https://wiki.videolan.org/VideoLAN/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VLC_media_player/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VLC_media_player/ to https://web.archive.org/web/20250726132938/https://wiki.videolan.org/VLC_media_player/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Documentation:Documentation/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Documentation:Documentation/ to https://web.archive.org/web/20250726132906/https://wiki.videolan.org/Documentation:Documentation/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VSG:Main/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VSG:Main/ to https://web.archive.org/web/20250726132934/https://wiki.videolan.org/VSG:Main/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Knowledge_Base/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Knowledge_Base/ to https://web.archive.org/web/20250726132942/https://wiki.videolan.org/Knowledge_Base/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Frequently_Asked_Questions/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Frequently_Asked_Questions/ to https://web.archive.org/web/20250726132941/https://wiki.videolan.org/Frequently_Asked_Questions/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Report_Bugs/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Report_Bugs/ to https://web.archive.org/web/20250726132941/https://wiki.videolan.org/Report_Bugs/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Help_VideoLAN/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Help_VideoLAN/ to https://web.archive.org/web/20250726132849/https://wiki.videolan.org/Help_VideoLAN/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Category:Building/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Category:Building/ to https://web.archive.org/web/20250328112458/https://wiki.videolan.org/Category:Building/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Developers_Corner/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Developers_Corner/ to https://web.archive.org/web/20250804191259/https://wiki.videolan.org/Developers_Corner
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Control_VLC_instance/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Control_VLC_instance/ to https://web.archive.org/web/20250726132941/https://wiki.videolan.org/Control_VLC_instance/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/LibVLC/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/LibVLC/ to https://web.archive.org/web/20250724194746/https://wiki.videolan.org/LibVLC
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/X264/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/X264/ to https://web.archive.org/web/20250213042214/https://wiki.videolan.org/X264/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VideoLAN_Team/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VideoLAN_Team/ to https://web.archive.org/web/20250726132911/https://wiki.videolan.org/VideoLAN_Team/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Contribute/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Contribute/ to https://web.archive.org/web/20250213111655/https://wiki.videolan.org/Contribute
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Open_source/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Open_source/ to https://web.archive.org/web/20250704102841/https://wiki.videolan.org/Open_source/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Category:VideoLAN_projects/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Category:VideoLAN_projects/ to https://web.archive.org/web/20250726132928/https://wiki.videolan.org/Category:VideoLAN_projects/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Special:CreateAccount/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Special:CreateAccount/ to https://web.archive.org/web/20250407183520/https://wiki.videolan.org/Special:CreateAccount/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Report_bugs/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Report_bugs/ to https://web.archive.org/web/20250726132941/https://wiki.videolan.org/Report_Bugs/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VideoLAN_Wiki:Syntax/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VideoLAN_Wiki:Syntax/ to https://web.archive.org/web/20250726132929/https://wiki.videolan.org/VideoLAN_Wiki:Syntax/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Sandbox/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Sandbox/ to https://web.archive.org/web/20250726132854/https://wiki.videolan.org/Sandbox/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Special:Categories/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Special:Categories/ to https://web.archive.org/web/20250726132942/https://wiki.videolan.org/Special:Categories/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Category:VideoLAN_Wiki/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Category:VideoLAN_Wiki/ to https://web.archive.org/web/20250726132941/https://wiki.videolan.org/Category:VideoLAN_Wiki/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Main_Page/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Main_Page/ to https://web.archive.org/web/20250726132941/https://wiki.videolan.org/Main_Page/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Talk:Main_Page/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Talk:Main_Page/ to https://web.archive.org/web/20250726132941/https://wiki.videolan.org/Talk:Main_Page/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VLC_Developers_Corner/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VLC_Developers_Corner/ to https://web.archive.org/web/20250726132856/https://wiki.videolan.org/VLC_Developers_Corner/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Category:X264/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Category:X264/ to https://web.archive.org/web/20250726132916/https://wiki.videolan.org/Category:X264/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Special:RecentChanges/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Special:RecentChanges/ to https://web.archive.org/web/20250726132948/https://wiki.videolan.org/Special:RecentChanges/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VideoLAN_Wiki:Rules/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VideoLAN_Wiki:Rules/ to https://web.archive.org/web/20250726133009/https://wiki.videolan.org/VideoLAN_Wiki:Rules/
+22:36:11	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Special:WhatLinksHere/Main_Page/
+22:36:11	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Special:WhatLinksHere/Main_Page/ to https://web.archive.org/web/20250726132941/https://wiki.videolan.org/Special:WhatLinksHere/Main_Page/
+22:36:12	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Special:RecentChangesLinked/Main_Page/
+22:36:12	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Special:RecentChangesLinked/Main_Page/ to https://web.archive.org/web/20250726132941/https://wiki.videolan.org/Special:RecentChangesLinked/Main_Page/
+22:36:12	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Special:SpecialPages/
+22:36:12	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/Special:SpecialPages/ to https://web.archive.org/web/20250726132908/https://wiki.videolan.org/Special:SpecialPages/
+22:36:12	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VideoLAN_Wiki:Privacy_policy/
+22:36:12	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VideoLAN_Wiki:Privacy_policy/ to https://web.archive.org/web/20250726132940/https://wiki.videolan.org/VideoLAN_Wiki:Privacy_policy/
+22:36:12	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VideoLAN_Wiki:About/
+22:36:12	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VideoLAN_Wiki:About/ to https://web.archive.org/web/20250726132930/https://wiki.videolan.org/VideoLAN_Wiki:About/
+22:36:12	Warning: 	FOUND for https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VideoLAN_Wiki:General_disclaimer/
+22:36:12	Warning: 	File has moved from https://web.archive.org/web/20250728055610/https://wiki.videolan.org/VideoLAN_Wiki:General_disclaimer/ to https://web.archive.org/web/20250726133037/https://wiki.videolan.org/VideoLAN_Wiki:General_disclaimer/
+
+HTTrack Website Copier/3.49-2 mirror complete in 3 minutes 44 seconds : 45 links scanned, 9 files written (645838 bytes overall) [291614 bytes received at 1301 bytes/sec], 575994 bytes transferred using HTTP compression in 6 files, ratio 29%, 3.5 requests per connection
+(No errors, 70 warnings, 0 messages)

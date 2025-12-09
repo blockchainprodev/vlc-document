@@ -1,0 +1,1454 @@
+<!DOCTYPE html><html lang="en">
+<!-- Mirrored from docs.rs/mediasoup/latest/src/mediasoup/router/data_consumer.rs.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 05 Dec 2025 01:52:17 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `src/router/data_consumer.rs`."><title>data_consumer.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="/-/rustdoc.static/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../../-/rustdoc.static/normalize-9960930a.css"><link rel="stylesheet" href="../../../../../-/static/vendored0cad.css?0-6-0-42f000b7-2025-12-03" media="all" /><link rel="stylesheet" href="../../../../../-/rustdoc.static/rustdoc-7dc20aaa.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="/-/rustdoc.static/" data-current-crate="mediasoup" data-themes="" data-resource-suffix="-20250825-1.91.0-nightly-54c581243" data-rustdoc-version="1.91.0-nightly (54c581243 2025-08-25)" data-channel="nightly" data-search-js="search-5fc2c5c0.js" data-stringdex-js="stringdex-0e748618.js" data-settings-js="settings-c38705f0.js" ><script src="../../../../../-/rustdoc.static/storage-e2aeef58.js"></script><script defer src="../../../../../-/rustdoc.static/src-script-813739b1.js"></script><script defer src="../../../src-files-20250825-1.91.0-nightly-54c581243.js"></script><script defer src="../../../../../-/rustdoc.static/main-17c00ba7.js"></script><noscript><link rel="stylesheet" href="../../../../../-/rustdoc.static/noscript-32bb7600.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../../-/rustdoc.static/favicon-32x32-6580c154.png"><link rel="icon" type="image/svg+xml" href="https://docs.rs/-/rustdoc.static/favicon-044be391.svg"><link rel="stylesheet" href="../../../../../-/static/rustdoc-2025-08-200cad.css?0-6-0-42f000b7-2025-12-03" media="all" /><link rel="stylesheet" href="../../../../../-/static/font-awesome0cad.css?0-6-0-42f000b7-2025-12-03" media="all" />
+
+        <link rel="search" href="https://docs.rs/-/static/opensearch.xml" type="application/opensearchdescription+xml" title="Docs.rs" />
+
+        <script type="text/javascript">(function() {
+    function applyTheme(theme) {
+        if (theme) {
+            document.documentElement.dataset.docsRsTheme = theme;
+        }
+    }
+
+    window.addEventListener("storage", ev => {
+        if (ev.key === "rustdoc-theme") {
+            applyTheme(ev.newValue);
+        }
+    });
+
+    // see ./storage-change-detection.html for details
+    window.addEventListener("message", ev => {
+        if (ev.data && ev.data.storage && ev.data.storage.key === "rustdoc-theme") {
+            applyTheme(ev.data.storage.value);
+        }
+    });
+
+    applyTheme(window.localStorage.getItem("rustdoc-theme"));
+})();</script></head><body class="rustdoc-page">
+<div class="nav-container">
+    <div class="container">
+        <div class="pure-menu pure-menu-horizontal" role="navigation" aria-label="Main navigation">
+            <form action="https://docs.rs/releases/search"
+                  method="GET"
+                  id="nav-search-form"
+                  class="landing-search-form-nav  ">
+
+                
+                <a href="https://docs.rs/" class="pure-menu-heading pure-menu-link docsrs-logo" aria-label="Docs.rs">
+                    <span title="Docs.rs"><span class="fa fa-solid fa-cubes " aria-hidden="true"></span></span>
+                    <span class="title">Docs.rs</span>
+                </a><ul class="pure-menu-list">
+    <script id="crate-metadata" type="application/json">
+        
+        {
+            "name": "mediasoup",
+            "version": "0.20.0"
+        }
+    </script><li class="pure-menu-item pure-menu-has-children">
+            <a href="#" class="pure-menu-link crate-name" title="Cutting Edge WebRTC Video Conferencing in Rust">
+                <span class="fa fa-solid fa-cube " aria-hidden="true"></span>
+                <span class="title">mediasoup-0.20.0</span>
+            </a><div class="pure-menu-children package-details-menu">
+                
+                <ul class="pure-menu-list menu-item-divided">
+                    <li class="pure-menu-heading" id="crate-title">
+                        mediasoup 0.20.0
+                        <span id="clipboard" class="svg-clipboard" title="Copy crate name and version information"></span>
+                    </li><li class="pure-menu-item">
+                        <a href="../../../../0.20.0/src/mediasoup/router/data_consumer.rs.html" class="pure-menu-link description" id="permalink" title="Get a link to this specific version"><span class="fa fa-solid fa-link " aria-hidden="true"></span> Permalink
+                        </a>
+                    </li><li class="pure-menu-item">
+                        <a href="https://docs.rs/crate/mediasoup/latest" class="pure-menu-link description" title="See mediasoup in docs.rs">
+                            <span class="fa fa-solid fa-cube " aria-hidden="true"></span> Docs.rs crate page
+                        </a>
+                    </li><li class="pure-menu-item">
+                            <span class="pure-menu-link description"><span class="fa fa-solid fa-scale-unbalanced-flip " aria-hidden="true"></span>
+                            <a href="https://spdx.org/licenses/ISC" class="pure-menu-sublink">ISC</a></span>
+                        </li></ul>
+
+                <div class="pure-g menu-item-divided">
+                    <div class="pure-u-1-2 right-border">
+                        <ul class="pure-menu-list">
+                            <li class="pure-menu-heading">Links</li>
+
+                            <li class="pure-menu-item">
+                                    <a href="https://github.com/versatica/mediasoup" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-code-branch " aria-hidden="true"></span> Repository
+                                    </a>
+                                </li><li class="pure-menu-item">
+                                <a href="https://crates.io/crates/mediasoup" class="pure-menu-link" title="See mediasoup in crates.io">
+                                    <span class="fa fa-solid fa-cube " aria-hidden="true"></span> crates.io
+                                </a>
+                            </li>
+
+                            
+                            <li class="pure-menu-item">
+                                <a href="https://docs.rs/crate/mediasoup/latest/source/" title="Browse source of mediasoup-0.20.0" class="pure-menu-link">
+                                    <span class="fa fa-solid fa-folder-open " aria-hidden="true"></span> Source
+                                </a>
+                            </li>
+                        </ul>
+                    </div><div class="pure-u-1-2">
+                        <ul class="pure-menu-list" id="topbar-owners">
+                            <li class="pure-menu-heading">Owners</li><li class="pure-menu-item">
+                                    <a href="https://crates.io/users/nazar-pc" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-user " aria-hidden="true"></span> nazar-pc
+                                    </a>
+                                </li><li class="pure-menu-item">
+                                    <a href="https://crates.io/users/jmillan" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-user " aria-hidden="true"></span> jmillan
+                                    </a>
+                                </li><li class="pure-menu-item">
+                                    <a href="https://crates.io/users/ibc" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-user " aria-hidden="true"></span> ibc
+                                    </a>
+                                </li></ul>
+                    </div>
+                </div>
+
+                <div class="pure-g menu-item-divided">
+                    <div class="pure-u-1-2 right-border">
+                        <ul class="pure-menu-list">
+                            <li class="pure-menu-heading">Dependencies</li>
+
+                            
+                            <li class="pure-menu-item">
+                                <div class="pure-menu pure-menu-scrollable sub-menu" tabindex="-1">
+                                    <ul class="pure-menu-list">
+                                        <li class="pure-menu-item"><a href="https://docs.rs/async-channel/^1.7.1/" class="pure-menu-link">
+                async-channel ^1.7.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-executor/^1.4.1/" class="pure-menu-link">
+                async-executor ^1.4.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-lock/^2.6.0/" class="pure-menu-link">
+                async-lock ^2.6.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-oneshot/^0.5.0/" class="pure-menu-link">
+                async-oneshot ^0.5.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-trait/^0.1.58/" class="pure-menu-link">
+                async-trait ^0.1.58
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/atomic-take/^1.0.0/" class="pure-menu-link">
+                atomic-take ^1.0.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/event-listener-primitives/^2.0.1/" class="pure-menu-link">
+                event-listener-primitives ^2.0.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/fastrand/^1.8.0/" class="pure-menu-link">
+                fastrand ^1.8.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/futures-lite/^1.12.0/" class="pure-menu-link">
+                futures-lite ^1.12.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/h264-profile-level-id/^0.2.0/" class="pure-menu-link">
+                h264-profile-level-id ^0.2.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/hash_hasher/^2.0.3/" class="pure-menu-link">
+                hash_hasher ^2.0.3
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/log/^0.4.17/" class="pure-menu-link">
+                log ^0.4.17
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/lru/^0.8.1/" class="pure-menu-link">
+                lru ^0.8.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/mediasoup-sys/^0.10.0/" class="pure-menu-link">
+                mediasoup-sys ^0.10.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/mediasoup-types/^0.2.1/" class="pure-menu-link">
+                mediasoup-types ^0.2.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/nohash-hasher/^0.2.0/" class="pure-menu-link">
+                nohash-hasher ^0.2.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/once_cell/^1.16.0/" class="pure-menu-link">
+                once_cell ^1.16.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/parking_lot/^0.12.1/" class="pure-menu-link">
+                parking_lot ^0.12.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/planus/^0.4.0/" class="pure-menu-link">
+                planus ^0.4.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/regex/^1.6.0/" class="pure-menu-link">
+                regex ^1.6.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/serde/^1.0.190/" class="pure-menu-link">
+                serde ^1.0.190
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/serde_json/^1.0.87/" class="pure-menu-link">
+                serde_json ^1.0.87
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/serde_repr/^0.1.9/" class="pure-menu-link">
+                serde_repr ^0.1.9
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/thiserror/^1.0.37/" class="pure-menu-link">
+                thiserror ^1.0.37
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/uuid/^1.2.1/" class="pure-menu-link">
+                uuid ^1.2.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/actix/^0.13.0/" class="pure-menu-link">
+                actix ^0.13.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/actix-web/^4.2.1/" class="pure-menu-link">
+                actix-web ^4.2.1
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/actix-web-actors/^4.1.0/" class="pure-menu-link">
+                actix-web-actors ^4.1.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-io/^1.10.0/" class="pure-menu-link">
+                async-io ^1.10.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/criterion/^0.4.0/" class="pure-menu-link">
+                criterion ^0.4.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/env_logger/^0.9.1/" class="pure-menu-link">
+                env_logger ^0.9.1
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/portpicker/^0.1.1/" class="pure-menu-link">
+                portpicker ^0.1.1
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pure-u-1-2">
+                        <ul class="pure-menu-list">
+                            <li class="pure-menu-heading">Versions</li>
+
+                            <li class="pure-menu-item">
+                                <div class="pure-menu pure-menu-scrollable sub-menu" id="releases-list" tabindex="-1" data-url="/crate/mediasoup/latest/menus/releases/src/mediasoup/router/data_consumer.rs.html">
+                                    <span class="rotate"><span class="fa fa-solid fa-spinner " aria-hidden="true"></span></span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                    
+                    
+                    <div class="pure-g">
+                        <div class="pure-u-1">
+                            <ul class="pure-menu-list">
+                                <li>
+                                    <a href="https://docs.rs/crate/mediasoup/latest" class="pure-menu-link">
+                                        <b>100%</b>
+                                        of the crate is documented
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div></div>
+        </li><li class="pure-menu-item pure-menu-has-children">
+                <a href="#" class="pure-menu-link" aria-label="Platform">
+                    <span class="fa fa-solid fa-gears " aria-hidden="true"></span>
+                    <span class="title">Platform</span>
+                </a>
+
+                
+                <ul class="pure-menu-children" id="platforms" data-url="/crate/mediasoup/latest/menus/platforms/src/mediasoup/router/data_consumer.rs.html"><li class="pure-menu-item">
+            <a href="https://docs.rs/crate/mediasoup/latest/target-redirect/src/mediasoup/router/data_consumer.rs.html" class="pure-menu-link" data-fragment="retain" rel="nofollow">x86_64-unknown-linux-gnu</a>
+        </li></ul>
+            </li><li class="pure-menu-item">
+                <a href="https://docs.rs/crate/mediasoup/latest/features" title="Browse available feature flags of mediasoup-0.20.0" class="pure-menu-link">
+                    <span class="fa fa-solid fa-flag " aria-hidden="true"></span>
+                    <span class="title">Feature flags</span>
+                </a>
+            </li>
+        
+    
+</ul><div class="spacer"></div>
+                
+                
+
+<ul class="pure-menu-list">
+                    <li class="pure-menu-item pure-menu-has-children">
+                        <a href="#" class="pure-menu-link" aria-label="docs.rs">docs.rs</a>
+                        <ul class="pure-menu-children aligned-icons"><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about"><span class="fa fa-solid fa-circle-info " aria-hidden="true"></span> About docs.rs</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/badges"><span class="fa fa-brands fa-fonticons " aria-hidden="true"></span> Badges</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/builds"><span class="fa fa-solid fa-gears " aria-hidden="true"></span> Builds</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/metadata"><span class="fa fa-solid fa-table " aria-hidden="true"></span> Metadata</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/redirections"><span class="fa fa-solid fa-road " aria-hidden="true"></span> Shorthand URLs</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/download"><span class="fa fa-solid fa-download " aria-hidden="true"></span> Download</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/rustdoc-json"><span class="fa fa-solid fa-file-code " aria-hidden="true"></span> Rustdoc JSON</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/releases/queue"><span class="fa fa-solid fa-gears " aria-hidden="true"></span> Build queue</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://foundation.rust-lang.org/policies/privacy-policy/#docs.rs" target="_blank"><span class="fa fa-solid fa-shield-halved " aria-hidden="true"></span> Privacy policy</a></li></ul>
+                    </li>
+                </ul>
+                <ul class="pure-menu-list"><li class="pure-menu-item pure-menu-has-children">
+                        <a href="#" class="pure-menu-link" aria-label="Rust">Rust</a>
+                        <ul class="pure-menu-children">
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://www.rust-lang.org/" target="_blank">Rust website</a></li>
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/book/" target="_blank">The Book</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/std/" target="_blank">Standard Library API Reference</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/rust-by-example/" target="_blank">Rust by Example</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/cargo/guide/" target="_blank">The Cargo Guide</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/nightly/clippy" target="_blank">Clippy Documentation</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div id="search-input-nav">
+                    <label for="nav-search">
+                        <span class="fa fa-solid fa-magnifying-glass " aria-hidden="true"></span>
+                    </label>
+
+                    
+                    
+                    <input id="nav-search" name="query" type="text" aria-label="Find crate by search query" tabindex="-1"
+                        placeholder="Find crate"
+                        >
+                </div>
+            </form>
+        </div>
+    </div>
+</div><div class="rustdoc src container-rustdoc" id="rustdoc_body_wrapper" tabindex="-1"><script async src="../../../../../-/static/menu0cad.js?0-6-0-42f000b7-2025-12-03"></script>
+<script async src="../../../../../-/static/index0cad.js?0-6-0-42f000b7-2025-12-03"></script>
+
+<iframe src="https://docs.rs/-/storage-change-detection.html" width="0" height="0" style="display: none"></iframe><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content"><div class="main-heading"><h1><div class="sub-heading">mediasoup/router/</div>data_consumer.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-4"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="attr">#[cfg(test)]
+<a href=#2 id=2 data-nosnippet>2</a></span><span class="kw">mod </span>tests;
+<a href=#3 id=3 data-nosnippet>3</a>
+<a href=#4 id=4 data-nosnippet>4</a><span class="kw">use </span><span class="kw">crate</span>::data_producer::{DataProducer, DataProducerId, WeakDataProducer};
+<a href=#5 id=5 data-nosnippet>5</a><span class="kw">use </span><span class="kw">crate</span>::fbs::{FromFbs, TryFromFbs};
+<a href=#6 id=6 data-nosnippet>6</a><span class="kw">use </span><span class="kw">crate</span>::messages::{
+<a href=#7 id=7 data-nosnippet>7</a>    DataConsumerAddSubchannelRequest, DataConsumerCloseRequest, DataConsumerDumpRequest,
+<a href=#8 id=8 data-nosnippet>8</a>    DataConsumerGetBufferedAmountRequest, DataConsumerGetStatsRequest, DataConsumerPauseRequest,
+<a href=#9 id=9 data-nosnippet>9</a>    DataConsumerRemoveSubchannelRequest, DataConsumerResumeRequest, DataConsumerSendRequest,
+<a href=#10 id=10 data-nosnippet>10</a>    DataConsumerSetBufferedAmountLowThresholdRequest, DataConsumerSetSubchannelsRequest,
+<a href=#11 id=11 data-nosnippet>11</a>};
+<a href=#12 id=12 data-nosnippet>12</a><span class="kw">use </span><span class="kw">crate</span>::transport::Transport;
+<a href=#13 id=13 data-nosnippet>13</a><span class="kw">use </span><span class="kw">crate</span>::uuid_based_wrapper_type;
+<a href=#14 id=14 data-nosnippet>14</a><span class="kw">use </span><span class="kw">crate</span>::worker::{Channel, NotificationParseError, RequestError, SubscriptionHandler};
+<a href=#15 id=15 data-nosnippet>15</a><span class="kw">use </span>async_executor::Executor;
+<a href=#16 id=16 data-nosnippet>16</a><span class="kw">use </span>event_listener_primitives::{Bag, BagOnce, HandlerId};
+<a href=#17 id=17 data-nosnippet>17</a><span class="kw">use </span>log::{debug, error};
+<a href=#18 id=18 data-nosnippet>18</a><span class="kw">use </span>mediasoup_sys::fbs::{data_consumer, data_producer, notification, response};
+<a href=#19 id=19 data-nosnippet>19</a><span class="kw">use </span>mediasoup_types::data_structures::{AppData, WebRtcMessage};
+<a href=#20 id=20 data-nosnippet>20</a><span class="kw">use </span>mediasoup_types::sctp_parameters::SctpStreamParameters;
+<a href=#21 id=21 data-nosnippet>21</a><span class="kw">use </span>parking_lot::Mutex;
+<a href=#22 id=22 data-nosnippet>22</a><span class="kw">use </span>serde::{Deserialize, Serialize};
+<a href=#23 id=23 data-nosnippet>23</a><span class="kw">use </span>std::borrow::Cow;
+<a href=#24 id=24 data-nosnippet>24</a><span class="kw">use </span>std::error::Error;
+<a href=#25 id=25 data-nosnippet>25</a><span class="comment">// TODO.
+<a href=#26 id=26 data-nosnippet>26</a>// use std::borrow::Cow;
+<a href=#27 id=27 data-nosnippet>27</a></span><span class="kw">use </span>std::fmt;
+<a href=#28 id=28 data-nosnippet>28</a><span class="kw">use </span>std::fmt::Debug;
+<a href=#29 id=29 data-nosnippet>29</a><span class="kw">use </span>std::sync::atomic::{AtomicBool, Ordering};
+<a href=#30 id=30 data-nosnippet>30</a><span class="kw">use </span>std::sync::{Arc, Weak};
+<a href=#31 id=31 data-nosnippet>31</a>
+<a href=#32 id=32 data-nosnippet>32</a><span class="macro">uuid_based_wrapper_type!</span>(
+<a href=#33 id=33 data-nosnippet>33</a>    <span class="doccomment">/// [`DataConsumer`] identifier.
+<a href=#34 id=34 data-nosnippet>34</a>    </span>DataConsumerId
+<a href=#35 id=35 data-nosnippet>35</a>);
+<a href=#36 id=36 data-nosnippet>36</a>
+<a href=#37 id=37 data-nosnippet>37</a><span class="doccomment">/// [`DataConsumer`] options.
+<a href=#38 id=38 data-nosnippet>38</a></span><span class="attr">#[derive(Debug, Clone)]
+<a href=#39 id=39 data-nosnippet>39</a>#[non_exhaustive]
+<a href=#40 id=40 data-nosnippet>40</a></span><span class="kw">pub struct </span>DataConsumerOptions {
+<a href=#41 id=41 data-nosnippet>41</a>    <span class="comment">// The id of the [`DataProducer`](crate::data_producer::DataProducer) to consume.
+<a href=#42 id=42 data-nosnippet>42</a>    </span><span class="kw">pub</span>(<span class="kw">super</span>) data_producer_id: DataProducerId,
+<a href=#43 id=43 data-nosnippet>43</a>    <span class="doccomment">/// Just if consuming over SCTP.
+<a href=#44 id=44 data-nosnippet>44</a>    /// Whether data messages must be received in order. If true the messages will be sent reliably.
+<a href=#45 id=45 data-nosnippet>45</a>    /// Defaults to the value in the DataProducer if it has type `Sctp` or to true if it has type
+<a href=#46 id=46 data-nosnippet>46</a>    /// `Direct`.
+<a href=#47 id=47 data-nosnippet>47</a>    </span><span class="kw">pub</span>(<span class="kw">super</span>) ordered: <span class="prelude-ty">Option</span>&lt;bool&gt;,
+<a href=#48 id=48 data-nosnippet>48</a>    <span class="doccomment">/// Just if consuming over SCTP.
+<a href=#49 id=49 data-nosnippet>49</a>    /// When ordered is false indicates the time (in milliseconds) after which a SCTP packet will
+<a href=#50 id=50 data-nosnippet>50</a>    /// stop being retransmitted.
+<a href=#51 id=51 data-nosnippet>51</a>    /// Defaults to the value in the DataProducer if it has type `Sctp` or unset if it has type
+<a href=#52 id=52 data-nosnippet>52</a>    /// `Direct`.
+<a href=#53 id=53 data-nosnippet>53</a>    </span><span class="kw">pub</span>(<span class="kw">super</span>) max_packet_life_time: <span class="prelude-ty">Option</span>&lt;u16&gt;,
+<a href=#54 id=54 data-nosnippet>54</a>    <span class="doccomment">/// Just if consuming over SCTP.
+<a href=#55 id=55 data-nosnippet>55</a>    /// When ordered is false indicates the maximum number of times a packet will be retransmitted.
+<a href=#56 id=56 data-nosnippet>56</a>    /// Defaults to the value in the [`DataProducer`](crate::data_producer::DataProducer) if it
+<a href=#57 id=57 data-nosnippet>57</a>    /// has type `Sctp` or unset if it has type `Direct`.
+<a href=#58 id=58 data-nosnippet>58</a>    </span><span class="kw">pub</span>(<span class="kw">super</span>) max_retransmits: <span class="prelude-ty">Option</span>&lt;u16&gt;,
+<a href=#59 id=59 data-nosnippet>59</a>    <span class="doccomment">/// Whether the DataConsumer must start in paused mode. Default false.
+<a href=#60 id=60 data-nosnippet>60</a>    </span><span class="kw">pub </span>paused: bool,
+<a href=#61 id=61 data-nosnippet>61</a>    <span class="doccomment">/// Subchannels this DataConsumer initially subscribes to.
+<a href=#62 id=62 data-nosnippet>62</a>    /// Only used in case this DataConsumer receives messages from a local DataProducer
+<a href=#63 id=63 data-nosnippet>63</a>    /// that specifies subchannel(s) when calling send().
+<a href=#64 id=64 data-nosnippet>64</a>    </span><span class="kw">pub </span>subchannels: <span class="prelude-ty">Option</span>&lt;Vec&lt;u16&gt;&gt;,
+<a href=#65 id=65 data-nosnippet>65</a>    <span class="doccomment">/// Custom application data.
+<a href=#66 id=66 data-nosnippet>66</a>    </span><span class="kw">pub </span>app_data: AppData,
+<a href=#67 id=67 data-nosnippet>67</a>}
+<a href=#68 id=68 data-nosnippet>68</a>
+<a href=#69 id=69 data-nosnippet>69</a><span class="kw">impl </span>DataConsumerOptions {
+<a href=#70 id=70 data-nosnippet>70</a>    <span class="doccomment">/// Inherits parameters of corresponding
+<a href=#71 id=71 data-nosnippet>71</a>    /// [`DataProducer`](crate::data_producer::DataProducer).
+<a href=#72 id=72 data-nosnippet>72</a>    </span><span class="attr">#[must_use]
+<a href=#73 id=73 data-nosnippet>73</a>    </span><span class="kw">pub fn </span>new_sctp(data_producer_id: DataProducerId) -&gt; <span class="self">Self </span>{
+<a href=#74 id=74 data-nosnippet>74</a>        <span class="self">Self </span>{
+<a href=#75 id=75 data-nosnippet>75</a>            data_producer_id,
+<a href=#76 id=76 data-nosnippet>76</a>            ordered: <span class="prelude-val">None</span>,
+<a href=#77 id=77 data-nosnippet>77</a>            max_packet_life_time: <span class="prelude-val">None</span>,
+<a href=#78 id=78 data-nosnippet>78</a>            max_retransmits: <span class="prelude-val">None</span>,
+<a href=#79 id=79 data-nosnippet>79</a>            subchannels: <span class="prelude-val">None</span>,
+<a href=#80 id=80 data-nosnippet>80</a>            paused: <span class="bool-val">false</span>,
+<a href=#81 id=81 data-nosnippet>81</a>            app_data: AppData::default(),
+<a href=#82 id=82 data-nosnippet>82</a>        }
+<a href=#83 id=83 data-nosnippet>83</a>    }
+<a href=#84 id=84 data-nosnippet>84</a>
+<a href=#85 id=85 data-nosnippet>85</a>    <span class="doccomment">/// For [`DirectTransport`](crate::direct_transport::DirectTransport).
+<a href=#86 id=86 data-nosnippet>86</a>    </span><span class="attr">#[must_use]
+<a href=#87 id=87 data-nosnippet>87</a>    </span><span class="kw">pub fn </span>new_direct(data_producer_id: DataProducerId, subchannels: <span class="prelude-ty">Option</span>&lt;Vec&lt;u16&gt;&gt;) -&gt; <span class="self">Self </span>{
+<a href=#88 id=88 data-nosnippet>88</a>        <span class="self">Self </span>{
+<a href=#89 id=89 data-nosnippet>89</a>            data_producer_id,
+<a href=#90 id=90 data-nosnippet>90</a>            ordered: <span class="prelude-val">Some</span>(<span class="bool-val">true</span>),
+<a href=#91 id=91 data-nosnippet>91</a>            max_packet_life_time: <span class="prelude-val">None</span>,
+<a href=#92 id=92 data-nosnippet>92</a>            max_retransmits: <span class="prelude-val">None</span>,
+<a href=#93 id=93 data-nosnippet>93</a>            paused: <span class="bool-val">false</span>,
+<a href=#94 id=94 data-nosnippet>94</a>            subchannels,
+<a href=#95 id=95 data-nosnippet>95</a>            app_data: AppData::default(),
+<a href=#96 id=96 data-nosnippet>96</a>        }
+<a href=#97 id=97 data-nosnippet>97</a>    }
+<a href=#98 id=98 data-nosnippet>98</a>
+<a href=#99 id=99 data-nosnippet>99</a>    <span class="doccomment">/// Messages will be sent reliably in order.
+<a href=#100 id=100 data-nosnippet>100</a>    </span><span class="attr">#[must_use]
+<a href=#101 id=101 data-nosnippet>101</a>    </span><span class="kw">pub fn </span>new_sctp_ordered(data_producer_id: DataProducerId) -&gt; <span class="self">Self </span>{
+<a href=#102 id=102 data-nosnippet>102</a>        <span class="self">Self </span>{
+<a href=#103 id=103 data-nosnippet>103</a>            data_producer_id,
+<a href=#104 id=104 data-nosnippet>104</a>            ordered: <span class="prelude-val">Some</span>(<span class="bool-val">true</span>),
+<a href=#105 id=105 data-nosnippet>105</a>            max_packet_life_time: <span class="prelude-val">None</span>,
+<a href=#106 id=106 data-nosnippet>106</a>            max_retransmits: <span class="prelude-val">None</span>,
+<a href=#107 id=107 data-nosnippet>107</a>            paused: <span class="bool-val">false</span>,
+<a href=#108 id=108 data-nosnippet>108</a>            subchannels: <span class="prelude-val">None</span>,
+<a href=#109 id=109 data-nosnippet>109</a>            app_data: AppData::default(),
+<a href=#110 id=110 data-nosnippet>110</a>        }
+<a href=#111 id=111 data-nosnippet>111</a>    }
+<a href=#112 id=112 data-nosnippet>112</a>
+<a href=#113 id=113 data-nosnippet>113</a>    <span class="doccomment">/// Messages will be sent unreliably with time (in milliseconds) after which a SCTP packet will
+<a href=#114 id=114 data-nosnippet>114</a>    /// stop being retransmitted.
+<a href=#115 id=115 data-nosnippet>115</a>    </span><span class="attr">#[must_use]
+<a href=#116 id=116 data-nosnippet>116</a>    </span><span class="kw">pub fn </span>new_sctp_unordered_with_life_time(
+<a href=#117 id=117 data-nosnippet>117</a>        data_producer_id: DataProducerId,
+<a href=#118 id=118 data-nosnippet>118</a>        max_packet_life_time: u16,
+<a href=#119 id=119 data-nosnippet>119</a>    ) -&gt; <span class="self">Self </span>{
+<a href=#120 id=120 data-nosnippet>120</a>        <span class="self">Self </span>{
+<a href=#121 id=121 data-nosnippet>121</a>            data_producer_id,
+<a href=#122 id=122 data-nosnippet>122</a>            ordered: <span class="prelude-val">Some</span>(<span class="bool-val">false</span>),
+<a href=#123 id=123 data-nosnippet>123</a>            max_packet_life_time: <span class="prelude-val">Some</span>(max_packet_life_time),
+<a href=#124 id=124 data-nosnippet>124</a>            max_retransmits: <span class="prelude-val">None</span>,
+<a href=#125 id=125 data-nosnippet>125</a>            paused: <span class="bool-val">false</span>,
+<a href=#126 id=126 data-nosnippet>126</a>            subchannels: <span class="prelude-val">None</span>,
+<a href=#127 id=127 data-nosnippet>127</a>            app_data: AppData::default(),
+<a href=#128 id=128 data-nosnippet>128</a>        }
+<a href=#129 id=129 data-nosnippet>129</a>    }
+<a href=#130 id=130 data-nosnippet>130</a>
+<a href=#131 id=131 data-nosnippet>131</a>    <span class="doccomment">/// Messages will be sent unreliably with a limited number of retransmission attempts.
+<a href=#132 id=132 data-nosnippet>132</a>    </span><span class="attr">#[must_use]
+<a href=#133 id=133 data-nosnippet>133</a>    </span><span class="kw">pub fn </span>new_sctp_unordered_with_retransmits(
+<a href=#134 id=134 data-nosnippet>134</a>        data_producer_id: DataProducerId,
+<a href=#135 id=135 data-nosnippet>135</a>        max_retransmits: u16,
+<a href=#136 id=136 data-nosnippet>136</a>    ) -&gt; <span class="self">Self </span>{
+<a href=#137 id=137 data-nosnippet>137</a>        <span class="self">Self </span>{
+<a href=#138 id=138 data-nosnippet>138</a>            data_producer_id,
+<a href=#139 id=139 data-nosnippet>139</a>            ordered: <span class="prelude-val">Some</span>(<span class="bool-val">false</span>),
+<a href=#140 id=140 data-nosnippet>140</a>            max_packet_life_time: <span class="prelude-val">None</span>,
+<a href=#141 id=141 data-nosnippet>141</a>            max_retransmits: <span class="prelude-val">Some</span>(max_retransmits),
+<a href=#142 id=142 data-nosnippet>142</a>            paused: <span class="bool-val">false</span>,
+<a href=#143 id=143 data-nosnippet>143</a>            subchannels: <span class="prelude-val">None</span>,
+<a href=#144 id=144 data-nosnippet>144</a>            app_data: AppData::default(),
+<a href=#145 id=145 data-nosnippet>145</a>        }
+<a href=#146 id=146 data-nosnippet>146</a>    }
+<a href=#147 id=147 data-nosnippet>147</a>}
+<a href=#148 id=148 data-nosnippet>148</a>
+<a href=#149 id=149 data-nosnippet>149</a><span class="attr">#[derive(Debug, Clone, Eq, PartialEq, Deserialize, Serialize)]
+<a href=#150 id=150 data-nosnippet>150</a>#[serde(rename_all = <span class="string">"camelCase"</span>)]
+<a href=#151 id=151 data-nosnippet>151</a>#[doc(hidden)]
+<a href=#152 id=152 data-nosnippet>152</a>#[non_exhaustive]
+<a href=#153 id=153 data-nosnippet>153</a></span><span class="kw">pub struct </span>DataConsumerDump {
+<a href=#154 id=154 data-nosnippet>154</a>    <span class="kw">pub </span>id: DataConsumerId,
+<a href=#155 id=155 data-nosnippet>155</a>    <span class="kw">pub </span>data_producer_id: DataProducerId,
+<a href=#156 id=156 data-nosnippet>156</a>    <span class="kw">pub </span>r#type: DataConsumerType,
+<a href=#157 id=157 data-nosnippet>157</a>    <span class="kw">pub </span>label: String,
+<a href=#158 id=158 data-nosnippet>158</a>    <span class="kw">pub </span>protocol: String,
+<a href=#159 id=159 data-nosnippet>159</a>    <span class="kw">pub </span>sctp_stream_parameters: <span class="prelude-ty">Option</span>&lt;SctpStreamParameters&gt;,
+<a href=#160 id=160 data-nosnippet>160</a>    <span class="kw">pub </span>buffered_amount_low_threshold: u32,
+<a href=#161 id=161 data-nosnippet>161</a>    <span class="kw">pub </span>paused: bool,
+<a href=#162 id=162 data-nosnippet>162</a>    <span class="kw">pub </span>subchannels: Vec&lt;u16&gt;,
+<a href=#163 id=163 data-nosnippet>163</a>    <span class="kw">pub </span>data_producer_paused: bool,
+<a href=#164 id=164 data-nosnippet>164</a>}
+<a href=#165 id=165 data-nosnippet>165</a>
+<a href=#166 id=166 data-nosnippet>166</a><span class="kw">impl</span>&lt;<span class="lifetime">'a</span>&gt; TryFromFbs&lt;<span class="lifetime">'a</span>&gt; <span class="kw">for </span>DataConsumerDump {
+<a href=#167 id=167 data-nosnippet>167</a>    <span class="kw">type </span>FbsType = data_consumer::DumpResponse;
+<a href=#168 id=168 data-nosnippet>168</a>    <span class="kw">type </span>Error = Box&lt;<span class="kw">dyn </span>Error + Send + Sync&gt;;
+<a href=#169 id=169 data-nosnippet>169</a>
+<a href=#170 id=170 data-nosnippet>170</a>    <span class="kw">fn </span>try_from_fbs(dump: <span class="self">Self</span>::FbsType) -&gt; <span class="prelude-ty">Result</span>&lt;<span class="self">Self</span>, <span class="self">Self</span>::Error&gt; {
+<a href=#171 id=171 data-nosnippet>171</a>        <span class="prelude-val">Ok</span>(<span class="self">Self </span>{
+<a href=#172 id=172 data-nosnippet>172</a>            id: dump.id.parse()<span class="question-mark">?</span>,
+<a href=#173 id=173 data-nosnippet>173</a>            data_producer_id: dump.data_producer_id.parse()<span class="question-mark">?</span>,
+<a href=#174 id=174 data-nosnippet>174</a>            r#type: <span class="kw">if </span>dump.type_ == data_producer::Type::Sctp {
+<a href=#175 id=175 data-nosnippet>175</a>                DataConsumerType::Sctp
+<a href=#176 id=176 data-nosnippet>176</a>            } <span class="kw">else </span>{
+<a href=#177 id=177 data-nosnippet>177</a>                DataConsumerType::Direct
+<a href=#178 id=178 data-nosnippet>178</a>            },
+<a href=#179 id=179 data-nosnippet>179</a>            label: dump.label.clone(),
+<a href=#180 id=180 data-nosnippet>180</a>            protocol: dump.protocol.clone(),
+<a href=#181 id=181 data-nosnippet>181</a>            sctp_stream_parameters: dump
+<a href=#182 id=182 data-nosnippet>182</a>                .sctp_stream_parameters
+<a href=#183 id=183 data-nosnippet>183</a>                .as_ref()
+<a href=#184 id=184 data-nosnippet>184</a>                .map(|parameters| SctpStreamParameters::from_fbs(parameters.as_ref())),
+<a href=#185 id=185 data-nosnippet>185</a>            buffered_amount_low_threshold: dump.buffered_amount_low_threshold,
+<a href=#186 id=186 data-nosnippet>186</a>            paused: dump.paused,
+<a href=#187 id=187 data-nosnippet>187</a>            subchannels: dump.subchannels.clone(),
+<a href=#188 id=188 data-nosnippet>188</a>            data_producer_paused: dump.data_producer_paused,
+<a href=#189 id=189 data-nosnippet>189</a>        })
+<a href=#190 id=190 data-nosnippet>190</a>    }
+<a href=#191 id=191 data-nosnippet>191</a>}
+<a href=#192 id=192 data-nosnippet>192</a>
+<a href=#193 id=193 data-nosnippet>193</a><span class="doccomment">/// RTC statistics of the data consumer.
+<a href=#194 id=194 data-nosnippet>194</a></span><span class="attr">#[derive(Debug, Clone, PartialOrd, Eq, PartialEq, Deserialize, Serialize)]
+<a href=#195 id=195 data-nosnippet>195</a>#[serde(rename_all = <span class="string">"camelCase"</span>)]
+<a href=#196 id=196 data-nosnippet>196</a>#[non_exhaustive]
+<a href=#197 id=197 data-nosnippet>197</a>#[allow(missing_docs)]
+<a href=#198 id=198 data-nosnippet>198</a></span><span class="kw">pub struct </span>DataConsumerStat {
+<a href=#199 id=199 data-nosnippet>199</a>    <span class="comment">// `type` field is present in worker, but ignored here
+<a href=#200 id=200 data-nosnippet>200</a>    </span><span class="kw">pub </span>timestamp: u64,
+<a href=#201 id=201 data-nosnippet>201</a>    <span class="kw">pub </span>label: String,
+<a href=#202 id=202 data-nosnippet>202</a>    <span class="kw">pub </span>protocol: String,
+<a href=#203 id=203 data-nosnippet>203</a>    <span class="kw">pub </span>messages_sent: u64,
+<a href=#204 id=204 data-nosnippet>204</a>    <span class="kw">pub </span>bytes_sent: u64,
+<a href=#205 id=205 data-nosnippet>205</a>    <span class="kw">pub </span>buffered_amount: u32,
+<a href=#206 id=206 data-nosnippet>206</a>}
+<a href=#207 id=207 data-nosnippet>207</a>
+<a href=#208 id=208 data-nosnippet>208</a><span class="kw">impl </span>FromFbs <span class="kw">for </span>DataConsumerStat {
+<a href=#209 id=209 data-nosnippet>209</a>    <span class="kw">type </span>FbsType = data_consumer::GetStatsResponse;
+<a href=#210 id=210 data-nosnippet>210</a>
+<a href=#211 id=211 data-nosnippet>211</a>    <span class="kw">fn </span>from_fbs(stats: <span class="kw-2">&amp;</span><span class="self">Self</span>::FbsType) -&gt; <span class="self">Self </span>{
+<a href=#212 id=212 data-nosnippet>212</a>        <span class="self">Self </span>{
+<a href=#213 id=213 data-nosnippet>213</a>            timestamp: stats.timestamp,
+<a href=#214 id=214 data-nosnippet>214</a>            label: stats.label.to_string(),
+<a href=#215 id=215 data-nosnippet>215</a>            protocol: stats.protocol.to_string(),
+<a href=#216 id=216 data-nosnippet>216</a>            messages_sent: stats.messages_sent,
+<a href=#217 id=217 data-nosnippet>217</a>            bytes_sent: stats.bytes_sent,
+<a href=#218 id=218 data-nosnippet>218</a>            buffered_amount: stats.buffered_amount,
+<a href=#219 id=219 data-nosnippet>219</a>        }
+<a href=#220 id=220 data-nosnippet>220</a>    }
+<a href=#221 id=221 data-nosnippet>221</a>}
+<a href=#222 id=222 data-nosnippet>222</a>
+<a href=#223 id=223 data-nosnippet>223</a><span class="doccomment">/// Data consumer type.
+<a href=#224 id=224 data-nosnippet>224</a></span><span class="attr">#[derive(Debug, Copy, Clone, Eq, PartialEq, Ord, PartialOrd, Hash, Deserialize, Serialize)]
+<a href=#225 id=225 data-nosnippet>225</a>#[serde(rename_all = <span class="string">"lowercase"</span>)]
+<a href=#226 id=226 data-nosnippet>226</a></span><span class="kw">pub enum </span>DataConsumerType {
+<a href=#227 id=227 data-nosnippet>227</a>    <span class="doccomment">/// The endpoint receives messages using the SCTP protocol.
+<a href=#228 id=228 data-nosnippet>228</a>    </span>Sctp,
+<a href=#229 id=229 data-nosnippet>229</a>    <span class="doccomment">/// Messages are received directly by the Rust process over a direct transport.
+<a href=#230 id=230 data-nosnippet>230</a>    </span>Direct,
+<a href=#231 id=231 data-nosnippet>231</a>}
+<a href=#232 id=232 data-nosnippet>232</a>
+<a href=#233 id=233 data-nosnippet>233</a><span class="attr">#[derive(Debug, Deserialize)]
+<a href=#234 id=234 data-nosnippet>234</a>#[serde(tag = <span class="string">"event"</span>, rename_all = <span class="string">"lowercase"</span>, content = <span class="string">"data"</span>)]
+<a href=#235 id=235 data-nosnippet>235</a></span><span class="kw">enum </span>Notification {
+<a href=#236 id=236 data-nosnippet>236</a>    DataProducerClose,
+<a href=#237 id=237 data-nosnippet>237</a>    DataProducerPause,
+<a href=#238 id=238 data-nosnippet>238</a>    DataProducerResume,
+<a href=#239 id=239 data-nosnippet>239</a>    SctpSendBufferFull,
+<a href=#240 id=240 data-nosnippet>240</a>    Message {
+<a href=#241 id=241 data-nosnippet>241</a>        ppid: u32,
+<a href=#242 id=242 data-nosnippet>242</a>        data: Vec&lt;u8&gt;,
+<a href=#243 id=243 data-nosnippet>243</a>    },
+<a href=#244 id=244 data-nosnippet>244</a>    <span class="attr">#[serde(rename_all = <span class="string">"camelCase"</span>)]
+<a href=#245 id=245 data-nosnippet>245</a>    </span>BufferedAmountLow {
+<a href=#246 id=246 data-nosnippet>246</a>        buffered_amount: u32,
+<a href=#247 id=247 data-nosnippet>247</a>    },
+<a href=#248 id=248 data-nosnippet>248</a>}
+<a href=#249 id=249 data-nosnippet>249</a>
+<a href=#250 id=250 data-nosnippet>250</a><span class="kw">impl</span>&lt;<span class="lifetime">'a</span>&gt; TryFromFbs&lt;<span class="lifetime">'a</span>&gt; <span class="kw">for </span>Notification {
+<a href=#251 id=251 data-nosnippet>251</a>    <span class="kw">type </span>FbsType = notification::NotificationRef&lt;<span class="lifetime">'a</span>&gt;;
+<a href=#252 id=252 data-nosnippet>252</a>    <span class="kw">type </span>Error = NotificationParseError;
+<a href=#253 id=253 data-nosnippet>253</a>
+<a href=#254 id=254 data-nosnippet>254</a>    <span class="kw">fn </span>try_from_fbs(notification: <span class="self">Self</span>::FbsType) -&gt; <span class="prelude-ty">Result</span>&lt;<span class="self">Self</span>, <span class="self">Self</span>::Error&gt; {
+<a href=#255 id=255 data-nosnippet>255</a>        <span class="kw">match </span>notification.event().unwrap() {
+<a href=#256 id=256 data-nosnippet>256</a>            notification::Event::DataconsumerDataproducerClose =&gt; {
+<a href=#257 id=257 data-nosnippet>257</a>                <span class="prelude-val">Ok</span>(Notification::DataProducerClose)
+<a href=#258 id=258 data-nosnippet>258</a>            }
+<a href=#259 id=259 data-nosnippet>259</a>            notification::Event::DataconsumerDataproducerPause =&gt; {
+<a href=#260 id=260 data-nosnippet>260</a>                <span class="prelude-val">Ok</span>(Notification::DataProducerPause)
+<a href=#261 id=261 data-nosnippet>261</a>            }
+<a href=#262 id=262 data-nosnippet>262</a>            notification::Event::DataconsumerDataproducerResume =&gt; {
+<a href=#263 id=263 data-nosnippet>263</a>                <span class="prelude-val">Ok</span>(Notification::DataProducerResume)
+<a href=#264 id=264 data-nosnippet>264</a>            }
+<a href=#265 id=265 data-nosnippet>265</a>            notification::Event::DataconsumerSctpSendbufferFull =&gt; {
+<a href=#266 id=266 data-nosnippet>266</a>                <span class="prelude-val">Ok</span>(Notification::SctpSendBufferFull)
+<a href=#267 id=267 data-nosnippet>267</a>            }
+<a href=#268 id=268 data-nosnippet>268</a>            notification::Event::DataconsumerMessage =&gt; {
+<a href=#269 id=269 data-nosnippet>269</a>                <span class="kw">let </span><span class="prelude-val">Ok</span>(<span class="prelude-val">Some</span>(notification::BodyRef::DataConsumerMessageNotification(body))) =
+<a href=#270 id=270 data-nosnippet>270</a>                    notification.body()
+<a href=#271 id=271 data-nosnippet>271</a>                <span class="kw">else </span>{
+<a href=#272 id=272 data-nosnippet>272</a>                    <span class="macro">panic!</span>(<span class="string">"Wrong message from worker: {notification:?}"</span>);
+<a href=#273 id=273 data-nosnippet>273</a>                };
+<a href=#274 id=274 data-nosnippet>274</a>
+<a href=#275 id=275 data-nosnippet>275</a>                <span class="prelude-val">Ok</span>(Notification::Message {
+<a href=#276 id=276 data-nosnippet>276</a>                    ppid: body.ppid().unwrap(),
+<a href=#277 id=277 data-nosnippet>277</a>                    data: body.data().unwrap().into(),
+<a href=#278 id=278 data-nosnippet>278</a>                })
+<a href=#279 id=279 data-nosnippet>279</a>            }
+<a href=#280 id=280 data-nosnippet>280</a>            notification::Event::DataconsumerBufferedAmountLow =&gt; {
+<a href=#281 id=281 data-nosnippet>281</a>                <span class="kw">let </span><span class="prelude-val">Ok</span>(<span class="prelude-val">Some</span>(notification::BodyRef::DataConsumerBufferedAmountLowNotification(
+<a href=#282 id=282 data-nosnippet>282</a>                    body,
+<a href=#283 id=283 data-nosnippet>283</a>                ))) = notification.body()
+<a href=#284 id=284 data-nosnippet>284</a>                <span class="kw">else </span>{
+<a href=#285 id=285 data-nosnippet>285</a>                    <span class="macro">panic!</span>(<span class="string">"Wrong message from worker: {notification:?}"</span>);
+<a href=#286 id=286 data-nosnippet>286</a>                };
+<a href=#287 id=287 data-nosnippet>287</a>
+<a href=#288 id=288 data-nosnippet>288</a>                <span class="prelude-val">Ok</span>(Notification::BufferedAmountLow {
+<a href=#289 id=289 data-nosnippet>289</a>                    buffered_amount: body.buffered_amount().unwrap(),
+<a href=#290 id=290 data-nosnippet>290</a>                })
+<a href=#291 id=291 data-nosnippet>291</a>            }
+<a href=#292 id=292 data-nosnippet>292</a>            <span class="kw">_ </span>=&gt; <span class="prelude-val">Err</span>(NotificationParseError::InvalidEvent),
+<a href=#293 id=293 data-nosnippet>293</a>        }
+<a href=#294 id=294 data-nosnippet>294</a>    }
+<a href=#295 id=295 data-nosnippet>295</a>}
+<a href=#296 id=296 data-nosnippet>296</a>
+<a href=#297 id=297 data-nosnippet>297</a><span class="attr">#[derive(Default)]
+<a href=#298 id=298 data-nosnippet>298</a>#[allow(clippy::type_complexity)]
+<a href=#299 id=299 data-nosnippet>299</a></span><span class="kw">struct </span>Handlers {
+<a href=#300 id=300 data-nosnippet>300</a>    message: Bag&lt;Arc&lt;<span class="kw">dyn </span>Fn(<span class="kw-2">&amp;</span>WebRtcMessage&lt;<span class="lifetime">'_</span>&gt;) + Send + Sync&gt;&gt;,
+<a href=#301 id=301 data-nosnippet>301</a>    sctp_send_buffer_full: Bag&lt;Arc&lt;<span class="kw">dyn </span>Fn() + Send + Sync&gt;&gt;,
+<a href=#302 id=302 data-nosnippet>302</a>    buffered_amount_low: Bag&lt;Arc&lt;<span class="kw">dyn </span>Fn(u32) + Send + Sync&gt;&gt;,
+<a href=#303 id=303 data-nosnippet>303</a>    data_producer_close: BagOnce&lt;Box&lt;<span class="kw">dyn </span>FnOnce() + Send&gt;&gt;,
+<a href=#304 id=304 data-nosnippet>304</a>    pause: Bag&lt;Arc&lt;<span class="kw">dyn </span>Fn() + Send + Sync&gt;&gt;,
+<a href=#305 id=305 data-nosnippet>305</a>    resume: Bag&lt;Arc&lt;<span class="kw">dyn </span>Fn() + Send + Sync&gt;&gt;,
+<a href=#306 id=306 data-nosnippet>306</a>    data_producer_pause: Bag&lt;Arc&lt;<span class="kw">dyn </span>Fn() + Send + Sync&gt;&gt;,
+<a href=#307 id=307 data-nosnippet>307</a>    data_producer_resume: Bag&lt;Arc&lt;<span class="kw">dyn </span>Fn() + Send + Sync&gt;&gt;,
+<a href=#308 id=308 data-nosnippet>308</a>    transport_close: BagOnce&lt;Box&lt;<span class="kw">dyn </span>FnOnce() + Send&gt;&gt;,
+<a href=#309 id=309 data-nosnippet>309</a>    close: BagOnce&lt;Box&lt;<span class="kw">dyn </span>FnOnce() + Send&gt;&gt;,
+<a href=#310 id=310 data-nosnippet>310</a>}
+<a href=#311 id=311 data-nosnippet>311</a>
+<a href=#312 id=312 data-nosnippet>312</a><span class="kw">struct </span>Inner {
+<a href=#313 id=313 data-nosnippet>313</a>    id: DataConsumerId,
+<a href=#314 id=314 data-nosnippet>314</a>    r#type: DataConsumerType,
+<a href=#315 id=315 data-nosnippet>315</a>    sctp_stream_parameters: <span class="prelude-ty">Option</span>&lt;SctpStreamParameters&gt;,
+<a href=#316 id=316 data-nosnippet>316</a>    label: String,
+<a href=#317 id=317 data-nosnippet>317</a>    protocol: String,
+<a href=#318 id=318 data-nosnippet>318</a>    data_producer_id: DataProducerId,
+<a href=#319 id=319 data-nosnippet>319</a>    direct: bool,
+<a href=#320 id=320 data-nosnippet>320</a>    paused: Arc&lt;Mutex&lt;bool&gt;&gt;,
+<a href=#321 id=321 data-nosnippet>321</a>    subchannels: Arc&lt;Mutex&lt;Vec&lt;u16&gt;&gt;&gt;,
+<a href=#322 id=322 data-nosnippet>322</a>    data_producer_paused: Arc&lt;Mutex&lt;bool&gt;&gt;,
+<a href=#323 id=323 data-nosnippet>323</a>    executor: Arc&lt;Executor&lt;<span class="lifetime">'static</span>&gt;&gt;,
+<a href=#324 id=324 data-nosnippet>324</a>    channel: Channel,
+<a href=#325 id=325 data-nosnippet>325</a>    handlers: Arc&lt;Handlers&gt;,
+<a href=#326 id=326 data-nosnippet>326</a>    app_data: AppData,
+<a href=#327 id=327 data-nosnippet>327</a>    transport: Arc&lt;<span class="kw">dyn </span>Transport&gt;,
+<a href=#328 id=328 data-nosnippet>328</a>    weak_data_producer: WeakDataProducer,
+<a href=#329 id=329 data-nosnippet>329</a>    closed: Arc&lt;AtomicBool&gt;,
+<a href=#330 id=330 data-nosnippet>330</a>    <span class="comment">// Drop subscription to data consumer-specific notifications when data consumer itself is
+<a href=#331 id=331 data-nosnippet>331</a>    // dropped
+<a href=#332 id=332 data-nosnippet>332</a>    </span>_subscription_handlers: Mutex&lt;Vec&lt;<span class="prelude-ty">Option</span>&lt;SubscriptionHandler&gt;&gt;&gt;,
+<a href=#333 id=333 data-nosnippet>333</a>    _on_transport_close_handler: Mutex&lt;HandlerId&gt;,
+<a href=#334 id=334 data-nosnippet>334</a>}
+<a href=#335 id=335 data-nosnippet>335</a>
+<a href=#336 id=336 data-nosnippet>336</a><span class="kw">impl </span>Drop <span class="kw">for </span>Inner {
+<a href=#337 id=337 data-nosnippet>337</a>    <span class="kw">fn </span>drop(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
+<a href=#338 id=338 data-nosnippet>338</a>        <span class="macro">debug!</span>(<span class="string">"drop()"</span>);
+<a href=#339 id=339 data-nosnippet>339</a>
+<a href=#340 id=340 data-nosnippet>340</a>        <span class="self">self</span>.close(<span class="bool-val">true</span>);
+<a href=#341 id=341 data-nosnippet>341</a>    }
+<a href=#342 id=342 data-nosnippet>342</a>}
+<a href=#343 id=343 data-nosnippet>343</a>
+<a href=#344 id=344 data-nosnippet>344</a><span class="kw">impl </span>Inner {
+<a href=#345 id=345 data-nosnippet>345</a>    <span class="kw">fn </span>close(<span class="kw-2">&amp;</span><span class="self">self</span>, close_request: bool) {
+<a href=#346 id=346 data-nosnippet>346</a>        <span class="kw">if </span>!<span class="self">self</span>.closed.swap(<span class="bool-val">true</span>, Ordering::SeqCst) {
+<a href=#347 id=347 data-nosnippet>347</a>            <span class="macro">debug!</span>(<span class="string">"close()"</span>);
+<a href=#348 id=348 data-nosnippet>348</a>
+<a href=#349 id=349 data-nosnippet>349</a>            <span class="self">self</span>.handlers.close.call_simple();
+<a href=#350 id=350 data-nosnippet>350</a>
+<a href=#351 id=351 data-nosnippet>351</a>            <span class="kw">if </span>close_request {
+<a href=#352 id=352 data-nosnippet>352</a>                <span class="kw">let </span>channel = <span class="self">self</span>.channel.clone();
+<a href=#353 id=353 data-nosnippet>353</a>                <span class="kw">let </span>transport_id = <span class="self">self</span>.transport.id();
+<a href=#354 id=354 data-nosnippet>354</a>                <span class="kw">let </span>request = DataConsumerCloseRequest {
+<a href=#355 id=355 data-nosnippet>355</a>                    data_consumer_id: <span class="self">self</span>.id,
+<a href=#356 id=356 data-nosnippet>356</a>                };
+<a href=#357 id=357 data-nosnippet>357</a>                <span class="kw">let </span>weak_data_producer = <span class="self">self</span>.weak_data_producer.clone();
+<a href=#358 id=358 data-nosnippet>358</a>
+<a href=#359 id=359 data-nosnippet>359</a>                <span class="self">self</span>.executor
+<a href=#360 id=360 data-nosnippet>360</a>                    .spawn(<span class="kw">async move </span>{
+<a href=#361 id=361 data-nosnippet>361</a>                        <span class="kw">if </span>weak_data_producer.upgrade().is_some() {
+<a href=#362 id=362 data-nosnippet>362</a>                            <span class="kw">match </span>channel.request(transport_id, request).<span class="kw">await </span>{
+<a href=#363 id=363 data-nosnippet>363</a>                                <span class="prelude-val">Err</span>(RequestError::ChannelClosed) =&gt; {
+<a href=#364 id=364 data-nosnippet>364</a>                                    <span class="macro">debug!</span>(<span class="string">"data consumer closing failed on drop: Channel already closed"</span>);
+<a href=#365 id=365 data-nosnippet>365</a>                                }
+<a href=#366 id=366 data-nosnippet>366</a>                                <span class="prelude-val">Err</span>(error) =&gt; {
+<a href=#367 id=367 data-nosnippet>367</a>                                    <span class="macro">error!</span>(<span class="string">"data consumer closing failed on drop: {}"</span>, error);
+<a href=#368 id=368 data-nosnippet>368</a>                                }
+<a href=#369 id=369 data-nosnippet>369</a>                                <span class="prelude-val">Ok</span>(<span class="kw">_</span>) =&gt; {}
+<a href=#370 id=370 data-nosnippet>370</a>                            }
+<a href=#371 id=371 data-nosnippet>371</a>                        }
+<a href=#372 id=372 data-nosnippet>372</a>                    })
+<a href=#373 id=373 data-nosnippet>373</a>                    .detach();
+<a href=#374 id=374 data-nosnippet>374</a>            }
+<a href=#375 id=375 data-nosnippet>375</a>        }
+<a href=#376 id=376 data-nosnippet>376</a>    }
+<a href=#377 id=377 data-nosnippet>377</a>}
+<a href=#378 id=378 data-nosnippet>378</a>
+<a href=#379 id=379 data-nosnippet>379</a><span class="doccomment">/// Data consumer created on transport other than
+<a href=#380 id=380 data-nosnippet>380</a>/// [`DirectTransport`](crate::direct_transport::DirectTransport).
+<a href=#381 id=381 data-nosnippet>381</a></span><span class="attr">#[derive(Clone)]
+<a href=#382 id=382 data-nosnippet>382</a>#[must_use = <span class="string">"Data consumer will be closed on drop, make sure to keep it around for as long as needed"</span>]
+<a href=#383 id=383 data-nosnippet>383</a></span><span class="kw">pub struct </span>RegularDataConsumer {
+<a href=#384 id=384 data-nosnippet>384</a>    inner: Arc&lt;Inner&gt;,
+<a href=#385 id=385 data-nosnippet>385</a>}
+<a href=#386 id=386 data-nosnippet>386</a>
+<a href=#387 id=387 data-nosnippet>387</a><span class="kw">impl </span>fmt::Debug <span class="kw">for </span>RegularDataConsumer {
+<a href=#388 id=388 data-nosnippet>388</a>    <span class="kw">fn </span>fmt(<span class="kw-2">&amp;</span><span class="self">self</span>, f: <span class="kw-2">&amp;mut </span>fmt::Formatter&lt;<span class="lifetime">'_</span>&gt;) -&gt; fmt::Result {
+<a href=#389 id=389 data-nosnippet>389</a>        f.debug_struct(<span class="string">"RegularDataConsumer"</span>)
+<a href=#390 id=390 data-nosnippet>390</a>            .field(<span class="string">"id"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.id)
+<a href=#391 id=391 data-nosnippet>391</a>            .field(<span class="string">"type"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.r#type)
+<a href=#392 id=392 data-nosnippet>392</a>            .field(<span class="string">"sctp_stream_parameters"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.sctp_stream_parameters)
+<a href=#393 id=393 data-nosnippet>393</a>            .field(<span class="string">"label"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.label)
+<a href=#394 id=394 data-nosnippet>394</a>            .field(<span class="string">"protocol"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.protocol)
+<a href=#395 id=395 data-nosnippet>395</a>            .field(<span class="string">"data_producer_id"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.data_producer_id)
+<a href=#396 id=396 data-nosnippet>396</a>            .field(<span class="string">"paused"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.paused)
+<a href=#397 id=397 data-nosnippet>397</a>            .field(<span class="string">"data_producer_paused"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.data_producer_paused)
+<a href=#398 id=398 data-nosnippet>398</a>            .field(<span class="string">"subchannels"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.subchannels)
+<a href=#399 id=399 data-nosnippet>399</a>            .field(<span class="string">"transport"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.transport)
+<a href=#400 id=400 data-nosnippet>400</a>            .field(<span class="string">"closed"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.closed)
+<a href=#401 id=401 data-nosnippet>401</a>            .finish()
+<a href=#402 id=402 data-nosnippet>402</a>    }
+<a href=#403 id=403 data-nosnippet>403</a>}
+<a href=#404 id=404 data-nosnippet>404</a>
+<a href=#405 id=405 data-nosnippet>405</a><span class="kw">impl </span>From&lt;RegularDataConsumer&gt; <span class="kw">for </span>DataConsumer {
+<a href=#406 id=406 data-nosnippet>406</a>    <span class="kw">fn </span>from(producer: RegularDataConsumer) -&gt; <span class="self">Self </span>{
+<a href=#407 id=407 data-nosnippet>407</a>        DataConsumer::Regular(producer)
+<a href=#408 id=408 data-nosnippet>408</a>    }
+<a href=#409 id=409 data-nosnippet>409</a>}
+<a href=#410 id=410 data-nosnippet>410</a>
+<a href=#411 id=411 data-nosnippet>411</a><span class="doccomment">/// Data consumer created on [`DirectTransport`](crate::direct_transport::DirectTransport).
+<a href=#412 id=412 data-nosnippet>412</a></span><span class="attr">#[derive(Clone)]
+<a href=#413 id=413 data-nosnippet>413</a>#[must_use = <span class="string">"Data consumer will be closed on drop, make sure to keep it around for as long as needed"</span>]
+<a href=#414 id=414 data-nosnippet>414</a></span><span class="kw">pub struct </span>DirectDataConsumer {
+<a href=#415 id=415 data-nosnippet>415</a>    inner: Arc&lt;Inner&gt;,
+<a href=#416 id=416 data-nosnippet>416</a>}
+<a href=#417 id=417 data-nosnippet>417</a>
+<a href=#418 id=418 data-nosnippet>418</a><span class="kw">impl </span>fmt::Debug <span class="kw">for </span>DirectDataConsumer {
+<a href=#419 id=419 data-nosnippet>419</a>    <span class="kw">fn </span>fmt(<span class="kw-2">&amp;</span><span class="self">self</span>, f: <span class="kw-2">&amp;mut </span>fmt::Formatter&lt;<span class="lifetime">'_</span>&gt;) -&gt; fmt::Result {
+<a href=#420 id=420 data-nosnippet>420</a>        f.debug_struct(<span class="string">"DirectDataConsumer"</span>)
+<a href=#421 id=421 data-nosnippet>421</a>            .field(<span class="string">"id"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.id)
+<a href=#422 id=422 data-nosnippet>422</a>            .field(<span class="string">"type"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.r#type)
+<a href=#423 id=423 data-nosnippet>423</a>            .field(<span class="string">"sctp_stream_parameters"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.sctp_stream_parameters)
+<a href=#424 id=424 data-nosnippet>424</a>            .field(<span class="string">"label"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.label)
+<a href=#425 id=425 data-nosnippet>425</a>            .field(<span class="string">"protocol"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.protocol)
+<a href=#426 id=426 data-nosnippet>426</a>            .field(<span class="string">"data_producer_id"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.data_producer_id)
+<a href=#427 id=427 data-nosnippet>427</a>            .field(<span class="string">"paused"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.paused)
+<a href=#428 id=428 data-nosnippet>428</a>            .field(<span class="string">"data_producer_paused"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.data_producer_paused)
+<a href=#429 id=429 data-nosnippet>429</a>            .field(<span class="string">"subchannels"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.subchannels)
+<a href=#430 id=430 data-nosnippet>430</a>            .field(<span class="string">"transport"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.transport)
+<a href=#431 id=431 data-nosnippet>431</a>            .field(<span class="string">"closed"</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.inner.closed)
+<a href=#432 id=432 data-nosnippet>432</a>            .finish()
+<a href=#433 id=433 data-nosnippet>433</a>    }
+<a href=#434 id=434 data-nosnippet>434</a>}
+<a href=#435 id=435 data-nosnippet>435</a>
+<a href=#436 id=436 data-nosnippet>436</a><span class="kw">impl </span>From&lt;DirectDataConsumer&gt; <span class="kw">for </span>DataConsumer {
+<a href=#437 id=437 data-nosnippet>437</a>    <span class="kw">fn </span>from(producer: DirectDataConsumer) -&gt; <span class="self">Self </span>{
+<a href=#438 id=438 data-nosnippet>438</a>        DataConsumer::Direct(producer)
+<a href=#439 id=439 data-nosnippet>439</a>    }
+<a href=#440 id=440 data-nosnippet>440</a>}
+<a href=#441 id=441 data-nosnippet>441</a>
+<a href=#442 id=442 data-nosnippet>442</a><span class="doccomment">/// A data consumer represents an endpoint capable of receiving data messages from a mediasoup
+<a href=#443 id=443 data-nosnippet>443</a>/// [`Router`](crate::router::Router).
+<a href=#444 id=444 data-nosnippet>444</a>///
+<a href=#445 id=445 data-nosnippet>445</a>/// A data consumer can use [SCTP](https://tools.ietf.org/html/rfc4960) (AKA
+<a href=#446 id=446 data-nosnippet>446</a>/// DataChannel) to receive those messages, or can directly receive them in the Rust application if
+<a href=#447 id=447 data-nosnippet>447</a>/// the data consumer was created on top of a
+<a href=#448 id=448 data-nosnippet>448</a>/// [`DirectTransport`](crate::direct_transport::DirectTransport).
+<a href=#449 id=449 data-nosnippet>449</a></span><span class="attr">#[derive(Clone)]
+<a href=#450 id=450 data-nosnippet>450</a>#[non_exhaustive]
+<a href=#451 id=451 data-nosnippet>451</a>#[must_use = <span class="string">"Data consumer will be closed on drop, make sure to keep it around for as long as needed"</span>]
+<a href=#452 id=452 data-nosnippet>452</a></span><span class="kw">pub enum </span>DataConsumer {
+<a href=#453 id=453 data-nosnippet>453</a>    <span class="doccomment">/// Data consumer created on transport other than
+<a href=#454 id=454 data-nosnippet>454</a>    /// [`DirectTransport`](crate::direct_transport::DirectTransport).
+<a href=#455 id=455 data-nosnippet>455</a>    </span>Regular(RegularDataConsumer),
+<a href=#456 id=456 data-nosnippet>456</a>    <span class="doccomment">/// Data consumer created on [`DirectTransport`](crate::direct_transport::DirectTransport).
+<a href=#457 id=457 data-nosnippet>457</a>    </span>Direct(DirectDataConsumer),
+<a href=#458 id=458 data-nosnippet>458</a>}
+<a href=#459 id=459 data-nosnippet>459</a>
+<a href=#460 id=460 data-nosnippet>460</a><span class="kw">impl </span>fmt::Debug <span class="kw">for </span>DataConsumer {
+<a href=#461 id=461 data-nosnippet>461</a>    <span class="kw">fn </span>fmt(<span class="kw-2">&amp;</span><span class="self">self</span>, f: <span class="kw-2">&amp;mut </span>fmt::Formatter&lt;<span class="lifetime">'_</span>&gt;) -&gt; fmt::Result {
+<a href=#462 id=462 data-nosnippet>462</a>        <span class="kw">match </span><span class="kw-2">&amp;</span><span class="self">self </span>{
+<a href=#463 id=463 data-nosnippet>463</a>            DataConsumer::Regular(producer) =&gt; f.debug_tuple(<span class="string">"Regular"</span>).field(<span class="kw-2">&amp;</span>producer).finish(),
+<a href=#464 id=464 data-nosnippet>464</a>            DataConsumer::Direct(producer) =&gt; f.debug_tuple(<span class="string">"Direct"</span>).field(<span class="kw-2">&amp;</span>producer).finish(),
+<a href=#465 id=465 data-nosnippet>465</a>        }
+<a href=#466 id=466 data-nosnippet>466</a>    }
+<a href=#467 id=467 data-nosnippet>467</a>}
+<a href=#468 id=468 data-nosnippet>468</a>
+<a href=#469 id=469 data-nosnippet>469</a><span class="kw">impl </span>DataConsumer {
+<a href=#470 id=470 data-nosnippet>470</a>    <span class="attr">#[allow(clippy::too_many_arguments)]
+<a href=#471 id=471 data-nosnippet>471</a>    </span><span class="kw">pub</span>(<span class="kw">super</span>) <span class="kw">fn </span>new(
+<a href=#472 id=472 data-nosnippet>472</a>        id: DataConsumerId,
+<a href=#473 id=473 data-nosnippet>473</a>        r#type: DataConsumerType,
+<a href=#474 id=474 data-nosnippet>474</a>        sctp_stream_parameters: <span class="prelude-ty">Option</span>&lt;SctpStreamParameters&gt;,
+<a href=#475 id=475 data-nosnippet>475</a>        label: String,
+<a href=#476 id=476 data-nosnippet>476</a>        protocol: String,
+<a href=#477 id=477 data-nosnippet>477</a>        paused: bool,
+<a href=#478 id=478 data-nosnippet>478</a>        data_producer: DataProducer,
+<a href=#479 id=479 data-nosnippet>479</a>        executor: Arc&lt;Executor&lt;<span class="lifetime">'static</span>&gt;&gt;,
+<a href=#480 id=480 data-nosnippet>480</a>        channel: Channel,
+<a href=#481 id=481 data-nosnippet>481</a>        data_producer_paused: bool,
+<a href=#482 id=482 data-nosnippet>482</a>        subchannels: Vec&lt;u16&gt;,
+<a href=#483 id=483 data-nosnippet>483</a>        app_data: AppData,
+<a href=#484 id=484 data-nosnippet>484</a>        transport: Arc&lt;<span class="kw">dyn </span>Transport&gt;,
+<a href=#485 id=485 data-nosnippet>485</a>        direct: bool,
+<a href=#486 id=486 data-nosnippet>486</a>    ) -&gt; <span class="self">Self </span>{
+<a href=#487 id=487 data-nosnippet>487</a>        <span class="macro">debug!</span>(<span class="string">"new()"</span>);
+<a href=#488 id=488 data-nosnippet>488</a>
+<a href=#489 id=489 data-nosnippet>489</a>        <span class="kw">let </span>handlers = Arc::&lt;Handlers&gt;::default();
+<a href=#490 id=490 data-nosnippet>490</a>        <span class="kw">let </span>closed = Arc::new(AtomicBool::new(<span class="bool-val">false</span>));
+<a href=#491 id=491 data-nosnippet>491</a>        <span class="kw">let </span>paused = Arc::new(Mutex::new(paused));
+<a href=#492 id=492 data-nosnippet>492</a>        <span class="attr">#[allow(clippy::mutex_atomic)]
+<a href=#493 id=493 data-nosnippet>493</a>        </span><span class="kw">let </span>data_producer_paused = Arc::new(Mutex::new(data_producer_paused));
+<a href=#494 id=494 data-nosnippet>494</a>        <span class="kw">let </span>subchannels = Arc::new(Mutex::new(subchannels));
+<a href=#495 id=495 data-nosnippet>495</a>
+<a href=#496 id=496 data-nosnippet>496</a>        <span class="kw">let </span>inner_weak = Arc::&lt;Mutex&lt;<span class="prelude-ty">Option</span>&lt;Weak&lt;Inner&gt;&gt;&gt;&gt;::default();
+<a href=#497 id=497 data-nosnippet>497</a>        <span class="kw">let </span>subscription_handler = {
+<a href=#498 id=498 data-nosnippet>498</a>            <span class="kw">let </span>handlers = Arc::clone(<span class="kw-2">&amp;</span>handlers);
+<a href=#499 id=499 data-nosnippet>499</a>            <span class="kw">let </span>closed = Arc::clone(<span class="kw-2">&amp;</span>closed);
+<a href=#500 id=500 data-nosnippet>500</a>            <span class="kw">let </span>paused = Arc::clone(<span class="kw-2">&amp;</span>paused);
+<a href=#501 id=501 data-nosnippet>501</a>            <span class="kw">let </span>data_producer_paused = Arc::clone(<span class="kw-2">&amp;</span>data_producer_paused);
+<a href=#502 id=502 data-nosnippet>502</a>            <span class="kw">let </span>inner_weak = Arc::clone(<span class="kw-2">&amp;</span>inner_weak);
+<a href=#503 id=503 data-nosnippet>503</a>
+<a href=#504 id=504 data-nosnippet>504</a>            channel.subscribe_to_notifications(id.into(), <span class="kw">move </span>|notification| {
+<a href=#505 id=505 data-nosnippet>505</a>                <span class="kw">match </span>Notification::try_from_fbs(notification) {
+<a href=#506 id=506 data-nosnippet>506</a>                    <span class="prelude-val">Ok</span>(notification) =&gt; <span class="kw">match </span>notification {
+<a href=#507 id=507 data-nosnippet>507</a>                        Notification::DataProducerClose =&gt; {
+<a href=#508 id=508 data-nosnippet>508</a>                            <span class="kw">if </span>!closed.load(Ordering::SeqCst) {
+<a href=#509 id=509 data-nosnippet>509</a>                                handlers.data_producer_close.call_simple();
+<a href=#510 id=510 data-nosnippet>510</a>
+<a href=#511 id=511 data-nosnippet>511</a>                                <span class="kw">let </span>maybe_inner =
+<a href=#512 id=512 data-nosnippet>512</a>                                    inner_weak.lock().as_ref().and_then(Weak::upgrade);
+<a href=#513 id=513 data-nosnippet>513</a>                                <span class="kw">if let </span><span class="prelude-val">Some</span>(inner) = maybe_inner {
+<a href=#514 id=514 data-nosnippet>514</a>                                    inner
+<a href=#515 id=515 data-nosnippet>515</a>                                        .executor
+<a href=#516 id=516 data-nosnippet>516</a>                                        .clone()
+<a href=#517 id=517 data-nosnippet>517</a>                                        .spawn(<span class="kw">async move </span>{
+<a href=#518 id=518 data-nosnippet>518</a>                                            <span class="comment">// Potential drop needs to happen from a different
+<a href=#519 id=519 data-nosnippet>519</a>                                            // thread to prevent potential deadlock
+<a href=#520 id=520 data-nosnippet>520</a>                                            </span>inner.close(<span class="bool-val">false</span>);
+<a href=#521 id=521 data-nosnippet>521</a>                                        })
+<a href=#522 id=522 data-nosnippet>522</a>                                        .detach();
+<a href=#523 id=523 data-nosnippet>523</a>                                }
+<a href=#524 id=524 data-nosnippet>524</a>                            }
+<a href=#525 id=525 data-nosnippet>525</a>                        }
+<a href=#526 id=526 data-nosnippet>526</a>                        Notification::DataProducerPause =&gt; {
+<a href=#527 id=527 data-nosnippet>527</a>                            <span class="kw">let </span><span class="kw-2">mut </span>data_producer_paused = data_producer_paused.lock();
+<a href=#528 id=528 data-nosnippet>528</a>                            <span class="kw">let </span>paused = <span class="kw-2">*</span>paused.lock();
+<a href=#529 id=529 data-nosnippet>529</a>                            <span class="kw-2">*</span>data_producer_paused = <span class="bool-val">true</span>;
+<a href=#530 id=530 data-nosnippet>530</a>
+<a href=#531 id=531 data-nosnippet>531</a>                            handlers.data_producer_pause.call_simple();
+<a href=#532 id=532 data-nosnippet>532</a>
+<a href=#533 id=533 data-nosnippet>533</a>                            <span class="kw">if </span>!paused {
+<a href=#534 id=534 data-nosnippet>534</a>                                handlers.pause.call_simple();
+<a href=#535 id=535 data-nosnippet>535</a>                            }
+<a href=#536 id=536 data-nosnippet>536</a>                        }
+<a href=#537 id=537 data-nosnippet>537</a>                        Notification::DataProducerResume =&gt; {
+<a href=#538 id=538 data-nosnippet>538</a>                            <span class="kw">let </span><span class="kw-2">mut </span>data_producer_paused = data_producer_paused.lock();
+<a href=#539 id=539 data-nosnippet>539</a>                            <span class="kw">let </span>paused = <span class="kw-2">*</span>paused.lock();
+<a href=#540 id=540 data-nosnippet>540</a>                            <span class="kw-2">*</span>data_producer_paused = <span class="bool-val">false</span>;
+<a href=#541 id=541 data-nosnippet>541</a>
+<a href=#542 id=542 data-nosnippet>542</a>                            handlers.data_producer_resume.call_simple();
+<a href=#543 id=543 data-nosnippet>543</a>
+<a href=#544 id=544 data-nosnippet>544</a>                            <span class="kw">if </span>!paused {
+<a href=#545 id=545 data-nosnippet>545</a>                                handlers.resume.call_simple();
+<a href=#546 id=546 data-nosnippet>546</a>                            }
+<a href=#547 id=547 data-nosnippet>547</a>                        }
+<a href=#548 id=548 data-nosnippet>548</a>                        Notification::SctpSendBufferFull =&gt; {
+<a href=#549 id=549 data-nosnippet>549</a>                            handlers.sctp_send_buffer_full.call_simple();
+<a href=#550 id=550 data-nosnippet>550</a>                        }
+<a href=#551 id=551 data-nosnippet>551</a>                        Notification::Message { ppid, data } =&gt; {
+<a href=#552 id=552 data-nosnippet>552</a>                            <span class="kw">match </span>WebRtcMessage::new(ppid, Cow::from(data)) {
+<a href=#553 id=553 data-nosnippet>553</a>                                <span class="prelude-val">Ok</span>(message) =&gt; {
+<a href=#554 id=554 data-nosnippet>554</a>                                    handlers.message.call(|callback| {
+<a href=#555 id=555 data-nosnippet>555</a>                                        callback(<span class="kw-2">&amp;</span>message);
+<a href=#556 id=556 data-nosnippet>556</a>                                    });
+<a href=#557 id=557 data-nosnippet>557</a>                                }
+<a href=#558 id=558 data-nosnippet>558</a>                                <span class="prelude-val">Err</span>(ppid) =&gt; {
+<a href=#559 id=559 data-nosnippet>559</a>                                    <span class="macro">error!</span>(<span class="string">"Bad ppid {}"</span>, ppid);
+<a href=#560 id=560 data-nosnippet>560</a>                                }
+<a href=#561 id=561 data-nosnippet>561</a>                            }
+<a href=#562 id=562 data-nosnippet>562</a>                        }
+<a href=#563 id=563 data-nosnippet>563</a>                        Notification::BufferedAmountLow { buffered_amount } =&gt; {
+<a href=#564 id=564 data-nosnippet>564</a>                            handlers.buffered_amount_low.call(|callback| {
+<a href=#565 id=565 data-nosnippet>565</a>                                callback(buffered_amount);
+<a href=#566 id=566 data-nosnippet>566</a>                            });
+<a href=#567 id=567 data-nosnippet>567</a>                        }
+<a href=#568 id=568 data-nosnippet>568</a>                    },
+<a href=#569 id=569 data-nosnippet>569</a>                    <span class="prelude-val">Err</span>(error) =&gt; {
+<a href=#570 id=570 data-nosnippet>570</a>                        <span class="macro">error!</span>(<span class="string">"Failed to parse notification: {}"</span>, error);
+<a href=#571 id=571 data-nosnippet>571</a>                    }
+<a href=#572 id=572 data-nosnippet>572</a>                }
+<a href=#573 id=573 data-nosnippet>573</a>            })
+<a href=#574 id=574 data-nosnippet>574</a>        };
+<a href=#575 id=575 data-nosnippet>575</a>
+<a href=#576 id=576 data-nosnippet>576</a>        <span class="kw">let </span>on_transport_close_handler = transport.on_close({
+<a href=#577 id=577 data-nosnippet>577</a>            <span class="kw">let </span>inner_weak = Arc::clone(<span class="kw-2">&amp;</span>inner_weak);
+<a href=#578 id=578 data-nosnippet>578</a>
+<a href=#579 id=579 data-nosnippet>579</a>            Box::new(<span class="kw">move </span>|| {
+<a href=#580 id=580 data-nosnippet>580</a>                <span class="kw">let </span>maybe_inner = inner_weak.lock().as_ref().and_then(Weak::upgrade);
+<a href=#581 id=581 data-nosnippet>581</a>                <span class="kw">if let </span><span class="prelude-val">Some</span>(inner) = maybe_inner {
+<a href=#582 id=582 data-nosnippet>582</a>                    inner.handlers.transport_close.call_simple();
+<a href=#583 id=583 data-nosnippet>583</a>                    inner.close(<span class="bool-val">false</span>);
+<a href=#584 id=584 data-nosnippet>584</a>                }
+<a href=#585 id=585 data-nosnippet>585</a>            })
+<a href=#586 id=586 data-nosnippet>586</a>        });
+<a href=#587 id=587 data-nosnippet>587</a>        <span class="kw">let </span>inner = Arc::new(Inner {
+<a href=#588 id=588 data-nosnippet>588</a>            id,
+<a href=#589 id=589 data-nosnippet>589</a>            r#type,
+<a href=#590 id=590 data-nosnippet>590</a>            sctp_stream_parameters,
+<a href=#591 id=591 data-nosnippet>591</a>            label,
+<a href=#592 id=592 data-nosnippet>592</a>            protocol,
+<a href=#593 id=593 data-nosnippet>593</a>            data_producer_id: data_producer.id(),
+<a href=#594 id=594 data-nosnippet>594</a>            paused,
+<a href=#595 id=595 data-nosnippet>595</a>            data_producer_paused,
+<a href=#596 id=596 data-nosnippet>596</a>            direct,
+<a href=#597 id=597 data-nosnippet>597</a>            executor,
+<a href=#598 id=598 data-nosnippet>598</a>            channel,
+<a href=#599 id=599 data-nosnippet>599</a>            handlers,
+<a href=#600 id=600 data-nosnippet>600</a>            subchannels,
+<a href=#601 id=601 data-nosnippet>601</a>            app_data,
+<a href=#602 id=602 data-nosnippet>602</a>            transport,
+<a href=#603 id=603 data-nosnippet>603</a>            weak_data_producer: data_producer.downgrade(),
+<a href=#604 id=604 data-nosnippet>604</a>            closed,
+<a href=#605 id=605 data-nosnippet>605</a>            _subscription_handlers: Mutex::new(<span class="macro">vec!</span>[subscription_handler]),
+<a href=#606 id=606 data-nosnippet>606</a>            _on_transport_close_handler: Mutex::new(on_transport_close_handler),
+<a href=#607 id=607 data-nosnippet>607</a>        });
+<a href=#608 id=608 data-nosnippet>608</a>
+<a href=#609 id=609 data-nosnippet>609</a>        inner_weak.lock().replace(Arc::downgrade(<span class="kw-2">&amp;</span>inner));
+<a href=#610 id=610 data-nosnippet>610</a>
+<a href=#611 id=611 data-nosnippet>611</a>        <span class="kw">if </span>direct {
+<a href=#612 id=612 data-nosnippet>612</a>            <span class="self">Self</span>::Direct(DirectDataConsumer { inner })
+<a href=#613 id=613 data-nosnippet>613</a>        } <span class="kw">else </span>{
+<a href=#614 id=614 data-nosnippet>614</a>            <span class="self">Self</span>::Regular(RegularDataConsumer { inner })
+<a href=#615 id=615 data-nosnippet>615</a>        }
+<a href=#616 id=616 data-nosnippet>616</a>    }
+<a href=#617 id=617 data-nosnippet>617</a>
+<a href=#618 id=618 data-nosnippet>618</a>    <span class="doccomment">/// Data consumer identifier.
+<a href=#619 id=619 data-nosnippet>619</a>    </span><span class="attr">#[must_use]
+<a href=#620 id=620 data-nosnippet>620</a>    </span><span class="kw">pub fn </span>id(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; DataConsumerId {
+<a href=#621 id=621 data-nosnippet>621</a>        <span class="self">self</span>.inner().id
+<a href=#622 id=622 data-nosnippet>622</a>    }
+<a href=#623 id=623 data-nosnippet>623</a>
+<a href=#624 id=624 data-nosnippet>624</a>    <span class="doccomment">/// The associated data producer identifier.
+<a href=#625 id=625 data-nosnippet>625</a>    </span><span class="attr">#[must_use]
+<a href=#626 id=626 data-nosnippet>626</a>    </span><span class="kw">pub fn </span>data_producer_id(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; DataProducerId {
+<a href=#627 id=627 data-nosnippet>627</a>        <span class="self">self</span>.inner().data_producer_id
+<a href=#628 id=628 data-nosnippet>628</a>    }
+<a href=#629 id=629 data-nosnippet>629</a>
+<a href=#630 id=630 data-nosnippet>630</a>    <span class="doccomment">/// Transport to which data consumer belongs.
+<a href=#631 id=631 data-nosnippet>631</a>    </span><span class="kw">pub fn </span>transport(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>Arc&lt;<span class="kw">dyn </span>Transport&gt; {
+<a href=#632 id=632 data-nosnippet>632</a>        <span class="kw-2">&amp;</span><span class="self">self</span>.inner().transport
+<a href=#633 id=633 data-nosnippet>633</a>    }
+<a href=#634 id=634 data-nosnippet>634</a>
+<a href=#635 id=635 data-nosnippet>635</a>    <span class="doccomment">/// The type of the data consumer.
+<a href=#636 id=636 data-nosnippet>636</a>    </span><span class="attr">#[must_use]
+<a href=#637 id=637 data-nosnippet>637</a>    </span><span class="kw">pub fn </span>r#type(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; DataConsumerType {
+<a href=#638 id=638 data-nosnippet>638</a>        <span class="self">self</span>.inner().r#type
+<a href=#639 id=639 data-nosnippet>639</a>    }
+<a href=#640 id=640 data-nosnippet>640</a>
+<a href=#641 id=641 data-nosnippet>641</a>    <span class="doccomment">/// Whether the data consumer is paused. It does not take into account whether the
+<a href=#642 id=642 data-nosnippet>642</a>    /// associated data producer is paused.
+<a href=#643 id=643 data-nosnippet>643</a>    </span><span class="attr">#[must_use]
+<a href=#644 id=644 data-nosnippet>644</a>    </span><span class="kw">pub fn </span>paused(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; bool {
+<a href=#645 id=645 data-nosnippet>645</a>        <span class="kw-2">*</span><span class="self">self</span>.inner().paused.lock()
+<a href=#646 id=646 data-nosnippet>646</a>    }
+<a href=#647 id=647 data-nosnippet>647</a>
+<a href=#648 id=648 data-nosnippet>648</a>    <span class="doccomment">/// Whether the associate data producer is paused.
+<a href=#649 id=649 data-nosnippet>649</a>    </span><span class="attr">#[must_use]
+<a href=#650 id=650 data-nosnippet>650</a>    </span><span class="kw">pub fn </span>producer_paused(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; bool {
+<a href=#651 id=651 data-nosnippet>651</a>        <span class="kw-2">*</span><span class="self">self</span>.inner().data_producer_paused.lock()
+<a href=#652 id=652 data-nosnippet>652</a>    }
+<a href=#653 id=653 data-nosnippet>653</a>
+<a href=#654 id=654 data-nosnippet>654</a>    <span class="doccomment">/// The SCTP stream parameters (just if the data consumer type is `Sctp`).
+<a href=#655 id=655 data-nosnippet>655</a>    </span><span class="attr">#[must_use]
+<a href=#656 id=656 data-nosnippet>656</a>    </span><span class="kw">pub fn </span>sctp_stream_parameters(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;SctpStreamParameters&gt; {
+<a href=#657 id=657 data-nosnippet>657</a>        <span class="self">self</span>.inner().sctp_stream_parameters
+<a href=#658 id=658 data-nosnippet>658</a>    }
+<a href=#659 id=659 data-nosnippet>659</a>
+<a href=#660 id=660 data-nosnippet>660</a>    <span class="doccomment">/// The data consumer label.
+<a href=#661 id=661 data-nosnippet>661</a>    </span><span class="attr">#[must_use]
+<a href=#662 id=662 data-nosnippet>662</a>    </span><span class="kw">pub fn </span>label(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>String {
+<a href=#663 id=663 data-nosnippet>663</a>        <span class="kw-2">&amp;</span><span class="self">self</span>.inner().label
+<a href=#664 id=664 data-nosnippet>664</a>    }
+<a href=#665 id=665 data-nosnippet>665</a>
+<a href=#666 id=666 data-nosnippet>666</a>    <span class="doccomment">/// The data consumer sub-protocol.
+<a href=#667 id=667 data-nosnippet>667</a>    </span><span class="attr">#[must_use]
+<a href=#668 id=668 data-nosnippet>668</a>    </span><span class="kw">pub fn </span>protocol(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>String {
+<a href=#669 id=669 data-nosnippet>669</a>        <span class="kw-2">&amp;</span><span class="self">self</span>.inner().protocol
+<a href=#670 id=670 data-nosnippet>670</a>    }
+<a href=#671 id=671 data-nosnippet>671</a>
+<a href=#672 id=672 data-nosnippet>672</a>    <span class="doccomment">/// The data consumer subchannels.
+<a href=#673 id=673 data-nosnippet>673</a>    </span><span class="attr">#[must_use]
+<a href=#674 id=674 data-nosnippet>674</a>    </span><span class="kw">pub fn </span>subchannels(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; Vec&lt;u16&gt; {
+<a href=#675 id=675 data-nosnippet>675</a>        <span class="self">self</span>.inner().subchannels.lock().clone()
+<a href=#676 id=676 data-nosnippet>676</a>    }
+<a href=#677 id=677 data-nosnippet>677</a>
+<a href=#678 id=678 data-nosnippet>678</a>    <span class="doccomment">/// Custom application data.
+<a href=#679 id=679 data-nosnippet>679</a>    </span><span class="attr">#[must_use]
+<a href=#680 id=680 data-nosnippet>680</a>    </span><span class="kw">pub fn </span>app_data(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>AppData {
+<a href=#681 id=681 data-nosnippet>681</a>        <span class="kw-2">&amp;</span><span class="self">self</span>.inner().app_data
+<a href=#682 id=682 data-nosnippet>682</a>    }
+<a href=#683 id=683 data-nosnippet>683</a>
+<a href=#684 id=684 data-nosnippet>684</a>    <span class="doccomment">/// Whether the data consumer is closed.
+<a href=#685 id=685 data-nosnippet>685</a>    </span><span class="attr">#[must_use]
+<a href=#686 id=686 data-nosnippet>686</a>    </span><span class="kw">pub fn </span>closed(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; bool {
+<a href=#687 id=687 data-nosnippet>687</a>        <span class="self">self</span>.inner().closed.load(Ordering::SeqCst)
+<a href=#688 id=688 data-nosnippet>688</a>    }
+<a href=#689 id=689 data-nosnippet>689</a>
+<a href=#690 id=690 data-nosnippet>690</a>    <span class="doccomment">/// Dump DataConsumer.
+<a href=#691 id=691 data-nosnippet>691</a>    </span><span class="attr">#[doc(hidden)]
+<a href=#692 id=692 data-nosnippet>692</a>    </span><span class="kw">pub async fn </span>dump(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Result</span>&lt;DataConsumerDump, RequestError&gt; {
+<a href=#693 id=693 data-nosnippet>693</a>        <span class="macro">debug!</span>(<span class="string">"dump()"</span>);
+<a href=#694 id=694 data-nosnippet>694</a>
+<a href=#695 id=695 data-nosnippet>695</a>        <span class="kw">let </span>response = <span class="self">self
+<a href=#696 id=696 data-nosnippet>696</a>            </span>.inner()
+<a href=#697 id=697 data-nosnippet>697</a>            .channel
+<a href=#698 id=698 data-nosnippet>698</a>            .request(<span class="self">self</span>.id(), DataConsumerDumpRequest {})
+<a href=#699 id=699 data-nosnippet>699</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#700 id=700 data-nosnippet>700</a>
+<a href=#701 id=701 data-nosnippet>701</a>        <span class="kw">if let </span>response::Body::DataConsumerDumpResponse(data) = response {
+<a href=#702 id=702 data-nosnippet>702</a>            <span class="prelude-val">Ok</span>(DataConsumerDump::try_from_fbs(<span class="kw-2">*</span>data).expect(<span class="string">"Error parsing dump response"</span>))
+<a href=#703 id=703 data-nosnippet>703</a>        } <span class="kw">else </span>{
+<a href=#704 id=704 data-nosnippet>704</a>            <span class="macro">panic!</span>(<span class="string">"Wrong message from worker: {response:?}"</span>);
+<a href=#705 id=705 data-nosnippet>705</a>        }
+<a href=#706 id=706 data-nosnippet>706</a>    }
+<a href=#707 id=707 data-nosnippet>707</a>
+<a href=#708 id=708 data-nosnippet>708</a>    <span class="doccomment">/// Returns current statistics of the data consumer.
+<a href=#709 id=709 data-nosnippet>709</a>    ///
+<a href=#710 id=710 data-nosnippet>710</a>    /// Check the [RTC Statistics](https://mediasoup.org/documentation/v3/mediasoup/rtc-statistics/)
+<a href=#711 id=711 data-nosnippet>711</a>    /// section for more details (TypeScript-oriented, but concepts apply here as well).
+<a href=#712 id=712 data-nosnippet>712</a>    </span><span class="kw">pub async fn </span>get_stats(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Result</span>&lt;Vec&lt;DataConsumerStat&gt;, RequestError&gt; {
+<a href=#713 id=713 data-nosnippet>713</a>        <span class="macro">debug!</span>(<span class="string">"get_stats()"</span>);
+<a href=#714 id=714 data-nosnippet>714</a>
+<a href=#715 id=715 data-nosnippet>715</a>        <span class="kw">let </span>response = <span class="self">self
+<a href=#716 id=716 data-nosnippet>716</a>            </span>.inner()
+<a href=#717 id=717 data-nosnippet>717</a>            .channel
+<a href=#718 id=718 data-nosnippet>718</a>            .request(<span class="self">self</span>.id(), DataConsumerGetStatsRequest {})
+<a href=#719 id=719 data-nosnippet>719</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#720 id=720 data-nosnippet>720</a>
+<a href=#721 id=721 data-nosnippet>721</a>        <span class="kw">if let </span>response::Body::DataConsumerGetStatsResponse(data) = response {
+<a href=#722 id=722 data-nosnippet>722</a>            <span class="prelude-val">Ok</span>(<span class="macro">vec!</span>[DataConsumerStat::from_fbs(<span class="kw-2">&amp;</span>data)])
+<a href=#723 id=723 data-nosnippet>723</a>        } <span class="kw">else </span>{
+<a href=#724 id=724 data-nosnippet>724</a>            <span class="macro">panic!</span>(<span class="string">"Wrong message from worker: {response:?}"</span>);
+<a href=#725 id=725 data-nosnippet>725</a>        }
+<a href=#726 id=726 data-nosnippet>726</a>    }
+<a href=#727 id=727 data-nosnippet>727</a>
+<a href=#728 id=728 data-nosnippet>728</a>    <span class="doccomment">/// Pauses the data consumer (no mossage is sent to the consuming endpoint).
+<a href=#729 id=729 data-nosnippet>729</a>    </span><span class="kw">pub async fn </span>pause(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Result</span>&lt;(), RequestError&gt; {
+<a href=#730 id=730 data-nosnippet>730</a>        <span class="macro">debug!</span>(<span class="string">"pause()"</span>);
+<a href=#731 id=731 data-nosnippet>731</a>
+<a href=#732 id=732 data-nosnippet>732</a>        <span class="self">self</span>.inner()
+<a href=#733 id=733 data-nosnippet>733</a>            .channel
+<a href=#734 id=734 data-nosnippet>734</a>            .request(<span class="self">self</span>.id(), DataConsumerPauseRequest {})
+<a href=#735 id=735 data-nosnippet>735</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#736 id=736 data-nosnippet>736</a>
+<a href=#737 id=737 data-nosnippet>737</a>        <span class="kw">let </span><span class="kw-2">mut </span>paused = <span class="self">self</span>.inner().paused.lock();
+<a href=#738 id=738 data-nosnippet>738</a>        <span class="kw">let </span>was_paused = <span class="kw-2">*</span>paused || <span class="kw-2">*</span><span class="self">self</span>.inner().data_producer_paused.lock();
+<a href=#739 id=739 data-nosnippet>739</a>        <span class="kw-2">*</span>paused = <span class="bool-val">true</span>;
+<a href=#740 id=740 data-nosnippet>740</a>
+<a href=#741 id=741 data-nosnippet>741</a>        <span class="kw">if </span>!was_paused {
+<a href=#742 id=742 data-nosnippet>742</a>            <span class="self">self</span>.inner().handlers.pause.call_simple();
+<a href=#743 id=743 data-nosnippet>743</a>        }
+<a href=#744 id=744 data-nosnippet>744</a>
+<a href=#745 id=745 data-nosnippet>745</a>        <span class="prelude-val">Ok</span>(())
+<a href=#746 id=746 data-nosnippet>746</a>    }
+<a href=#747 id=747 data-nosnippet>747</a>
+<a href=#748 id=748 data-nosnippet>748</a>    <span class="doccomment">/// Resumes the data consumer (messages are sent again to the consuming endpoint).
+<a href=#749 id=749 data-nosnippet>749</a>    </span><span class="kw">pub async fn </span>resume(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Result</span>&lt;(), RequestError&gt; {
+<a href=#750 id=750 data-nosnippet>750</a>        <span class="macro">debug!</span>(<span class="string">"resume()"</span>);
+<a href=#751 id=751 data-nosnippet>751</a>
+<a href=#752 id=752 data-nosnippet>752</a>        <span class="self">self</span>.inner()
+<a href=#753 id=753 data-nosnippet>753</a>            .channel
+<a href=#754 id=754 data-nosnippet>754</a>            .request(<span class="self">self</span>.id(), DataConsumerResumeRequest {})
+<a href=#755 id=755 data-nosnippet>755</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#756 id=756 data-nosnippet>756</a>
+<a href=#757 id=757 data-nosnippet>757</a>        <span class="kw">let </span><span class="kw-2">mut </span>paused = <span class="self">self</span>.inner().paused.lock();
+<a href=#758 id=758 data-nosnippet>758</a>        <span class="kw">let </span>was_paused = <span class="kw-2">*</span>paused || <span class="kw-2">*</span><span class="self">self</span>.inner().data_producer_paused.lock();
+<a href=#759 id=759 data-nosnippet>759</a>        <span class="kw-2">*</span>paused = <span class="bool-val">false</span>;
+<a href=#760 id=760 data-nosnippet>760</a>
+<a href=#761 id=761 data-nosnippet>761</a>        <span class="kw">if </span>was_paused {
+<a href=#762 id=762 data-nosnippet>762</a>            <span class="self">self</span>.inner().handlers.resume.call_simple();
+<a href=#763 id=763 data-nosnippet>763</a>        }
+<a href=#764 id=764 data-nosnippet>764</a>
+<a href=#765 id=765 data-nosnippet>765</a>        <span class="prelude-val">Ok</span>(())
+<a href=#766 id=766 data-nosnippet>766</a>    }
+<a href=#767 id=767 data-nosnippet>767</a>
+<a href=#768 id=768 data-nosnippet>768</a>    <span class="doccomment">/// Returns the number of bytes of data currently buffered to be sent over the underlying SCTP
+<a href=#769 id=769 data-nosnippet>769</a>    /// association.
+<a href=#770 id=770 data-nosnippet>770</a>    ///
+<a href=#771 id=771 data-nosnippet>771</a>    /// # Notes on usage
+<a href=#772 id=772 data-nosnippet>772</a>    /// The underlying SCTP association uses a common send buffer for all data consumers, hence the
+<a href=#773 id=773 data-nosnippet>773</a>    /// value given by this method indicates the data buffered for all data consumers in the
+<a href=#774 id=774 data-nosnippet>774</a>    /// transport.
+<a href=#775 id=775 data-nosnippet>775</a>    </span><span class="kw">pub async fn </span>get_buffered_amount(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Result</span>&lt;u32, RequestError&gt; {
+<a href=#776 id=776 data-nosnippet>776</a>        <span class="macro">debug!</span>(<span class="string">"get_buffered_amount()"</span>);
+<a href=#777 id=777 data-nosnippet>777</a>
+<a href=#778 id=778 data-nosnippet>778</a>        <span class="kw">let </span>response = <span class="self">self
+<a href=#779 id=779 data-nosnippet>779</a>            </span>.inner()
+<a href=#780 id=780 data-nosnippet>780</a>            .channel
+<a href=#781 id=781 data-nosnippet>781</a>            .request(<span class="self">self</span>.id(), DataConsumerGetBufferedAmountRequest {})
+<a href=#782 id=782 data-nosnippet>782</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#783 id=783 data-nosnippet>783</a>
+<a href=#784 id=784 data-nosnippet>784</a>        <span class="prelude-val">Ok</span>(response.buffered_amount)
+<a href=#785 id=785 data-nosnippet>785</a>    }
+<a href=#786 id=786 data-nosnippet>786</a>
+<a href=#787 id=787 data-nosnippet>787</a>    <span class="doccomment">/// Whenever the underlying SCTP association buffered bytes drop to this value,
+<a href=#788 id=788 data-nosnippet>788</a>    /// `on_buffered_amount_low` callback is called.
+<a href=#789 id=789 data-nosnippet>789</a>    </span><span class="kw">pub async fn </span>set_buffered_amount_low_threshold(
+<a href=#790 id=790 data-nosnippet>790</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#791 id=791 data-nosnippet>791</a>        threshold: u32,
+<a href=#792 id=792 data-nosnippet>792</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;(), RequestError&gt; {
+<a href=#793 id=793 data-nosnippet>793</a>        <span class="macro">debug!</span>(
+<a href=#794 id=794 data-nosnippet>794</a>            <span class="string">"set_buffered_amount_low_threshold() [threshold:{}]"</span>,
+<a href=#795 id=795 data-nosnippet>795</a>            threshold
+<a href=#796 id=796 data-nosnippet>796</a>        );
+<a href=#797 id=797 data-nosnippet>797</a>
+<a href=#798 id=798 data-nosnippet>798</a>        <span class="self">self</span>.inner()
+<a href=#799 id=799 data-nosnippet>799</a>            .channel
+<a href=#800 id=800 data-nosnippet>800</a>            .request(
+<a href=#801 id=801 data-nosnippet>801</a>                <span class="self">self</span>.id(),
+<a href=#802 id=802 data-nosnippet>802</a>                DataConsumerSetBufferedAmountLowThresholdRequest { threshold },
+<a href=#803 id=803 data-nosnippet>803</a>            )
+<a href=#804 id=804 data-nosnippet>804</a>            .<span class="kw">await
+<a href=#805 id=805 data-nosnippet>805</a>    </span>}
+<a href=#806 id=806 data-nosnippet>806</a>
+<a href=#807 id=807 data-nosnippet>807</a>    <span class="doccomment">/// Sets subchannels to the worker DataConsumer.
+<a href=#808 id=808 data-nosnippet>808</a>    </span><span class="kw">pub async fn </span>set_subchannels(<span class="kw-2">&amp;</span><span class="self">self</span>, subchannels: Vec&lt;u16&gt;) -&gt; <span class="prelude-ty">Result</span>&lt;(), RequestError&gt; {
+<a href=#809 id=809 data-nosnippet>809</a>        <span class="kw">let </span>response = <span class="self">self
+<a href=#810 id=810 data-nosnippet>810</a>            </span>.inner()
+<a href=#811 id=811 data-nosnippet>811</a>            .channel
+<a href=#812 id=812 data-nosnippet>812</a>            .request(<span class="self">self</span>.id(), DataConsumerSetSubchannelsRequest { subchannels })
+<a href=#813 id=813 data-nosnippet>813</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#814 id=814 data-nosnippet>814</a>
+<a href=#815 id=815 data-nosnippet>815</a>        <span class="kw-2">*</span><span class="self">self</span>.inner().subchannels.lock() = response.subchannels;
+<a href=#816 id=816 data-nosnippet>816</a>
+<a href=#817 id=817 data-nosnippet>817</a>        <span class="prelude-val">Ok</span>(())
+<a href=#818 id=818 data-nosnippet>818</a>    }
+<a href=#819 id=819 data-nosnippet>819</a>
+<a href=#820 id=820 data-nosnippet>820</a>    <span class="doccomment">/// Adds a subchannel to the worker DataConsumer.
+<a href=#821 id=821 data-nosnippet>821</a>    </span><span class="kw">pub async fn </span>add_subchannel(<span class="kw-2">&amp;</span><span class="self">self</span>, subchannel: u16) -&gt; <span class="prelude-ty">Result</span>&lt;(), RequestError&gt; {
+<a href=#822 id=822 data-nosnippet>822</a>        <span class="kw">let </span>response = <span class="self">self
+<a href=#823 id=823 data-nosnippet>823</a>            </span>.inner()
+<a href=#824 id=824 data-nosnippet>824</a>            .channel
+<a href=#825 id=825 data-nosnippet>825</a>            .request(<span class="self">self</span>.id(), DataConsumerAddSubchannelRequest { subchannel })
+<a href=#826 id=826 data-nosnippet>826</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#827 id=827 data-nosnippet>827</a>
+<a href=#828 id=828 data-nosnippet>828</a>        <span class="kw-2">*</span><span class="self">self</span>.inner().subchannels.lock() = response.subchannels;
+<a href=#829 id=829 data-nosnippet>829</a>
+<a href=#830 id=830 data-nosnippet>830</a>        <span class="prelude-val">Ok</span>(())
+<a href=#831 id=831 data-nosnippet>831</a>    }
+<a href=#832 id=832 data-nosnippet>832</a>
+<a href=#833 id=833 data-nosnippet>833</a>    <span class="doccomment">/// Removes a subchannel to the worker DataConsumer.
+<a href=#834 id=834 data-nosnippet>834</a>    </span><span class="kw">pub async fn </span>remove_subchannel(<span class="kw-2">&amp;</span><span class="self">self</span>, subchannel: u16) -&gt; <span class="prelude-ty">Result</span>&lt;(), RequestError&gt; {
+<a href=#835 id=835 data-nosnippet>835</a>        <span class="kw">let </span>response = <span class="self">self
+<a href=#836 id=836 data-nosnippet>836</a>            </span>.inner()
+<a href=#837 id=837 data-nosnippet>837</a>            .channel
+<a href=#838 id=838 data-nosnippet>838</a>            .request(
+<a href=#839 id=839 data-nosnippet>839</a>                <span class="self">self</span>.id(),
+<a href=#840 id=840 data-nosnippet>840</a>                DataConsumerRemoveSubchannelRequest { subchannel },
+<a href=#841 id=841 data-nosnippet>841</a>            )
+<a href=#842 id=842 data-nosnippet>842</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#843 id=843 data-nosnippet>843</a>
+<a href=#844 id=844 data-nosnippet>844</a>        <span class="kw-2">*</span><span class="self">self</span>.inner().subchannels.lock() = response.subchannels;
+<a href=#845 id=845 data-nosnippet>845</a>
+<a href=#846 id=846 data-nosnippet>846</a>        <span class="prelude-val">Ok</span>(())
+<a href=#847 id=847 data-nosnippet>847</a>    }
+<a href=#848 id=848 data-nosnippet>848</a>
+<a href=#849 id=849 data-nosnippet>849</a>    <span class="doccomment">/// Callback is called when a message has been received from the corresponding data producer.
+<a href=#850 id=850 data-nosnippet>850</a>    ///
+<a href=#851 id=851 data-nosnippet>851</a>    /// # Notes on usage
+<a href=#852 id=852 data-nosnippet>852</a>    /// Just available in direct transports, this is, those created via
+<a href=#853 id=853 data-nosnippet>853</a>    /// [`Router::create_direct_transport`](crate::router::Router::create_direct_transport).
+<a href=#854 id=854 data-nosnippet>854</a>    </span><span class="kw">pub fn </span>on_message&lt;F: Fn(<span class="kw-2">&amp;</span>WebRtcMessage&lt;<span class="lifetime">'_</span>&gt;) + Send + Sync + <span class="lifetime">'static</span>&gt;(
+<a href=#855 id=855 data-nosnippet>855</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#856 id=856 data-nosnippet>856</a>        callback: F,
+<a href=#857 id=857 data-nosnippet>857</a>    ) -&gt; HandlerId {
+<a href=#858 id=858 data-nosnippet>858</a>        <span class="self">self</span>.inner().handlers.message.add(Arc::new(callback))
+<a href=#859 id=859 data-nosnippet>859</a>    }
+<a href=#860 id=860 data-nosnippet>860</a>
+<a href=#861 id=861 data-nosnippet>861</a>    <span class="doccomment">/// Callback is called when a message could not be sent because the SCTP send buffer was full.
+<a href=#862 id=862 data-nosnippet>862</a>    </span><span class="kw">pub fn </span>on_sctp_send_buffer_full&lt;F: Fn() + Send + Sync + <span class="lifetime">'static</span>&gt;(
+<a href=#863 id=863 data-nosnippet>863</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#864 id=864 data-nosnippet>864</a>        callback: F,
+<a href=#865 id=865 data-nosnippet>865</a>    ) -&gt; HandlerId {
+<a href=#866 id=866 data-nosnippet>866</a>        <span class="self">self</span>.inner()
+<a href=#867 id=867 data-nosnippet>867</a>            .handlers
+<a href=#868 id=868 data-nosnippet>868</a>            .sctp_send_buffer_full
+<a href=#869 id=869 data-nosnippet>869</a>            .add(Arc::new(callback))
+<a href=#870 id=870 data-nosnippet>870</a>    }
+<a href=#871 id=871 data-nosnippet>871</a>
+<a href=#872 id=872 data-nosnippet>872</a>    <span class="doccomment">/// Emitted when the underlying SCTP association buffered bytes drop down to the value set with
+<a href=#873 id=873 data-nosnippet>873</a>    /// [`DataConsumer::set_buffered_amount_low_threshold`].
+<a href=#874 id=874 data-nosnippet>874</a>    ///
+<a href=#875 id=875 data-nosnippet>875</a>    /// # Notes on usage
+<a href=#876 id=876 data-nosnippet>876</a>    /// Only applicable for consumers of type `Sctp`.
+<a href=#877 id=877 data-nosnippet>877</a>    </span><span class="kw">pub fn </span>on_buffered_amount_low&lt;F: Fn(u32) + Send + Sync + <span class="lifetime">'static</span>&gt;(
+<a href=#878 id=878 data-nosnippet>878</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#879 id=879 data-nosnippet>879</a>        callback: F,
+<a href=#880 id=880 data-nosnippet>880</a>    ) -&gt; HandlerId {
+<a href=#881 id=881 data-nosnippet>881</a>        <span class="self">self</span>.inner()
+<a href=#882 id=882 data-nosnippet>882</a>            .handlers
+<a href=#883 id=883 data-nosnippet>883</a>            .buffered_amount_low
+<a href=#884 id=884 data-nosnippet>884</a>            .add(Arc::new(callback))
+<a href=#885 id=885 data-nosnippet>885</a>    }
+<a href=#886 id=886 data-nosnippet>886</a>
+<a href=#887 id=887 data-nosnippet>887</a>    <span class="doccomment">/// Callback is called when the associated data producer is closed for whatever reason. The data
+<a href=#888 id=888 data-nosnippet>888</a>    /// consumer itself is also closed.
+<a href=#889 id=889 data-nosnippet>889</a>    </span><span class="kw">pub fn </span>on_data_producer_close&lt;F: FnOnce() + Send + <span class="lifetime">'static</span>&gt;(<span class="kw-2">&amp;</span><span class="self">self</span>, callback: F) -&gt; HandlerId {
+<a href=#890 id=890 data-nosnippet>890</a>        <span class="self">self</span>.inner()
+<a href=#891 id=891 data-nosnippet>891</a>            .handlers
+<a href=#892 id=892 data-nosnippet>892</a>            .data_producer_close
+<a href=#893 id=893 data-nosnippet>893</a>            .add(Box::new(callback))
+<a href=#894 id=894 data-nosnippet>894</a>    }
+<a href=#895 id=895 data-nosnippet>895</a>
+<a href=#896 id=896 data-nosnippet>896</a>    <span class="doccomment">/// Callback is called when the data consumer or its associated data producer is
+<a href=#897 id=897 data-nosnippet>897</a>    /// paused and, as result, the data consumer becomes paused.
+<a href=#898 id=898 data-nosnippet>898</a>    </span><span class="kw">pub fn </span>on_pause&lt;F: Fn() + Send + Sync + <span class="lifetime">'static</span>&gt;(<span class="kw-2">&amp;</span><span class="self">self</span>, callback: F) -&gt; HandlerId {
+<a href=#899 id=899 data-nosnippet>899</a>        <span class="self">self</span>.inner().handlers.pause.add(Arc::new(callback))
+<a href=#900 id=900 data-nosnippet>900</a>    }
+<a href=#901 id=901 data-nosnippet>901</a>
+<a href=#902 id=902 data-nosnippet>902</a>    <span class="doccomment">/// Callback is called when the data consumer or its associated data producer is
+<a href=#903 id=903 data-nosnippet>903</a>    /// resumed and, as result, the data consumer is no longer paused.
+<a href=#904 id=904 data-nosnippet>904</a>    </span><span class="kw">pub fn </span>on_resume&lt;F: Fn() + Send + Sync + <span class="lifetime">'static</span>&gt;(<span class="kw-2">&amp;</span><span class="self">self</span>, callback: F) -&gt; HandlerId {
+<a href=#905 id=905 data-nosnippet>905</a>        <span class="self">self</span>.inner().handlers.resume.add(Arc::new(callback))
+<a href=#906 id=906 data-nosnippet>906</a>    }
+<a href=#907 id=907 data-nosnippet>907</a>
+<a href=#908 id=908 data-nosnippet>908</a>    <span class="doccomment">/// Callback is called when the associated data producer is paused.
+<a href=#909 id=909 data-nosnippet>909</a>    </span><span class="kw">pub fn </span>on_data_producer_pause&lt;F: Fn() + Send + Sync + <span class="lifetime">'static</span>&gt;(
+<a href=#910 id=910 data-nosnippet>910</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#911 id=911 data-nosnippet>911</a>        callback: F,
+<a href=#912 id=912 data-nosnippet>912</a>    ) -&gt; HandlerId {
+<a href=#913 id=913 data-nosnippet>913</a>        <span class="self">self</span>.inner()
+<a href=#914 id=914 data-nosnippet>914</a>            .handlers
+<a href=#915 id=915 data-nosnippet>915</a>            .data_producer_pause
+<a href=#916 id=916 data-nosnippet>916</a>            .add(Arc::new(callback))
+<a href=#917 id=917 data-nosnippet>917</a>    }
+<a href=#918 id=918 data-nosnippet>918</a>
+<a href=#919 id=919 data-nosnippet>919</a>    <span class="doccomment">/// Callback is called when the associated data producer is resumed.
+<a href=#920 id=920 data-nosnippet>920</a>    </span><span class="kw">pub fn </span>on_data_producer_resume&lt;F: Fn() + Send + Sync + <span class="lifetime">'static</span>&gt;(
+<a href=#921 id=921 data-nosnippet>921</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#922 id=922 data-nosnippet>922</a>        callback: F,
+<a href=#923 id=923 data-nosnippet>923</a>    ) -&gt; HandlerId {
+<a href=#924 id=924 data-nosnippet>924</a>        <span class="self">self</span>.inner()
+<a href=#925 id=925 data-nosnippet>925</a>            .handlers
+<a href=#926 id=926 data-nosnippet>926</a>            .data_producer_resume
+<a href=#927 id=927 data-nosnippet>927</a>            .add(Arc::new(callback))
+<a href=#928 id=928 data-nosnippet>928</a>    }
+<a href=#929 id=929 data-nosnippet>929</a>
+<a href=#930 id=930 data-nosnippet>930</a>    <span class="doccomment">/// Callback is called when the transport this data consumer belongs to is closed for whatever
+<a href=#931 id=931 data-nosnippet>931</a>    /// reason. The data consumer itself is also closed.
+<a href=#932 id=932 data-nosnippet>932</a>    </span><span class="kw">pub fn </span>on_transport_close&lt;F: FnOnce() + Send + <span class="lifetime">'static</span>&gt;(<span class="kw-2">&amp;</span><span class="self">self</span>, callback: F) -&gt; HandlerId {
+<a href=#933 id=933 data-nosnippet>933</a>        <span class="self">self</span>.inner()
+<a href=#934 id=934 data-nosnippet>934</a>            .handlers
+<a href=#935 id=935 data-nosnippet>935</a>            .transport_close
+<a href=#936 id=936 data-nosnippet>936</a>            .add(Box::new(callback))
+<a href=#937 id=937 data-nosnippet>937</a>    }
+<a href=#938 id=938 data-nosnippet>938</a>
+<a href=#939 id=939 data-nosnippet>939</a>    <span class="doccomment">/// Callback is called when the data consumer is closed for whatever reason.
+<a href=#940 id=940 data-nosnippet>940</a>    ///
+<a href=#941 id=941 data-nosnippet>941</a>    /// NOTE: Callback will be called in place if data consumer is already closed.
+<a href=#942 id=942 data-nosnippet>942</a>    </span><span class="kw">pub fn </span>on_close&lt;F: FnOnce() + Send + <span class="lifetime">'static</span>&gt;(<span class="kw-2">&amp;</span><span class="self">self</span>, callback: F) -&gt; HandlerId {
+<a href=#943 id=943 data-nosnippet>943</a>        <span class="kw">let </span>handler_id = <span class="self">self</span>.inner().handlers.close.add(Box::new(callback));
+<a href=#944 id=944 data-nosnippet>944</a>        <span class="kw">if </span><span class="self">self</span>.inner().closed.load(Ordering::Relaxed) {
+<a href=#945 id=945 data-nosnippet>945</a>            <span class="self">self</span>.inner().handlers.close.call_simple();
+<a href=#946 id=946 data-nosnippet>946</a>        }
+<a href=#947 id=947 data-nosnippet>947</a>        handler_id
+<a href=#948 id=948 data-nosnippet>948</a>    }
+<a href=#949 id=949 data-nosnippet>949</a>
+<a href=#950 id=950 data-nosnippet>950</a>    <span class="doccomment">/// Downgrade `DataConsumer` to [`WeakDataConsumer`] instance.
+<a href=#951 id=951 data-nosnippet>951</a>    </span><span class="attr">#[must_use]
+<a href=#952 id=952 data-nosnippet>952</a>    </span><span class="kw">pub fn </span>downgrade(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; WeakDataConsumer {
+<a href=#953 id=953 data-nosnippet>953</a>        WeakDataConsumer {
+<a href=#954 id=954 data-nosnippet>954</a>            inner: Arc::downgrade(<span class="self">self</span>.inner()),
+<a href=#955 id=955 data-nosnippet>955</a>        }
+<a href=#956 id=956 data-nosnippet>956</a>    }
+<a href=#957 id=957 data-nosnippet>957</a>
+<a href=#958 id=958 data-nosnippet>958</a>    <span class="kw">fn </span>inner(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>Arc&lt;Inner&gt; {
+<a href=#959 id=959 data-nosnippet>959</a>        <span class="kw">match </span><span class="self">self </span>{
+<a href=#960 id=960 data-nosnippet>960</a>            DataConsumer::Regular(data_consumer) =&gt; <span class="kw-2">&amp;</span>data_consumer.inner,
+<a href=#961 id=961 data-nosnippet>961</a>            DataConsumer::Direct(data_consumer) =&gt; <span class="kw-2">&amp;</span>data_consumer.inner,
+<a href=#962 id=962 data-nosnippet>962</a>        }
+<a href=#963 id=963 data-nosnippet>963</a>    }
+<a href=#964 id=964 data-nosnippet>964</a>}
+<a href=#965 id=965 data-nosnippet>965</a>
+<a href=#966 id=966 data-nosnippet>966</a><span class="kw">impl </span>DirectDataConsumer {
+<a href=#967 id=967 data-nosnippet>967</a>    <span class="doccomment">/// Sends direct messages from the Rust process.
+<a href=#968 id=968 data-nosnippet>968</a>    </span><span class="kw">pub async fn </span>send(<span class="kw-2">&amp;</span><span class="self">self</span>, message: WebRtcMessage&lt;<span class="lifetime">'_</span>&gt;) -&gt; <span class="prelude-ty">Result</span>&lt;(), RequestError&gt; {
+<a href=#969 id=969 data-nosnippet>969</a>        <span class="kw">let </span>(ppid, payload) = message.into_ppid_and_payload();
+<a href=#970 id=970 data-nosnippet>970</a>
+<a href=#971 id=971 data-nosnippet>971</a>        <span class="self">self</span>.inner
+<a href=#972 id=972 data-nosnippet>972</a>            .channel
+<a href=#973 id=973 data-nosnippet>973</a>            .request(
+<a href=#974 id=974 data-nosnippet>974</a>                <span class="self">self</span>.inner.id,
+<a href=#975 id=975 data-nosnippet>975</a>                DataConsumerSendRequest {
+<a href=#976 id=976 data-nosnippet>976</a>                    ppid,
+<a href=#977 id=977 data-nosnippet>977</a>                    payload: payload.into_owned(),
+<a href=#978 id=978 data-nosnippet>978</a>                },
+<a href=#979 id=979 data-nosnippet>979</a>            )
+<a href=#980 id=980 data-nosnippet>980</a>            .<span class="kw">await
+<a href=#981 id=981 data-nosnippet>981</a>    </span>}
+<a href=#982 id=982 data-nosnippet>982</a>}
+<a href=#983 id=983 data-nosnippet>983</a>
+<a href=#984 id=984 data-nosnippet>984</a><span class="doccomment">/// [`WeakDataConsumer`] doesn't own data consumer instance on mediasoup-worker and will not prevent
+<a href=#985 id=985 data-nosnippet>985</a>/// one from being destroyed once last instance of regular [`DataConsumer`] is dropped.
+<a href=#986 id=986 data-nosnippet>986</a>///
+<a href=#987 id=987 data-nosnippet>987</a>/// [`WeakDataConsumer`] vs [`DataConsumer`] is similar to [`Weak`] vs [`Arc`].
+<a href=#988 id=988 data-nosnippet>988</a></span><span class="attr">#[derive(Clone)]
+<a href=#989 id=989 data-nosnippet>989</a></span><span class="kw">pub struct </span>WeakDataConsumer {
+<a href=#990 id=990 data-nosnippet>990</a>    inner: Weak&lt;Inner&gt;,
+<a href=#991 id=991 data-nosnippet>991</a>}
+<a href=#992 id=992 data-nosnippet>992</a>
+<a href=#993 id=993 data-nosnippet>993</a><span class="kw">impl </span>fmt::Debug <span class="kw">for </span>WeakDataConsumer {
+<a href=#994 id=994 data-nosnippet>994</a>    <span class="kw">fn </span>fmt(<span class="kw-2">&amp;</span><span class="self">self</span>, f: <span class="kw-2">&amp;mut </span>fmt::Formatter&lt;<span class="lifetime">'_</span>&gt;) -&gt; fmt::Result {
+<a href=#995 id=995 data-nosnippet>995</a>        f.debug_struct(<span class="string">"WeakDataConsumer"</span>).finish()
+<a href=#996 id=996 data-nosnippet>996</a>    }
+<a href=#997 id=997 data-nosnippet>997</a>}
+<a href=#998 id=998 data-nosnippet>998</a>
+<a href=#999 id=999 data-nosnippet>999</a><span class="kw">impl </span>WeakDataConsumer {
+<a href=#1000 id=1000 data-nosnippet>1000</a>    <span class="doccomment">/// Attempts to upgrade `WeakDataConsumer` to [`DataConsumer`] if last instance of one wasn't
+<a href=#1001 id=1001 data-nosnippet>1001</a>    /// dropped yet.
+<a href=#1002 id=1002 data-nosnippet>1002</a>    </span><span class="attr">#[must_use]
+<a href=#1003 id=1003 data-nosnippet>1003</a>    </span><span class="kw">pub fn </span>upgrade(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;DataConsumer&gt; {
+<a href=#1004 id=1004 data-nosnippet>1004</a>        <span class="kw">let </span>inner = <span class="self">self</span>.inner.upgrade()<span class="question-mark">?</span>;
+<a href=#1005 id=1005 data-nosnippet>1005</a>
+<a href=#1006 id=1006 data-nosnippet>1006</a>        <span class="kw">let </span>data_consumer = <span class="kw">if </span>inner.direct {
+<a href=#1007 id=1007 data-nosnippet>1007</a>            DataConsumer::Direct(DirectDataConsumer { inner })
+<a href=#1008 id=1008 data-nosnippet>1008</a>        } <span class="kw">else </span>{
+<a href=#1009 id=1009 data-nosnippet>1009</a>            DataConsumer::Regular(RegularDataConsumer { inner })
+<a href=#1010 id=1010 data-nosnippet>1010</a>        };
+<a href=#1011 id=1011 data-nosnippet>1011</a>
+<a href=#1012 id=1012 data-nosnippet>1012</a>        <span class="prelude-val">Some</span>(data_consumer)
+<a href=#1013 id=1013 data-nosnippet>1013</a>    }
+<a href=#1014 id=1014 data-nosnippet>1014</a>}</code></pre></div></section></main></div></body>
+<!-- Mirrored from docs.rs/mediasoup/latest/src/mediasoup/router/data_consumer.rs.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 05 Dec 2025 01:52:17 GMT -->
+</html>

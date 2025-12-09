@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["PipeTransport","PipeTransportOptions","PipeTransportRemoteParameters","PipeTransportStat","WeakPipeTransport"]};

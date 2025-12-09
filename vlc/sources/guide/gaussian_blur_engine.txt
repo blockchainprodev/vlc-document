@@ -1,0 +1,210 @@
+/*****************************************************************************
+ * Gaussian blur engine (separable). Requires:
+ *   - blur_region_t or similar region struct (x,y,w,h,radius)
+ *   - blur_sys_t with tmp_buf/tmp_buf_size fields for scratch memory
+ *
+ * Functions provided:
+ *   - int gaussian_blur_plane(blur_sys_t *sys, uint8_t *plane, int pitch, int w, int h,
+ *                              int rx, int ry, int rw, int rh, int radius);
+ *
+ * Usage:
+ *   - For Y plane: call with Y plane pointer, y_pitch, y_w, y_h, region coords.
+ *   - For U/V plane (I420): call with subsampled coords (cx,cy,cw,ch) and plane dims.
+ *
+ * Returns 0 on success, non-zero on failure (allocation).
+ *****************************************************************************/
+
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* Build 1D Gaussian kernel (float normalized). radius >= 1. 
+   Caller free()s returned pointer. ksize_out receives kernel length. */
+static float *gaussian_build_kernel(int radius, int *ksize_out)
+{
+    if (radius <= 0) {
+        if (ksize_out) *ksize_out = 0;
+        return NULL;
+    }
+    int ksize = 2 * radius + 1;
+    float sigma = (radius > 0) ? (radius / 2.0f) : 0.5f; /* heuristic */
+    float s2 = 2.0f * sigma * sigma;
+    float *k = malloc(sizeof(float) * ksize);
+    if (!k) return NULL;
+
+    float sum = 0.0f;
+    for (int i = -radius; i <= radius; ++i) {
+        float v = expf(- (i * i) / s2);
+        k[i + radius] = v;
+        sum += v;
+    }
+    /* normalize */
+    for (int i = 0; i < ksize; ++i) k[i] /= sum;
+    if (ksize_out) *ksize_out = ksize;
+    return k;
+}
+
+/* Ensure tmp buffer in sys is at least bytes long. Returns 0 on success. */
+static int gaussian_ensure_tmp(blur_sys_t *sys, size_t bytes)
+{
+    if (!sys) return -1;
+    if (sys->tmp_buf_size >= bytes) return 0;
+    uint8_t *nb = realloc(sys->tmp_buf, bytes);
+    if (!nb) return -1;
+    sys->tmp_buf = nb;
+    sys->tmp_buf_size = bytes;
+    return 0;
+}
+
+/* Horizontal pass: reads src plane, writes into tmp_buf (region-sized, row-major with stride rw) */
+static void gaussian_pass_horizontal(const uint8_t *src, int src_pitch,
+                                     uint8_t *tmp, int rw, int rh,
+                                     int rx, int ry, int full_w, int full_h,
+                                     const float *kernel, int ksize, int radius)
+{
+    /* For each row in region */
+    for (int yy = 0; yy < rh; ++yy) {
+        int sy = ry + yy;
+        const uint8_t *src_line = src + sy * src_pitch;
+        uint8_t *dst_row = tmp + (size_t)yy * rw;
+
+        for (int xx = 0; xx < rw; ++xx) {
+            int sx = rx + xx;
+            float acc = 0.0f;
+
+            /* convolution over kernel */
+            for (int k = -radius; k <= radius; ++k) {
+                int px = sx + k;
+                if (px < 0) px = 0;
+                else if (px >= full_w) px = full_w - 1;
+                acc += kernel[k + radius] * (float)src_line[px];
+            }
+            /* clamp and store */
+            int v = (int)(acc + 0.5f);
+            if (v < 0) v = 0;
+            else if (v > 255) v = 255;
+            dst_row[xx] = (uint8_t)v;
+        }
+    }
+}
+
+/* Vertical pass: reads tmp buffer (row-major rw) and writes back into dst plane at proper positions */
+static void gaussian_pass_vertical(uint8_t *dst, int dst_pitch,
+                                   const uint8_t *tmp, int rw, int rh,
+                                   int rx, int ry, int full_w, int full_h,
+                                   const float *kernel, int ksize, int radius)
+{
+    for (int yy = 0; yy < rh; ++yy) {
+        int dst_y = ry + yy;
+        uint8_t *dst_line = dst + dst_y * dst_pitch;
+        for (int xx = 0; xx < rw; ++xx) {
+            int dst_x = rx + xx;
+            float acc = 0.0f;
+
+            for (int k = -radius; k <= radius; ++k) {
+                int py = dst_y + k;
+                if (py < 0) py = 0;
+                else if (py >= full_h) py = full_h - 1;
+                /* tmp is indexed relative to region: row (py-ry) */
+                int tmp_row = py - ry;
+                if (tmp_row < 0) tmp_row = 0;
+                else if (tmp_row >= rh) tmp_row = rh - 1;
+                acc += kernel[k + radius] * (float)tmp_row >=0 ? tmp[tmp_row * rw + xx] : tmp[0 * rw + xx];
+            }
+            int v = (int)(acc + 0.5f);
+            if (v < 0) v = 0;
+            else if (v > 255) v = 255;
+            dst_line[dst_x] = (uint8_t)v;
+        }
+    }
+}
+
+/* Main gaussian blur for a single plane (operates only on region).
+   Returns 0 on success, non-zero on allocation failure. */
+static int gaussian_blur_plane(blur_sys_t *sys, uint8_t *plane, int pitch, int full_w, int full_h,
+                               int rx, int ry, int rw, int rh, int radius)
+{
+    if (!sys || !plane || rw <= 0 || rh <= 0) return -1;
+    if (radius <= 0) return 0; /* no-op */
+
+    /* clamp region to plane */
+    if (rx < 0) { rw += rx; rx = 0; }
+    if (ry < 0) { rh += ry; ry = 0; }
+    if (rx + rw > full_w) rw = full_w - rx;
+    if (ry + rh > full_h) rh = full_h - ry;
+    if (rw <= 0 || rh <= 0) return 0;
+
+    int ksize;
+    float *kernel = gaussian_build_kernel(radius, &ksize);
+    if (!kernel) return -1;
+
+    size_t tmp_bytes = (size_t)rw * (size_t)rh; /* tmp holds rows of width rw */
+    if (gaussian_ensure_tmp(sys, tmp_bytes) != 0) {
+        free(kernel);
+        return -1;
+    }
+    uint8_t *tmp = sys->tmp_buf;
+
+    /* Horizontal pass: src plane -> tmp (region-sized) */
+    gaussian_pass_horizontal(plane, pitch, tmp, rw, rh, rx, ry, full_w, full_h, kernel, ksize, radius);
+
+    /* Vertical pass: tmp -> dst plane */
+    /* We'll write per-destination row and column */
+    for (int yy = 0; yy < rh; ++yy) {
+        int dst_y = ry + yy;
+        uint8_t *dst_line = plane + dst_y * pitch;
+        for (int xx = 0; xx < rw; ++xx) {
+            float acc = 0.0f;
+            for (int k = -radius; k <= radius; ++k) {
+                int py = dst_y + k;
+                if (py < 0) py = 0;
+                else if (py >= full_h) py = full_h - 1;
+                int tmp_row = py - ry;
+                if (tmp_row < 0) tmp_row = 0;
+                else if (tmp_row >= rh) tmp_row = rh - 1;
+                acc += kernel[k + radius] * (float)tmp[tmp_row * rw + xx];
+            }
+            int v = (int)(acc + 0.5f);
+            if (v < 0) v = 0; else if (v > 255) v = 255;
+            dst_line[rx + xx] = (uint8_t)v;
+        }
+    }
+
+    free(kernel);
+    return 0;
+}
+
+/* Convenience wrapper that applies gaussian blur to Y plane then chroma (I420).
+   Assumes caller has computed chroma coords (cx,cy,cw,ch) and radii if needed.
+   Returns 0 on success (best-effort), non-zero on allocation error.
+*/
+static int gaussian_blur_region_i420(blur_sys_t *sys, picture_t *pic,
+                                     int rx, int ry, int rw, int rh, int radius)
+{
+    if (!sys || !pic) return -1;
+    /* Y plane */
+    if (gaussian_blur_plane(sys, pic->p[0].p_pixels, pic->p[0].i_pitch,
+                            pic->p[0].i_visible_width, pic->p[0].i_visible_height,
+                            rx, ry, rw, rh, radius) != 0)
+        return -1;
+
+    /* Chroma: scale region */
+    int cx = rx / 2, cy = ry / 2;
+    int cw = (rw + 1) / 2, ch = (rh + 1) / 2;
+    int cr = (radius + 1) / 2;
+    if (cr < 1) cr = 1;
+
+    /* U plane */
+    if (gaussian_blur_plane(sys, pic->p[1].p_pixels, pic->p[1].i_pitch,
+                            pic->p[1].i_visible_width, pic->p[1].i_visible_height,
+                            cx, cy, cw, ch, cr) != 0)
+        return -1;
+
+    /* V plane */
+    if (gaussian_blur_plane(sys, pic->p[2].p_pixels, pic->p[2].i_pitch,
+                            pic->p[2].i_visible_width, pic->p[2].i_visible_height,
+                            cx, cy, cw, ch, cr) != 0)
+        return -1;
+
+    return 0;
+}

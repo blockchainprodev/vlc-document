@@ -1,0 +1,296 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+
+<!-- Mirrored from vlc-user-documentation.readthedocs.io/en/latest/addons/extensions.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 08 Dec 2025 01:30:57 GMT -->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Extensions &mdash; VLC User Documentation 1.0.0 documentation</title>
+  
+
+  
+  
+    <link rel="shortcut icon" href="../_static/favicon.png"/>
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../_static/jquery.js"></script>
+        <script type="text/javascript" src="../_static/underscore.js"></script>
+        <script type="text/javascript" src="../_static/doctools.js"></script>
+        <script type="text/javascript" src="../_static/language_data.js"></script>
+        
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/theme_overide.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Skins" href="skins.html" />
+    <link rel="prev" title="Add-ons" href="index.html" /> 
+
+<!-- RTD Extra Head -->
+
+<!-- 
+Always link to the latest version, as canonical.
+http://docs.readthedocs.org/en/latest/canonical.html
+-->
+<link rel="canonical" href="extensions.html" />
+
+
+
+<script type="text/javascript" src="../_static/readthedocs-data.js"></script>
+
+<!-- Add page-specific data, which must exist in the page js, not global -->
+<script type="text/javascript">
+READTHEDOCS_DATA['page'] = "addons/extensions"
+READTHEDOCS_DATA['source_suffix'] = ".rst"
+</script>
+
+
+
+<!-- end RTD <extrahead> -->
+<script async type="text/javascript" src="../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="vlc-user-documentation" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/addons/extensions.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #4595BA" >
+          
+
+          
+            <a href="../index-2.html" class="icon icon-home"> VLC User Documentation
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="https://vlc-user-documentation.readthedocs.io/en/latest/search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../gettingstarted/index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userguide/index.html">User Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../settings/index.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tipsandtricks/index.html">Tips &amp; Tricks</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Add-ons</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Extensions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#installing-extensions-from-our-website">Installing Extensions from our website</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#installing-extensions-diretly-from-vlc">Installing Extensions diretly from VLC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#installing-extensions-in-lua">Installing Extensions in lua</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="skins.html">Skins</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../support/index.html">Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary/index.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index-2.html">VLC User Documentation</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index-2.html">Docs</a> &raquo;</li>
+        
+          <li><a href="index.html">Add-ons</a> &raquo;</li>
+        
+      <li>Extensions</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://gitlab.com/Didicodes/vlc-user-documentation/blob/master/addons/extensions.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="extensions">
+<h1>Extensions<a class="headerlink" href="#extensions" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="installing-extensions-from-our-website">
+<h2>Installing Extensions from our website<a class="headerlink" href="#installing-extensions-from-our-website" title="Permalink to this headline">¶</a></h2>
+<p>To do this, select your preferred extension from the official <a class="reference external" href="http://addons.videolan.org/">VLC addon website</a> and download it to your computer.
+After the extension has been downloaded successfully, copy the downloaded file to this location <code class="file docutils literal notranslate"><span class="pre">C:\Users\UserName\AppData\Roaming\vlc\lua\extensions</span></code>.
+Then restart VLC and voila, you’re done.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Add-ons can also be activated by clicking on <span class="menuselection">Tools ‣ Plugins and extensions ‣ Extensions</span> on the menu bar.</p>
+</div>
+</div>
+<div class="section" id="installing-extensions-diretly-from-vlc">
+<h2>Installing Extensions diretly from VLC<a class="headerlink" href="#installing-extensions-diretly-from-vlc" title="Permalink to this headline">¶</a></h2>
+<p>If you want to install an extension directly from your VLC media player, then follow the steps below:</p>
+<ol class="arabic simple">
+<li><p>Open VLC media player on your computer.</p></li>
+<li><p>On the menu bar, select <span class="menuselection">Tools ‣ Plugins and extensions</span>.</p></li>
+</ol>
+<div class="figure align-center">
+<img alt="../_images/plugins&amp;extensions.PNG" src="../_images/plugins%26extensions.png" />
+</div>
+<ol class="arabic simple" start="3">
+<li><p>On the <span class="guilabel">Plugins and extensions</span> dialogue box, you will find all the extensions and plugins created by third parties for VLC. If you cant find any, click on the <span class="guilabel">find more add-ons online</span>. This will sync VLC withe the addons avaliable on our official <a class="reference external" href="http://addons.videolan.org/">VLC addon website</a>.</p></li>
+<li><p>Click on the <span class="guilabel">Extensions</span> to see a list of available extensions. On seeing any interesting extension from the list, click on the <span class="guilabel">Install</span> button. Voilà, you’ve successfully installed your first extension on VLC.</p></li>
+</ol>
+</div>
+<div class="section" id="installing-extensions-in-lua">
+<h2>Installing Extensions in lua<a class="headerlink" href="#installing-extensions-in-lua" title="Permalink to this headline">¶</a></h2>
+<p>VLC also allows you to install extensions in <a class="reference external" href="https://www.lua.org/">Lua language</a>. Follow the steps below to get upto speed on how to do this.</p>
+<ol class="arabic simple">
+<li><p>In order to install the extension in .lua go to the file path <code class="file docutils literal notranslate"><span class="pre">C:\Users\UserName\AppData\Roaming\vlc\lua\extensions</span></code>. Copy the lua file to install the extension.</p></li>
+<li><p>If the lua folder is not found, simply create a folder with the name <code class="file docutils literal notranslate"><span class="pre">lua</span></code> in the previous <code class="file docutils literal notranslate"><span class="pre">vlc</span></code> directory. Inside the <code class="file docutils literal notranslate"><span class="pre">lua</span></code> folder, create another folder by name <code class="file docutils literal notranslate"><span class="pre">extensions</span></code> and copy the lua file inside it.</p></li>
+<li><p>Once the lua file is copied, the extension will be uploaded and installed.</p></li>
+<li><p>Run a video in VLC media player to test and enable the extension.</p></li>
+</ol>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="skins.html" class="btn btn-neutral float-right" title="Skins" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="index.html" class="btn btn-neutral float-left" title="Add-ons" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2019, Edidiong Asikpo
+      
+        <span class="commit">
+          Revision <code>6bc77f9e</code>.
+        </span>
+      
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+   
+
+</body>
+
+<!-- Mirrored from vlc-user-documentation.readthedocs.io/en/latest/addons/extensions.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 08 Dec 2025 01:30:57 GMT -->
+</html>

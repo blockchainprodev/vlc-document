@@ -1,0 +1,21 @@
+Decoded frame (YUV planes)
+    └─(Option A: YUV planar zero-copy)─> CVPixelBuffer with planar bytes (CVMetalTextureCache => Y/U/V textures)
+    └─(Option B: colorspace-converted RGBA already)─> RGBA CVPixelBuffer (CVMetalTextureCache => srcTex)
+
+If YUV planar path chosen:
+    [Compute] YUV->RGB (compute) -> rgbTex
+Else
+    rgbTex = srcTex
+
+Optional: blur region (compute)
+    Step 1: gaussian_blur_horiz(src=rgbTex -> tmpTex) (region masked in params)
+    Step 2: gaussian_blur_vert(src=tmpTex -> rgbTex) (writes back)
+
+Composite:
+    Inputs: rgbTex, overlayTex (OSD/logo), subtitleTex (glyphs)
+    [Render pass using renderPipelineComposite]
+        fragment: sample rgbTex, overlayTex, subtitleTex -> premul_over compositing
+    Output -> drawable (screen) or next stage
+
+Presentation:
+    MTLCommandBuffer commit -> present drawable

@@ -1,0 +1,6 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+.readthedocs.io	TRUE	/	FALSE	1999999999	__cf_bm	Y5ZwrvXVX0UqgzNnv5MQeeykeNlMCiZe_EfBL2Vm1Ic-1765095638-1.0.1.1-VO4jFTji45BgGhAXAgDXfHuZzXuoHKkG1wI54MhQNYrTNCdvFEg0XOy0hj4X1UN3288.cqfNTYGN4GlZHo86swtCa2w_XqXo4X_x4M4xL9s
+.readthedocs.io	TRUE	/	FALSE	1999999999	_cfuvid	QPjEvgl.0ACYXHJYOFbReMsj8eAODuSx8BNZ6Q3VDHI-1765095638593-0.0.1.1-604800000
+vlc-user-documentation.readthedocs.io	TRUE	/	FALSE	1999999999	SameSite	None
+

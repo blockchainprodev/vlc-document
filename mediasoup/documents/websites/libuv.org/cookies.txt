@@ -1,0 +1,6 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+.docs.libuv.org	TRUE	/	FALSE	1999999999	__cf_bm	yv5Ypx5myWsPgpVJY91abpaqgkNixIf0VF0A.LbahOI-1764842913-1.0.1.1-t.ebBPnzqtin8GtMLMhsMLRCuOEZXdbm4lbPXpHIm30LXxrIDkX1MjO3OabNdrI9beliSejfgSNclyIRLEXdw6lXjhb9H2jQ2ypPtWYPY7c
+.docs.libuv.org	TRUE	/	FALSE	1999999999	_cfuvid	Ez2qcV_cq6RsVNtUrbxR3VJQsY5PwrRXsOOvTzsXWZY-1764842913914-0.0.1.1-604800000
+docs.libuv.org	TRUE	/	FALSE	1999999999	SameSite	None
+

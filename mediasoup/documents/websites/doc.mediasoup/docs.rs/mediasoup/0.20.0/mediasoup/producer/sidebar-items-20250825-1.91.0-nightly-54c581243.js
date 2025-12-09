@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Producer","ProducerTraceEventData","ProducerTraceEventType","ProducerType","Rotation"],"struct":["BitrateByLayer","DirectProducer","PipedProducer","ProducerId","ProducerOptions","ProducerScore","ProducerStat","ProducerVideoOrientation","RegularProducer","WeakProducer"]};

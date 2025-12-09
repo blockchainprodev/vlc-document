@@ -1,0 +1,447 @@
+<!DOCTYPE html><html lang="en">
+<!-- Mirrored from docs.rs/mediasoup/0.20.0/mediasoup/data_consumer/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 05 Dec 2025 01:51:40 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="A data consumer represents an endpoint capable of receiving data messages from a mediasoup `Router`."><title>mediasoup::data_consumer - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="/-/rustdoc.static/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../-/rustdoc.static/normalize-9960930a.css"><link rel="stylesheet" href="../../../../-/static/vendored0cad.css?0-6-0-42f000b7-2025-12-03" media="all" /><link rel="stylesheet" href="../../../../-/rustdoc.static/rustdoc-7dc20aaa.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="/-/rustdoc.static/" data-current-crate="mediasoup" data-themes="" data-resource-suffix="-20250825-1.91.0-nightly-54c581243" data-rustdoc-version="1.91.0-nightly (54c581243 2025-08-25)" data-channel="nightly" data-search-js="search-5fc2c5c0.js" data-stringdex-js="stringdex-0e748618.js" data-settings-js="settings-c38705f0.js" ><script src="../../../../-/rustdoc.static/storage-e2aeef58.js"></script><script defer src="../sidebar-items-20250825-1.91.0-nightly-54c581243.js"></script><script defer src="../../../../-/rustdoc.static/main-17c00ba7.js"></script><noscript><link rel="stylesheet" href="../../../../-/rustdoc.static/noscript-32bb7600.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../-/rustdoc.static/favicon-32x32-6580c154.png"><link rel="icon" type="image/svg+xml" href="https://docs.rs/-/rustdoc.static/favicon-044be391.svg"><link rel="stylesheet" href="../../../../-/static/rustdoc-2025-08-200cad.css?0-6-0-42f000b7-2025-12-03" media="all" /><link rel="stylesheet" href="../../../../-/static/font-awesome0cad.css?0-6-0-42f000b7-2025-12-03" media="all" />
+
+        <link rel="search" href="https://docs.rs/-/static/opensearch.xml" type="application/opensearchdescription+xml" title="Docs.rs" />
+
+        <script type="text/javascript">(function() {
+    function applyTheme(theme) {
+        if (theme) {
+            document.documentElement.dataset.docsRsTheme = theme;
+        }
+    }
+
+    window.addEventListener("storage", ev => {
+        if (ev.key === "rustdoc-theme") {
+            applyTheme(ev.newValue);
+        }
+    });
+
+    // see ./storage-change-detection.html for details
+    window.addEventListener("message", ev => {
+        if (ev.data && ev.data.storage && ev.data.storage.key === "rustdoc-theme") {
+            applyTheme(ev.data.storage.value);
+        }
+    });
+
+    applyTheme(window.localStorage.getItem("rustdoc-theme"));
+})();</script></head><body class="rustdoc-page">
+<div class="nav-container">
+    <div class="container">
+        <div class="pure-menu pure-menu-horizontal" role="navigation" aria-label="Main navigation">
+            <form action="https://docs.rs/releases/search"
+                  method="GET"
+                  id="nav-search-form"
+                  class="landing-search-form-nav  ">
+
+                
+                <a href="https://docs.rs/" class="pure-menu-heading pure-menu-link docsrs-logo" aria-label="Docs.rs">
+                    <span title="Docs.rs"><span class="fa fa-solid fa-cubes " aria-hidden="true"></span></span>
+                    <span class="title">Docs.rs</span>
+                </a><ul class="pure-menu-list">
+    <script id="crate-metadata" type="application/json">
+        
+        {
+            "name": "mediasoup",
+            "version": "0.20.0"
+        }
+    </script><li class="pure-menu-item pure-menu-has-children">
+            <a href="#" class="pure-menu-link crate-name" title="Cutting Edge WebRTC Video Conferencing in Rust">
+                <span class="fa fa-solid fa-cube " aria-hidden="true"></span>
+                <span class="title">mediasoup-0.20.0</span>
+            </a><div class="pure-menu-children package-details-menu">
+                
+                <ul class="pure-menu-list menu-item-divided">
+                    <li class="pure-menu-heading" id="crate-title">
+                        mediasoup 0.20.0
+                        <span id="clipboard" class="svg-clipboard" title="Copy crate name and version information"></span>
+                    </li><li class="pure-menu-item">
+                        <a href="https://docs.rs/crate/mediasoup/0.20.0" class="pure-menu-link description" title="See mediasoup in docs.rs">
+                            <span class="fa fa-solid fa-cube " aria-hidden="true"></span> Docs.rs crate page
+                        </a>
+                    </li><li class="pure-menu-item">
+                            <span class="pure-menu-link description"><span class="fa fa-solid fa-scale-unbalanced-flip " aria-hidden="true"></span>
+                            <a href="https://spdx.org/licenses/ISC" class="pure-menu-sublink">ISC</a></span>
+                        </li></ul>
+
+                <div class="pure-g menu-item-divided">
+                    <div class="pure-u-1-2 right-border">
+                        <ul class="pure-menu-list">
+                            <li class="pure-menu-heading">Links</li>
+
+                            <li class="pure-menu-item">
+                                    <a href="https://github.com/versatica/mediasoup" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-code-branch " aria-hidden="true"></span> Repository
+                                    </a>
+                                </li><li class="pure-menu-item">
+                                <a href="https://crates.io/crates/mediasoup" class="pure-menu-link" title="See mediasoup in crates.io">
+                                    <span class="fa fa-solid fa-cube " aria-hidden="true"></span> crates.io
+                                </a>
+                            </li>
+
+                            
+                            <li class="pure-menu-item">
+                                <a href="https://docs.rs/crate/mediasoup/0.20.0/source/" title="Browse source of mediasoup-0.20.0" class="pure-menu-link">
+                                    <span class="fa fa-solid fa-folder-open " aria-hidden="true"></span> Source
+                                </a>
+                            </li>
+                        </ul>
+                    </div><div class="pure-u-1-2">
+                        <ul class="pure-menu-list" id="topbar-owners">
+                            <li class="pure-menu-heading">Owners</li><li class="pure-menu-item">
+                                    <a href="https://crates.io/users/nazar-pc" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-user " aria-hidden="true"></span> nazar-pc
+                                    </a>
+                                </li><li class="pure-menu-item">
+                                    <a href="https://crates.io/users/jmillan" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-user " aria-hidden="true"></span> jmillan
+                                    </a>
+                                </li><li class="pure-menu-item">
+                                    <a href="https://crates.io/users/ibc" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-user " aria-hidden="true"></span> ibc
+                                    </a>
+                                </li></ul>
+                    </div>
+                </div>
+
+                <div class="pure-g menu-item-divided">
+                    <div class="pure-u-1-2 right-border">
+                        <ul class="pure-menu-list">
+                            <li class="pure-menu-heading">Dependencies</li>
+
+                            
+                            <li class="pure-menu-item">
+                                <div class="pure-menu pure-menu-scrollable sub-menu" tabindex="-1">
+                                    <ul class="pure-menu-list">
+                                        <li class="pure-menu-item"><a href="https://docs.rs/async-channel/^1.7.1/" class="pure-menu-link">
+                async-channel ^1.7.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-executor/^1.4.1/" class="pure-menu-link">
+                async-executor ^1.4.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-lock/^2.6.0/" class="pure-menu-link">
+                async-lock ^2.6.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-oneshot/^0.5.0/" class="pure-menu-link">
+                async-oneshot ^0.5.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-trait/^0.1.58/" class="pure-menu-link">
+                async-trait ^0.1.58
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/atomic-take/^1.0.0/" class="pure-menu-link">
+                atomic-take ^1.0.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/event-listener-primitives/^2.0.1/" class="pure-menu-link">
+                event-listener-primitives ^2.0.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/fastrand/^1.8.0/" class="pure-menu-link">
+                fastrand ^1.8.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/futures-lite/^1.12.0/" class="pure-menu-link">
+                futures-lite ^1.12.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/h264-profile-level-id/^0.2.0/" class="pure-menu-link">
+                h264-profile-level-id ^0.2.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/hash_hasher/^2.0.3/" class="pure-menu-link">
+                hash_hasher ^2.0.3
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/log/^0.4.17/" class="pure-menu-link">
+                log ^0.4.17
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/lru/^0.8.1/" class="pure-menu-link">
+                lru ^0.8.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/mediasoup-sys/^0.10.0/" class="pure-menu-link">
+                mediasoup-sys ^0.10.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/mediasoup-types/^0.2.1/" class="pure-menu-link">
+                mediasoup-types ^0.2.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/nohash-hasher/^0.2.0/" class="pure-menu-link">
+                nohash-hasher ^0.2.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/once_cell/^1.16.0/" class="pure-menu-link">
+                once_cell ^1.16.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/parking_lot/^0.12.1/" class="pure-menu-link">
+                parking_lot ^0.12.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/planus/^0.4.0/" class="pure-menu-link">
+                planus ^0.4.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/regex/^1.6.0/" class="pure-menu-link">
+                regex ^1.6.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/serde/^1.0.190/" class="pure-menu-link">
+                serde ^1.0.190
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/serde_json/^1.0.87/" class="pure-menu-link">
+                serde_json ^1.0.87
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/serde_repr/^0.1.9/" class="pure-menu-link">
+                serde_repr ^0.1.9
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/thiserror/^1.0.37/" class="pure-menu-link">
+                thiserror ^1.0.37
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/uuid/^1.2.1/" class="pure-menu-link">
+                uuid ^1.2.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/actix/^0.13.0/" class="pure-menu-link">
+                actix ^0.13.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/actix-web/^4.2.1/" class="pure-menu-link">
+                actix-web ^4.2.1
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/actix-web-actors/^4.1.0/" class="pure-menu-link">
+                actix-web-actors ^4.1.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-io/^1.10.0/" class="pure-menu-link">
+                async-io ^1.10.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/criterion/^0.4.0/" class="pure-menu-link">
+                criterion ^0.4.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/env_logger/^0.9.1/" class="pure-menu-link">
+                env_logger ^0.9.1
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/portpicker/^0.1.1/" class="pure-menu-link">
+                portpicker ^0.1.1
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pure-u-1-2">
+                        <ul class="pure-menu-list">
+                            <li class="pure-menu-heading">Versions</li>
+
+                            <li class="pure-menu-item">
+                                <div class="pure-menu pure-menu-scrollable sub-menu" id="releases-list" tabindex="-1" data-url="/crate/mediasoup/0.20.0/menus/releases/mediasoup/data_consumer/">
+                                    <span class="rotate"><span class="fa fa-solid fa-spinner " aria-hidden="true"></span></span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                    
+                    
+                    <div class="pure-g">
+                        <div class="pure-u-1">
+                            <ul class="pure-menu-list">
+                                <li>
+                                    <a href="https://docs.rs/crate/mediasoup/0.20.0" class="pure-menu-link">
+                                        <b>100%</b>
+                                        of the crate is documented
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div></div>
+        </li><li class="pure-menu-item pure-menu-has-children">
+                <a href="#" class="pure-menu-link" aria-label="Platform">
+                    <span class="fa fa-solid fa-gears " aria-hidden="true"></span>
+                    <span class="title">Platform</span>
+                </a>
+
+                
+                <ul class="pure-menu-children" id="platforms" data-url="/crate/mediasoup/0.20.0/menus/platforms/mediasoup/data_consumer/"><li class="pure-menu-item">
+            <a href="https://docs.rs/crate/mediasoup/0.20.0/target-redirect/mediasoup/data_consumer/" class="pure-menu-link" data-fragment="retain" rel="nofollow">x86_64-unknown-linux-gnu</a>
+        </li></ul>
+            </li><li class="pure-menu-item">
+                <a href="https://docs.rs/crate/mediasoup/0.20.0/features" title="Browse available feature flags of mediasoup-0.20.0" class="pure-menu-link">
+                    <span class="fa fa-solid fa-flag " aria-hidden="true"></span>
+                    <span class="title">Feature flags</span>
+                </a>
+            </li>
+        
+    
+</ul><div class="spacer"></div>
+                
+                
+
+<ul class="pure-menu-list">
+                    <li class="pure-menu-item pure-menu-has-children">
+                        <a href="#" class="pure-menu-link" aria-label="docs.rs">docs.rs</a>
+                        <ul class="pure-menu-children aligned-icons"><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about"><span class="fa fa-solid fa-circle-info " aria-hidden="true"></span> About docs.rs</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/badges"><span class="fa fa-brands fa-fonticons " aria-hidden="true"></span> Badges</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/builds"><span class="fa fa-solid fa-gears " aria-hidden="true"></span> Builds</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/metadata"><span class="fa fa-solid fa-table " aria-hidden="true"></span> Metadata</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/redirections"><span class="fa fa-solid fa-road " aria-hidden="true"></span> Shorthand URLs</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/download"><span class="fa fa-solid fa-download " aria-hidden="true"></span> Download</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/rustdoc-json"><span class="fa fa-solid fa-file-code " aria-hidden="true"></span> Rustdoc JSON</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/releases/queue"><span class="fa fa-solid fa-gears " aria-hidden="true"></span> Build queue</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://foundation.rust-lang.org/policies/privacy-policy/#docs.rs" target="_blank"><span class="fa fa-solid fa-shield-halved " aria-hidden="true"></span> Privacy policy</a></li></ul>
+                    </li>
+                </ul>
+                <ul class="pure-menu-list"><li class="pure-menu-item pure-menu-has-children">
+                        <a href="#" class="pure-menu-link" aria-label="Rust">Rust</a>
+                        <ul class="pure-menu-children">
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://www.rust-lang.org/" target="_blank">Rust website</a></li>
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/book/" target="_blank">The Book</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/std/" target="_blank">Standard Library API Reference</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/rust-by-example/" target="_blank">Rust by Example</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/cargo/guide/" target="_blank">The Cargo Guide</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/nightly/clippy" target="_blank">Clippy Documentation</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div id="search-input-nav">
+                    <label for="nav-search">
+                        <span class="fa fa-solid fa-magnifying-glass " aria-hidden="true"></span>
+                    </label>
+
+                    
+                    
+                    <input id="nav-search" name="query" type="text" aria-label="Find crate by search query" tabindex="-1"
+                        placeholder="Find crate"
+                        >
+                </div>
+            </form>
+        </div>
+    </div>
+</div><div class="rustdoc mod container-rustdoc" id="rustdoc_body_wrapper" tabindex="-1"><script async src="../../../../-/static/menu0cad.js?0-6-0-42f000b7-2025-12-03"></script>
+<script async src="../../../../-/static/index0cad.js?0-6-0-42f000b7-2025-12-03"></script>
+
+<iframe src="https://docs.rs/-/storage-change-detection.html" width="0" height="0" style="display: none"></iframe><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module data_consumer</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../index-2.html">mediasoup</a><span class="version">0.20.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module data_<wbr>consumer</a></h2><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index-2.html">In crate mediasoup</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index-2.html">mediasoup</a></div><h1>Module <span>data_<wbr>consumer</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/mediasoup/lib.rs.html#87">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>A data consumer represents an endpoint capable of receiving data messages from a mediasoup
+<a href="../router/struct.Router.html" title="struct mediasoup::router::Router"><code>Router</code></a>.</p>
+<p>A data consumer can use <a href="https://tools.ietf.org/html/rfc4960">SCTP</a> (AKA
+DataChannel) to receive those messages, or can directly receive them in the Rust application
+if the data consumer was created on top of a
+<a href="../direct_transport/struct.DirectTransport.html" title="struct mediasoup::direct_transport::DirectTransport"><code>DirectTransport</code></a>.</p>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.DataConsumerId.html" title="struct mediasoup::data_consumer::DataConsumerId">Data<wbr>Consumer<wbr>Id</a></dt><dd><a href="enum.DataConsumer.html" title="enum mediasoup::data_consumer::DataConsumer"><code>DataConsumer</code></a> identifier.</dd><dt><a class="struct" href="struct.DataConsumerOptions.html" title="struct mediasoup::data_consumer::DataConsumerOptions">Data<wbr>Consumer<wbr>Options</a></dt><dd><a href="enum.DataConsumer.html" title="enum mediasoup::data_consumer::DataConsumer"><code>DataConsumer</code></a> options.</dd><dt><a class="struct" href="struct.DataConsumerStat.html" title="struct mediasoup::data_consumer::DataConsumerStat">Data<wbr>Consumer<wbr>Stat</a></dt><dd>RTC statistics of the data consumer.</dd><dt><a class="struct" href="struct.DirectDataConsumer.html" title="struct mediasoup::data_consumer::DirectDataConsumer">Direct<wbr>Data<wbr>Consumer</a></dt><dd>Data consumer created on <a href="../direct_transport/struct.DirectTransport.html" title="struct mediasoup::direct_transport::DirectTransport"><code>DirectTransport</code></a>.</dd><dt><a class="struct" href="struct.RegularDataConsumer.html" title="struct mediasoup::data_consumer::RegularDataConsumer">Regular<wbr>Data<wbr>Consumer</a></dt><dd>Data consumer created on transport other than
+<a href="../direct_transport/struct.DirectTransport.html" title="struct mediasoup::direct_transport::DirectTransport"><code>DirectTransport</code></a>.</dd><dt><a class="struct" href="struct.WeakDataConsumer.html" title="struct mediasoup::data_consumer::WeakDataConsumer">Weak<wbr>Data<wbr>Consumer</a></dt><dd><a href="struct.WeakDataConsumer.html" title="struct mediasoup::data_consumer::WeakDataConsumer"><code>WeakDataConsumer</code></a> doesn’t own data consumer instance on mediasoup-worker and will not prevent
+one from being destroyed once last instance of regular <a href="enum.DataConsumer.html" title="enum mediasoup::data_consumer::DataConsumer"><code>DataConsumer</code></a> is dropped.</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.DataConsumer.html" title="enum mediasoup::data_consumer::DataConsumer">Data<wbr>Consumer</a></dt><dd>A data consumer represents an endpoint capable of receiving data messages from a mediasoup
+<a href="../router/struct.Router.html" title="struct mediasoup::router::Router"><code>Router</code></a>.</dd><dt><a class="enum" href="enum.DataConsumerType.html" title="enum mediasoup::data_consumer::DataConsumerType">Data<wbr>Consumer<wbr>Type</a></dt><dd>Data consumer type.</dd></dl></section></div></main></div></body>
+<!-- Mirrored from docs.rs/mediasoup/0.20.0/mediasoup/data_consumer/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 05 Dec 2025 01:51:40 GMT -->
+</html>

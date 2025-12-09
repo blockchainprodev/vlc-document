@@ -1,0 +1,463 @@
+// filter_metal_planar.mm
+#import <Foundation/Foundation.h>
+#import <Metal/Metal.h>
+#import <CoreVideo/CoreVideo.h>
+#import <CoreMedia/CoreMedia.h>
+
+#include <vlc_common.h>
+#include <vlc_plugin.h>
+#include <vlc_filter.h>
+
+#include <math.h>
+
+// Forward declare shader function names (from compiled library)
+static const char *kYUVToRGBKernelName = "compute_yuv_to_rgb"; // we'll include below shader string
+static const char *kBlurHName = "gaussian_blur_horiz_opt";
+static const char *kBlurVName = "gaussian_blur_vert_opt";
+
+struct filter_sys_t {
+    id<MTLDevice> device;
+    id<MTLCommandQueue> queue;
+    id<MTLLibrary> library;
+    id<MTLComputePipelineState> pipe_yuv2rgb;
+    id<MTLComputePipelineState> pipe_blur_h;
+    id<MTLComputePipelineState> pipe_blur_v;
+    id<MTLTexture> tmpTex1; // intermediate ping-pong
+    id<MTLTexture> tmpTex2;
+    CVMetalTextureCacheRef textureCache;
+    uint32_t radius;
+    float *weights;
+    size_t weights_count;
+};
+
+// ---------------- YUV->RGB compute kernel source (string) ----------------
+// For clarity we embed a small compute kernel as a string you can also move to a .metal file.
+static const char* kYUVToRGB_MetalSource = R"METAL(
+#include <metal_stdlib>
+using namespace metal;
+
+// Bindings:
+// texY plane -> texture2d<uint8_t, access::sample> ???    // we'll use float textures created with r8Unorm
+// Here: texY [[texture(0)]], texU [[texture(1)]], texV [[texture(2)]]
+// dst rgba [[texture(3)]]
+// params buffer(0): width,height, matrix, fullRange, chromaScale.x,chromaScale.y
+
+struct YUV2RGBParams {
+    uint width;
+    uint height;
+    int matrix; // 0 BT601, 1 BT709
+    int fullRange;
+    float2 chromaScale;
+};
+
+constant float3x3 kBT601_full = float3x3(
+    float3(1.0, 0.0, 1.402),
+    float3(1.0, -0.344136, -0.714136),
+    float3(1.0, 1.772, 0.0)
+);
+
+constant float3x3 kBT709_full = float3x3(
+    float3(1.0, 0.0, 1.5748),
+    float3(1.0, -0.187324, -0.468124),
+    float3(1.0, 1.8556, 0.0)
+);
+
+inline float3 limitedRangeExpand(float y, float u, float v) {
+    float Y = (y * 255.0 - 16.0) / 219.0;
+    float U = (u * 255.0 - 128.0) / 224.0;
+    float V = (v * 255.0 - 128.0) / 224.0;
+    return float3(Y, U, V);
+}
+
+inline float3 fullRangeNorm(float y, float u, float v) {
+    return float3(y, u - 0.5, v - 0.5);
+}
+
+kernel void compute_yuv_to_rgb(texture2d<float, access::sample> texY [[texture(0)]],
+                               texture2d<float, access::sample> texU [[texture(1)]],
+                               texture2d<float, access::sample> texV [[texture(2)]],
+                               texture2d<float, access::write> dst  [[texture(3)]],
+                               constant YUV2RGBParams &p [[buffer(0)]],
+                               uint2 gid [[thread_position_in_grid]])
+{
+    if (gid.x >= p.width || gid.y >= p.height) return;
+    float2 uv = float2(gid.x + 0.5, gid.y + 0.5);
+    uv.x /= float(p.width);
+    uv.y /= float(p.height);
+
+    constexpr sampler s(coord::normalized, address::clamp_to_edge, filter::linear);
+
+    float y = texY.sample(s, uv).r;
+    float2 chromaUV = uv * p.chromaScale;
+    float u = texU.sample(s, chromaUV).r;
+    float v = texV.sample(s, chromaUV).r;
+
+    float3 yuv;
+    if (p.fullRange != 0) yuv = fullRangeNorm(y,u,v);
+    else yuv = limitedRangeExpand(y,u,v);
+
+    float3 rgb;
+    if (p.matrix == 0) rgb = kBT601_full * yuv;
+    else rgb = kBT709_full * yuv;
+
+    dst.write(float4(rgb, 1.0), gid);
+}
+)METAL";
+
+// ---------------- end embedded kernel source ----------------
+
+static void compute_gaussian_weights(uint32_t radius, float sigma, float **outWeights, size_t *outCount) {
+    int r = (int)radius;
+    int n = 2*r + 1;
+    float *w = (float*)malloc(n * sizeof(float));
+    float sum = 0.0f;
+    float s2 = 2.0f * sigma * sigma;
+    for (int i = -r; i <= r; ++i) {
+        float v = expf(-(i*i) / s2);
+        w[i + r] = v;
+        sum += v;
+    }
+    for (int i = 0; i < n; ++i) w[i] /= sum;
+    *outWeights = w;
+    *outCount = n;
+}
+
+// Helper: create CVPixelBufferRef that wraps planar bytes from picture_t (I420)
+// This will not copy plane pointers; VLC must keep picture memory valid until pb released
+static CVPixelBufferRef CVPixelBufferCreateWithVLCPlanar(picture_t *pic) {
+    // Expect Y plane in p[0], U plane p[1], V plane p[2]
+    if (!pic || pic->i_planes < 3) return NULL;
+    void *ybase = pic->p[0].p_pixels;
+    void *ubase = pic->p[1].p_pixels;
+    void *vbase = pic->p[2].p_pixels;
+    size_t yPitch = pic->p[0].i_pitch;
+    size_t uPitch = pic->p[1].i_pitch;
+    size_t vPitch = pic->p[2].i_pitch;
+    size_t width = pic->p[0].i_visible_pitch ? (pic->p[0].i_visible_pitch) : pic->p[0].i_pitch;
+    size_t height = pic->p[0].i_lines;
+
+    // For I420 (planar), use kCVPixelFormatType_420YpCbCr8Planar
+    OSType fmt = kCVPixelFormatType_420YpCbCr8Planar;
+
+    // Set plane base pointers array
+    const void *planeBaseAddresses[3] = { ybase, ubase, vbase };
+    const size_t planeRowBytes[3] = { yPitch, uPitch, vPitch };
+    const size_t planeWidths[3] = { width, width/2, width/2 };
+    const size_t planeHeights[3] = { height, height/2, height/2 };
+
+    CFMutableDictionaryRef emptyAttr = CFDictionaryCreateMutable(kCFAllocatorDefault, 0,
+                                                                 &kCFTypeDictionaryKeyCallBacks,
+                                                                 &kCFTypeDictionaryValueCallBacks);
+    CVPixelBufferRef pb = NULL;
+
+    CVReturn err = CVPixelBufferCreateWithPlanarBytes(kCFAllocatorDefault,
+                                                      width,
+                                                      height,
+                                                      fmt,
+                                                      NULL, // data pointer unused when using plane base addresses
+                                                      0,
+                                                      3,
+                                                      planeBaseAddresses,
+                                                      planeWidths, // bytesPerRow or widths depending on API; use bytes-per-row here
+                                                      planeRowBytes,
+                                                      NULL,
+                                                      emptyAttr,
+                                                      &pb);
+    if (emptyAttr) CFRelease(emptyAttr);
+    if (err != kCVReturnSuccess) {
+        return NULL;
+    }
+    return pb;
+}
+
+// Create CVMetal textures for each plane using cache with plane index (0,1,2)
+static bool CreatePlaneTexturesFromPB(struct filter_sys_t *sys, CVPixelBufferRef pb,
+                                      CVMetalTextureRef outY, CVMetalTextureRef *outU, CVMetalTextureRef *outV,
+                                      id<MTLTexture> *texY, id<MTLTexture> *texU, id<MTLTexture> *texV)
+{
+    if (!sys->textureCache) return false;
+    // plane 0: Y - r8Unorm
+    size_t w = CVPixelBufferGetWidthOfPlane(pb, 0);
+    size_t h = CVPixelBufferGetHeightOfPlane(pb, 0);
+    CVMetalTextureRef yTexRef = NULL;
+    CVReturn r = CVMetalTextureCacheCreateTextureFromImage(kCFAllocatorDefault,
+                                                           sys->textureCache,
+                                                           pb,
+                                                           NULL,
+                                                           MTLPixelFormatR8Unorm,
+                                                           w, h, 0,
+                                                           &yTexRef);
+    if (r != kCVReturnSuccess || !yTexRef) return false;
+    *texY = CVMetalTextureGetTexture(yTexRef);
+    if (yTexRef) CFRelease(yTexRef);
+
+    // plane 1: U - r8Unorm
+    size_t uw = CVPixelBufferGetWidthOfPlane(pb, 1);
+    size_t uh = CVPixelBufferGetHeightOfPlane(pb, 1);
+    CVMetalTextureRef uTexRef = NULL;
+    r = CVMetalTextureCacheCreateTextureFromImage(kCFAllocatorDefault,
+                                                  sys->textureCache,
+                                                  pb, NULL,
+                                                  MTLPixelFormatR8Unorm,
+                                                  uw, uh, 1,
+                                                  &uTexRef);
+    if (r != kCVReturnSuccess || !uTexRef) return false;
+    *texU = CVMetalTextureGetTexture(uTexRef);
+    if (uTexRef) CFRelease(uTexRef);
+
+    // plane 2: V - r8Unorm
+    size_t vw = CVPixelBufferGetWidthOfPlane(pb, 2);
+    size_t vh = CVPixelBufferGetHeightOfPlane(pb, 2);
+    CVMetalTextureRef vTexRef = NULL;
+    r = CVMetalTextureCacheCreateTextureFromImage(kCFAllocatorDefault,
+                                                  sys->textureCache,
+                                                  pb, NULL,
+                                                  MTLPixelFormatR8Unorm,
+                                                  vw, vh, 2,
+                                                  &vTexRef);
+    if (r != kCVReturnSuccess || !vTexRef) return false;
+    *texV = CVMetalTextureGetTexture(vTexRef);
+    if (vTexRef) CFRelease(vTexRef);
+
+    return true;
+}
+
+// Create a destination BGRA pixel buffer (we will write final RGB here).
+static CVPixelBufferRef CreateDestBGRA(uint32_t width, uint32_t height) {
+    CFMutableDictionaryRef emptyAttr = CFDictionaryCreateMutable(kCFAllocatorDefault, 0,
+                                                                 &kCFTypeDictionaryKeyCallBacks,
+                                                                 &kCFTypeDictionaryValueCallBacks);
+    CVPixelBufferRef pb = NULL;
+    CVReturn err = CVPixelBufferCreate(kCFAllocatorDefault, width, height,
+                                      kCVPixelFormatType_32BGRA,
+                                      emptyAttr, &pb);
+    if (emptyAttr) CFRelease(emptyAttr);
+    if (err != kCVReturnSuccess) return NULL;
+    return pb;
+}
+
+// ------------------- main API functions used by VLC wrapper -------------------
+struct filter_sys_t* metal_filter_sys_create(filter_t *p_filter) {
+    struct filter_sys_t *sys = (struct filter_sys_t*)malloc(sizeof(*sys));
+    memset(sys,0,sizeof(*sys));
+    sys->device = MTLCreateSystemDefaultDevice();
+    if (!sys->device) { msg_Err(p_filter, "Metal not available"); free(sys); return NULL; }
+    sys->queue = [sys->device newCommandQueue];
+    if (!sys->queue) { msg_Err(p_filter, "no command queue"); free(sys); return NULL; }
+
+    // create texture cache
+    CVReturn r = CVMetalTextureCacheCreate(kCFAllocatorDefault, NULL, sys->device, NULL, &sys->textureCache);
+    if (r != kCVReturnSuccess) { msg_Err(p_filter, "CVMetalTextureCache create failed"); free(sys); return NULL; }
+
+    // compile embedded YUV->RGB kernel + load optimized blur code from file on disk or embed similarly
+    NSError *err = nil;
+    NSString *src = [NSString stringWithUTF8String:kYUVToRGB_MetalSource];
+    // load optimized blur source from resource file if you have it; for simplicity assume blur_optimized.metal lives at runtime path
+    NSString *path = @"/usr/local/share/vlc/modules/video_filter/metal/blur_optimized.metal"; // change as needed
+    NSString *blurSrc = nil;
+    if ([[NSFileManager defaultManager] fileExistsAtPath:path]) {
+        blurSrc = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:&err];
+        src = [src stringByAppendingString:@"\n"];
+        src = [src stringByAppendingString:blurSrc];
+    }
+    sys->library = [sys->device newLibraryWithSource:src options:nil error:&err];
+    if (!sys->library) { msg_Err(p_filter, "Metal library compile failed: %s", err.localizedDescription.UTF8String); metal_cleanup(sys); return NULL; }
+
+    id<MTLFunction> fy2r = [sys->library newFunctionWithName:@(kYUVToRGBKernelName)];
+    id<MTLFunction> fbh = [sys->library newFunctionWithName:@(kBlurHName)];
+    id<MTLFunction> fbv = [sys->library newFunctionWithName:@(kBlurVName)];
+    NSError *perr = nil;
+    sys->pipe_yuv2rgb = [sys->device newComputePipelineStateWithFunction:fy2r error:&perr];
+    if (perr) { msg_Err(p_filter, "yuv2rgb pipe error: %s", perr.localizedDescription.UTF8String); metal_cleanup(sys); return NULL; }
+    sys->pipe_blur_h = [sys->device newComputePipelineStateWithFunction:fbh error:&perr];
+    if (perr) { msg_Err(p_filter, "blurh pipe error: %s", perr.localizedDescription.UTF8String); metal_cleanup(sys); return NULL; }
+    sys->pipe_blur_v = [sys->device newComputePipelineStateWithFunction:fbv error:&perr];
+    if (perr) { msg_Err(p_filter, "blurv pipe error: %s", perr.localizedDescription.UTF8String); metal_cleanup(sys); return NULL; }
+
+    sys->radius = 7;
+    compute_gaussian_weights(sys->radius, sys->radius * 0.5f, &sys->weights, &sys->weights_count);
+
+    return sys;
+}
+
+void metal_filter_sys_destroy(struct filter_sys_t *sys) {
+    if (!sys) return;
+    if (sys->weights) free(sys->weights);
+    if (sys->tmpTex1) [sys->tmpTex1 release];
+    if (sys->tmpTex2) [sys->tmpTex2 release];
+    if (sys->pipe_yuv2rgb) [sys->pipe_yuv2rgb release];
+    if (sys->pipe_blur_h) [sys->pipe_blur_h release];
+    if (sys->pipe_blur_v) [sys->pipe_blur_v release];
+    if (sys->library) [sys->library release];
+    if (sys->queue) [sys->queue release];
+    if (sys->textureCache) { CFRelease(sys->textureCache); sys->textureCache = NULL; }
+    free(sys);
+}
+
+// Main per-frame processing: accepts planar YUV picture_t, produces BGRA CVPixelBuffer (GPU output)
+// You can adapt to write back to picture_t if you require, but that depends on VLC placement.
+picture_t* metal_filter_process(struct filter_sys_t *sys, picture_t *p_pic) {
+    if (!sys || !p_pic) return p_pic;
+
+    // 1. Wrap picture_t planar bytes into CVPixelBuffer (no copy)
+    CVPixelBufferRef pbSrc = CVPixelBufferCreateWithVLCPlanar(p_pic);
+    if (!pbSrc) {
+        msg_Err(NULL, "failed to create planar CVPixelBuffer");
+        return p_pic;
+    }
+
+    // 2. Create plane textures for Y, U, V
+    id<MTLTexture> texY = nil, texU = nil, texV = nil;
+    if (!CreatePlaneTexturesFromPB(sys, pbSrc, NULL, NULL, NULL, &texY, &texU, &texV)) {
+        msg_Err(NULL, "failed to create plane textures");
+        CFRelease(pbSrc);
+        return p_pic;
+    }
+
+    uint32_t width = (uint32_t)CVPixelBufferGetWidth(pbSrc);
+    uint32_t height = (uint32_t)CVPixelBufferGetHeight(pbSrc);
+
+    // 3. Create a destination BGRA pixel buffer and an MTLTexture for it (we will blit result into it or write into it)
+    CVPixelBufferRef pbDst = CreateDestBGRA(width, height);
+    if (!pbDst) { CFRelease(pbSrc); return p_pic; }
+    // Create CVMetalTexture for destination (plane 0)
+    CVMetalTextureRef dstTexRef = NULL;
+    CVReturn r = CVMetalTextureCacheCreateTextureFromImage(kCFAllocatorDefault, sys->textureCache, pbDst, NULL, MTLPixelFormatBGRA8Unorm, width, height, 0, &dstTexRef);
+    if (r != kCVReturnSuccess || !dstTexRef) { CFRelease(pbSrc); CFRelease(pbDst); return p_pic; }
+    id<MTLTexture> dstTex = CVMetalTextureGetTexture(dstTexRef);
+    if (dstTexRef) CFRelease(dstTexRef);
+
+    // 4. Create an intermediate RGB texture (floating point) to hold YUV->RGB output (same size)
+    if (!sys->tmpTex1 || sys->tmpTex1.width != width || sys->tmpTex1.height != height) {
+        if (sys->tmpTex1) [sys->tmpTex1 release];
+        MTLTextureDescriptor *desc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA8Unorm width:width height:height mipmapped:NO];
+        desc.usage = MTLTextureUsageShaderRead | MTLTextureUsageShaderWrite | MTLTextureUsageRenderTarget;
+        sys->tmpTex1 = [sys->device newTextureWithDescriptor:desc];
+        if (sys->tmpTex2) [sys->tmpTex2 release];
+        sys->tmpTex2 = [sys->device newTextureWithDescriptor:desc];
+    }
+
+    // 5. Upload weights buffer
+    id<MTLBuffer> weightBuf = [sys->device newBufferWithBytes:sys->weights length:sys->weights_count * sizeof(float) options:MTLResourceStorageModeShared];
+
+    // 6. Prepare params for YUV->RGB kernel
+    struct { uint32_t width; uint32_t height; int matrix; int fullRange; float2 chromaScale; } yuvParams;
+    yuvParams.width = width;
+    yuvParams.height = height;
+    yuvParams.matrix = 0; // BT.601 default - adjust as necessary
+    yuvParams.fullRange = 0; // limited range default
+    // compute chromaScale for 4:2:0 (I420)
+    yuvParams.chromaScale.x = 0.5f;
+    yuvParams.chromaScale.y = 0.5f;
+
+    id<MTLBuffer> yuvBuf = [sys->device newBufferWithBytes:&yuvParams length:sizeof(yuvParams) options:MTLResourceStorageModeShared];
+
+    // Command buffer & encoder
+    id<MTLCommandBuffer> cmd = [sys->queue commandBuffer];
+
+    // YUV->RGB pass
+    id<MTLComputeCommandEncoder> enc = [cmd computeCommandEncoder];
+    [enc setComputePipelineState:sys->pipe_yuv2rgb];
+    [enc setTexture:texY atIndex:0];
+    [enc setTexture:texU atIndex:1];
+    [enc setTexture:texV atIndex:2];
+    [enc setTexture:sys->tmpTex1 atIndex:3];
+    [enc setBuffer:yuvBuf offset:0 atIndex:0];
+
+    MTLSize grid = MTLSizeMake(width, height, 1);
+    MTLSize tg = MTLSizeMake(16, 16, 1);
+    [enc dispatchThreads:grid threadsPerThreadgroup:tg];
+    [enc endEncoding];
+
+    // Horizontal optimized blur: tmpTex1 -> tmpTex2
+    id<MTLComputeCommandEncoder> enc2 = [cmd computeCommandEncoder];
+    [enc2 setComputePipelineState:sys->pipe_blur_h];
+    [enc2 setTexture:sys->tmpTex1 atIndex:0];
+    [enc2 setTexture:sys->tmpTex2 atIndex:1];
+    [enc2 setBuffer:weightBuf offset:0 atIndex:0];
+
+    // blur params
+    struct { uint width; uint height; uint radius; float invWidth; float invHeight; float4 rect; } blurParams;
+    blurParams.width = width; blurParams.height = height; blurParams.radius = sys->radius;
+    blurParams.invWidth = 1.0f / (float)width; blurParams.invHeight = 1.0f / (float)height;
+    // full-screen rect by default
+    blurParams.rect = (vector_float4){0.0f, 0.0f, 1.0f, 1.0f};
+
+    id<MTLBuffer> blurBuf = [sys->device newBufferWithBytes:&blurParams length:sizeof(blurParams) options:MTLResourceStorageModeShared];
+    [enc2 setBuffer:blurBuf offset:0 atIndex:1];
+
+    [enc2 dispatchThreads:grid threadsPerThreadgroup:tg];
+    [enc2 endEncoding];
+
+    // Vertical optimized blur: tmpTex2 -> tmpTex1 (ping-pong)
+    id<MTLComputeCommandEncoder> enc3 = [cmd computeCommandEncoder];
+    [enc3 setComputePipelineState:sys->pipe_blur_v];
+    [enc3 setTexture:sys->tmpTex2 atIndex:0];
+    [enc3 setTexture:sys->tmpTex1 atIndex:1];
+    [enc3 setBuffer:weightBuf offset:0 atIndex:0];
+    [enc3 setBuffer:blurBuf offset:0 atIndex:1];
+    [enc3 dispatchThreads:grid threadsPerThreadgroup:tg];
+    [enc3 endEncoding];
+
+    // Blit copy tmpTex1 -> dstTex (CV-backed BGRA)
+    id<MTLBlitCommandEncoder> blit = [cmd blitCommandEncoder];
+    if (blit) {
+        MTLOrigin origin = {0,0,0};
+        MTLSize size = {width, height, 1};
+        [blit copyFromTexture:sys->tmpTex1 sourceSlice:0 sourceLevel:0 sourceOrigin:origin sourceSize:size toTexture:dstTex destinationSlice:0 destinationLevel:0 destinationOrigin:origin];
+        [blit endEncoding];
+    }
+
+    [cmd commit];
+    [cmd waitUntilCompleted];
+
+    // At this point pbDst contains the blurred BGRA result. How to integrate with VLC?
+    // Option A: present pbDst directly via the Metal output path (preferred if you installed this as a vout)
+    // Option B: copy pbDst bytes back into p_pic->p[0].p_pixels (costly CPU copy)
+    // For this example, we copy the dst pixels back into p_pic->p[0] if it is RGBA; otherwise you'd send pbDst to the vout.
+    // We'll detect if p_pic has single-plane RGBA and copy bytes back; otherwise leave pbDst for the vout.
+
+    // If p_pic is single-plane RGBA and big enough, copy dst bytes back into p_pic->p[0].p_pixels
+    if (p_pic->i_planes == 1) {
+        // read back dstTex bytes
+        size_t bytesPerRow = width * 4;
+        void *buf = malloc(bytesPerRow * height);
+        if (buf) {
+            MTLRegion region = MTLRegionMake2D(0, 0, width, height);
+            [dstTex getBytes:buf bytesPerRow:bytesPerRow fromRegion:region mipmapLevel:0];
+            // copy into p_pic->p[0].p_pixels row-by-row considering p_pitch
+            uint8_t *dstBase = p_pic->p[0].p_pixels;
+            size_t dstPitch = p_pic->p[0].i_pitch;
+            for (uint32_t y = 0; y < height; ++y) {
+                memcpy(dstBase + y * dstPitch, (uint8_t*)buf + y * bytesPerRow, bytesPerRow);
+            }
+            free(buf);
+        }
+    } else {
+        // otherwise, we could attach pbDst to a display path (not done here)
+    }
+
+    // cleanup
+    [weightBuf release];
+    [yuvBuf release];
+    [blurBuf release];
+    if (dstTexRef) CFRelease(dstTexRef);
+    CFRelease(pbSrc);
+    CFRelease(pbDst);
+
+    return p_pic;
+}
+
+static void metal_cleanup(struct filter_sys_t *sys) {
+    if (!sys) return;
+    if (sys->weights) free(sys->weights);
+    if (sys->tmpTex1) [sys->tmpTex1 release];
+    if (sys->tmpTex2) [sys->tmpTex2 release];
+    if (sys->pipe_blur_h) [sys->pipe_blur_h release];
+    if (sys->pipe_blur_v) [sys->pipe_blur_v release];
+    if (sys->pipe_yuv2rgb) [sys->pipe_yuv2rgb release];
+    if (sys->library) [sys->library release];
+    if (sys->queue) [sys->queue release];
+    if (sys->textureCache) { CFRelease(sys->textureCache); sys->textureCache = NULL; }
+    free(sys);
+}

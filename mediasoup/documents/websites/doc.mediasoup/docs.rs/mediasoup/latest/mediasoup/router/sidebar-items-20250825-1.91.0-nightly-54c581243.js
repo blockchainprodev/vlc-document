@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["NewRtpObserver","NewTransport","PipeDataProducerToRouterError","PipeProducerToRouterError","UpdateMediaCodecsError"],"struct":["PipeDataProducerToRouterPair","PipeProducerToRouterPair","PipeToRouterOptions","Router","RouterId","RouterOptions"]};

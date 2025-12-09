@@ -1,0 +1,47 @@
+package org.cocos2dx.cpp;
+
+import android.os.Bundle;
+
+import org.cocos2dx.lib.Cocos2dxActivity;
+
+import com.google.android.vending.expansion.zipfile.APKExpansionSupport;
+import com.google.android.vending.expansion.zipfile.ZipResourceFile;
+
+import java.io.InputStream;
+
+public class AppActivity extends Cocos2dxActivity {
+
+    private static ZipResourceFile expansionFile;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        try {
+            int versionCode = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+
+            // Load main OBB only
+            expansionFile =
+                APKExpansionSupport.getAPKExpansionZipFile(this, versionCode, 0);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public byte[] getObbBytes(String assetPath) {
+        try {
+            if (expansionFile == null) return null;
+
+            InputStream stream = expansionFile.getInputStream(assetPath);
+            if (stream == null) return null;
+
+            byte[] data = new byte[stream.available()];
+            stream.read(data);
+            stream.close();
+            return data;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}

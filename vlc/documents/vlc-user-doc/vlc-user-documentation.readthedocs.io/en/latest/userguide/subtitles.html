@@ -1,0 +1,319 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+
+<!-- Mirrored from vlc-user-documentation.readthedocs.io/en/latest/userguide/subtitles.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 08 Dec 2025 01:30:50 GMT -->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Subtitles &mdash; VLC User Documentation 1.0.0 documentation</title>
+  
+
+  
+  
+    <link rel="shortcut icon" href="../_static/favicon.png"/>
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../_static/jquery.js"></script>
+        <script type="text/javascript" src="../_static/underscore.js"></script>
+        <script type="text/javascript" src="../_static/doctools.js"></script>
+        <script type="text/javascript" src="../_static/language_data.js"></script>
+        
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/theme_overide.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Hotkeys" href="hotkeys.html" />
+    <link rel="prev" title="Video" href="video.html" /> 
+
+<!-- RTD Extra Head -->
+
+<!-- 
+Always link to the latest version, as canonical.
+http://docs.readthedocs.org/en/latest/canonical.html
+-->
+<link rel="canonical" href="subtitles.html" />
+
+
+
+<script type="text/javascript" src="../_static/readthedocs-data.js"></script>
+
+<!-- Add page-specific data, which must exist in the page js, not global -->
+<script type="text/javascript">
+READTHEDOCS_DATA['page'] = "userguide/subtitles"
+READTHEDOCS_DATA['source_suffix'] = ".rst"
+</script>
+
+
+
+<!-- end RTD <extrahead> -->
+<script async type="text/javascript" src="../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="vlc-user-documentation" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/userguide/subtitles.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #4595BA" >
+          
+
+          
+            <a href="../index-2.html" class="icon icon-home"> VLC User Documentation
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="https://vlc-user-documentation.readthedocs.io/en/latest/search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../gettingstarted/index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">User Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="media.html">Media</a></li>
+<li class="toctree-l2"><a class="reference internal" href="playback.html">Playback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio.html">Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="video.html">Video</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Subtitles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#media-with-included-subtitles">Media with included subtitles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#font-modifications">Font modifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#subtitles-files">Subtitles files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="hotkeys.html">Hotkeys</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../settings/index.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tipsandtricks/index.html">Tips &amp; Tricks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../addons/index.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support/index.html">Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary/index.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index-2.html">VLC User Documentation</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index-2.html">Docs</a> &raquo;</li>
+        
+          <li><a href="index.html">User Guides</a> &raquo;</li>
+        
+      <li>Subtitles</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://gitlab.com/Didicodes/vlc-user-documentation/blob/master/userguide/subtitles.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="subtitles">
+<h1>Subtitles<a class="headerlink" href="#subtitles" title="Permalink to this headline">¶</a></h1>
+<p>A subtitle is a textual version of a movie’s dialogue. Subtitles are helpful if you are viewing a movie that contains foreign language(s).
+In VLC, subtitles of the formats .cdg, .idx, .srt, .sub, .utf, .ass, .ssa, .aqt, .jss, .psb, .rt and smi are supported.</p>
+<div class="section" id="media-with-included-subtitles">
+<h2>Media with included subtitles<a class="headerlink" href="#media-with-included-subtitles" title="Permalink to this headline">¶</a></h2>
+<p>Many types of media can have embedded subtitles. VLC can read subtitles for the following media formats:</p>
+<ul class="simple">
+<li><p>DVD</p></li>
+<li><p>SVCD</p></li>
+<li><p>OGM files</p></li>
+<li><p>Matroska (MKV) files</p></li>
+</ul>
+<p>Subtitles are enabled by default in VLC media player. To disable them, click on the <span class="guilabel">Subtitle</span> menu to find available subtitles tracks
+for the file and select <span class="guilabel">Disable</span> to turn off the subtitles. Depending on the media, a description (language, for example) might be available for the track.</p>
+<p>To disable subtitles by default, go to <span class="menuselection">Tools ‣ Preferences ‣ Subtitles/OSD</span>, then uncheck the <span class="guilabel">Enable subtitles</span> checkbox and click <span class="guilabel">Save</span>.</p>
+<div class="figure align-center">
+<img alt="../_images/subtitle.PNG" src="../_images/subtitle.png" />
+</div>
+<p><strong>DVD</strong> and <strong>SVCD</strong> subtitles are merely images, so you won’t be able to change anything for them.
+<strong>OGM</strong> and <strong>Matroska</strong> subtitles are rendered text, so you will be able to change several options.</p>
+</div>
+<div class="section" id="font-modifications">
+<h2>Font modifications<a class="headerlink" href="#font-modifications" title="Permalink to this headline">¶</a></h2>
+<p>Text rendering options can be changed in the <span class="menuselection">Tools ‣ Preferences</span> tab. To change the font type and size, click on
+<span class="menuselection">Videos ‣ Subtitles/OSD</span> and from the dropdown menu of <span class="guilabel">Font</span> and <span class="guilabel">Font size</span>, choose your preferences.</p>
+<div class="figure align-center">
+<img alt="../_images/preferences_subtitles.jpg" src="../_images/preferences_subtitles.jpg" />
+</div>
+<p>You need to restart your stream for the font modifications to take effect.</p>
+</div>
+<div class="section" id="subtitles-files">
+<h2>Subtitles files<a class="headerlink" href="#subtitles-files" title="Permalink to this headline">¶</a></h2>
+<p>While modern file formats like <em>Matroska</em> or <em>OGM</em> can handle subtitles directly, older formats like AVI can’t.
+Therefore, a number of subtitles files formats have been created. You need two files: the video file and the
+subtitles file that only contains the text of the subtitles and timestamps.</p>
+<p>VLC can handle these types of subtitles files:</p>
+<ul class="simple">
+<li><p>MicroDVD</p></li>
+<li><p>SubRIP</p></li>
+<li><p>SubViewer</p></li>
+<li><p>SSA</p></li>
+<li><p>Sami</p></li>
+<li><p>Vobsub (this one is quite special: it is not made from text but from images, which means that you can’t change the fonts)</p></li>
+</ul>
+<p>To open and use a subtitles file, click on the <span class="guilabel">use a subtitle file</span> check box as seen in the picture below from the dialog box that appears when you click on <span class="guilabel">Open Multiple Files…</span>
+and select your file by clicking on the <span class="guilabel">Browse</span> button. There is also an option to set character encoding, alignment and size.</p>
+<div class="figure align-center">
+<img alt="../_images/use_subtitle.PNG" src="../_images/use_subtitle.png" />
+</div>
+<p>An alternative is loading subtitles from the <span class="menuselection">Video ‣ Subtitle Track</span> menu.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For Vobsub subtitles, you need to select the <em>.idx</em> file, not the <em>.sub</em> file. Encoding, alignment and size won’t have any effect for Vobsub subtitles.</p>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="hotkeys.html" class="btn btn-neutral float-right" title="Hotkeys" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="video.html" class="btn btn-neutral float-left" title="Video" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2019, Edidiong Asikpo
+      
+        <span class="commit">
+          Revision <code>6bc77f9e</code>.
+        </span>
+      
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+   
+
+</body>
+
+<!-- Mirrored from vlc-user-documentation.readthedocs.io/en/latest/userguide/subtitles.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 08 Dec 2025 01:30:52 GMT -->
+</html>

@@ -1,0 +1,364 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+
+<!-- Mirrored from vlc-user-documentation.readthedocs.io/en/latest/userguide/media.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 08 Dec 2025 01:30:37 GMT -->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Media &mdash; VLC User Documentation 1.0.0 documentation</title>
+  
+
+  
+  
+    <link rel="shortcut icon" href="../_static/favicon.png"/>
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../_static/jquery.js"></script>
+        <script type="text/javascript" src="../_static/underscore.js"></script>
+        <script type="text/javascript" src="../_static/doctools.js"></script>
+        <script type="text/javascript" src="../_static/language_data.js"></script>
+        
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/theme_overide.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Playback" href="playback.html" />
+    <link rel="prev" title="User Guides" href="index.html" /> 
+
+<!-- RTD Extra Head -->
+
+<!-- 
+Always link to the latest version, as canonical.
+http://docs.readthedocs.org/en/latest/canonical.html
+-->
+<link rel="canonical" href="media.html" />
+
+
+
+<script type="text/javascript" src="../_static/readthedocs-data.js"></script>
+
+<!-- Add page-specific data, which must exist in the page js, not global -->
+<script type="text/javascript">
+READTHEDOCS_DATA['page'] = "userguide/media"
+READTHEDOCS_DATA['source_suffix'] = ".rst"
+</script>
+
+
+
+<!-- end RTD <extrahead> -->
+<script async type="text/javascript" src="../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="vlc-user-documentation" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/userguide/media.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #4595BA" >
+          
+
+          
+            <a href="../index-2.html" class="icon icon-home"> VLC User Documentation
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="https://vlc-user-documentation.readthedocs.io/en/latest/search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../gettingstarted/index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">User Guides</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Media</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#playing-a-file">Playing a file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#playing-a-cd-dvd-vcd-blu-ray">Playing a CD/DVD/VCD/Blu-ray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#playing-a-network-stream">Playing a network stream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#playing-media-from-an-acquisition-card">Playing media from an acquisition card</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#video4linux">Video4Linux</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hauppauge-pvr-card">Hauppauge PVR card</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="playback.html">Playback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio.html">Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="video.html">Video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="subtitles.html">Subtitles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hotkeys.html">Hotkeys</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../settings/index.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tipsandtricks/index.html">Tips &amp; Tricks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../addons/index.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support/index.html">Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary/index.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index-2.html">VLC User Documentation</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index-2.html">Docs</a> &raquo;</li>
+        
+          <li><a href="index.html">User Guides</a> &raquo;</li>
+        
+      <li>Media</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://gitlab.com/Didicodes/vlc-user-documentation/blob/master/userguide/media.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="media">
+<h1>Media<a class="headerlink" href="#media" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="playing-a-file">
+<h2>Playing a file<a class="headerlink" href="#playing-a-file" title="Permalink to this headline">¶</a></h2>
+<p>To play a file, open the <span class="guilabel">Media menu</span> as seen in the picture below:</p>
+<div class="figure align-center">
+<img alt="../_images/media_homepage.PNG" src="../_images/media_homepage.png" />
+</div>
+<p>Then select the <span class="guilabel">Open File</span> menu item.</p>
+<div class="figure align-center">
+<img alt="../_images/open_file.PNG" src="../_images/open_file.png" />
+</div>
+<p>An Open File dialog box will appear. Select the file you want to open and select <span class="guilabel">Open</span>.</p>
+<div class="figure align-center">
+<img alt="../_images/movie.PNG" src="../_images/movie.png" />
+</div>
+<p>After you click <span class="guilabel">Open</span>, VLC will then start playing the designated file.</p>
+<p>An alternative to the aforementioned step is to simply drag and drop your file into the VLC main interface or the playlist window from the <strong class="program">File explorer</strong> on Windows and <strong class="program">Finder</strong> on Mac OS X</p>
+<div class="figure align-center">
+<img alt="../_images/main_media.PNG" src="../_images/main_media.png" />
+</div>
+</div>
+<div class="section" id="playing-a-cd-dvd-vcd-blu-ray">
+<h2>Playing a CD/DVD/VCD/Blu-ray<a class="headerlink" href="#playing-a-cd-dvd-vcd-blu-ray" title="Permalink to this headline">¶</a></h2>
+<p>To play a CD, VCD or a DVD, open the <span class="menuselection">Media ‣ Open Disc</span> menu item.</p>
+<div class="figure align-center">
+<img alt="../_images/open_disc.PNG" src="../_images/open_disc.png" />
+</div>
+<p>In the <span class="guilabel">Open Disk</span> dialog box as shown in the diagram below, select your preferred media type (DVD, Blu-ray, Audio CD, or SVCD/VCD).</p>
+<div class="figure align-center">
+<img alt="../_images/disc.PNG" src="../_images/disc.png" />
+</div>
+<p>You can either select the drive in which the media is located by selecting the drive letter from the <span class="guilabel">Disc Device</span> drop-down list, or you can click the <span class="guilabel">Browse</span> button, which will open a
+dialog box that you can use to browse for the media you wish to play with VLC. There is also an option for No DVD menus, when reading a DVD.</p>
+<p>If you want to start the DVD or VCD playback from a given title and chapter instead of from the beginning, you can set it using the <span class="guilabel">Title and Chapter</span> selectors.
+You can also set the Audio and Subtitles track using the selectors.</p>
+<div class="figure align-center">
+<img alt="../_images/starting_positions.PNG" src="../_images/starting_positions.png" />
+</div>
+<p>Click <span class="guilabel">Play</span> to start the playlist or <span class="guilabel">Cancel</span> to go back to the default screen of VLC.</p>
+<div class="figure align-center">
+<img alt="../_images/play.PNG" src="../_images/play.png" />
+</div>
+</div>
+<div class="section" id="playing-a-network-stream">
+<h2>Playing a network stream<a class="headerlink" href="#playing-a-network-stream" title="Permalink to this headline">¶</a></h2>
+<p>Streaming is a method of delivering audio or video content across a network without the need to download the media file
+before it is played. You can view or listen to the content as it arrives. It has the advantage that you don’t need to wait
+for large media files to finish downloading before playing them.</p>
+<p>VideoLan is designed to stream MPEG videos on high bandwidth networks. VLC can be used as a server to stream MPEG-1, MPEG-2 and
+MPEG-4 files, DVDs and live videos on the network in <a class="reference internal" href="../glossary/index.html#term-unicast"><span class="xref std std-term">Unicast</span></a> or <a class="reference internal" href="../glossary/index.html#term-multicast"><span class="xref std std-term">Multicast</span></a>. VLC is also used as a client to receive, decode and display MPEG streams. MPEG-1, MPEG-2 and MPEG-4 streams received from
+the network or an external device can be sent to one machine or a group of machines.</p>
+<div class="figure align-center">
+<img alt="../_images/Streamingdiag.jpg" src="../_images/Streamingdiag.jpg" />
+</div>
+<p>To play a network stream, click on <span class="menuselection">Media</span> on the menu bar and select <span class="menuselection">Open Network Stream</span>.
+The Open Media dialog box loads with the Network tab selected. In the tab, enter a network URL in the text box and click on <span class="guilabel">Play</span>.</p>
+<div class="figure align-center">
+<img alt="../_images/network.PNG" src="../_images/network.png" />
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When VLC plays a stream, the track slider shows the progress of the streamed file.</p>
+</div>
+</div>
+<div class="section" id="playing-media-from-an-acquisition-card">
+<h2>Playing media from an acquisition card<a class="headerlink" href="#playing-media-from-an-acquisition-card" title="Permalink to this headline">¶</a></h2>
+<p>To play from an acquisition card, click on the <span class="menuselection">Media menu ‣ Open Capture Device</span> menu as seen in the screenshot below.</p>
+<div class="figure align-center">
+<img alt="../_images/home_capturedevice.PNG" src="../_images/home_capturedevice.png" />
+</div>
+<p>After clicking on <span class="guilabel">Open Capture Device</span>, a dialog box will be
+displayed on the screen with different options and features to choose from.
+There, you can choose the preferred <span class="guilabel">Capture Mode</span> of your choice
+from the dropdown menu.</p>
+<p>Aside from the afore mentioned features of VLCs capture Device, see the more capabilities below;</p>
+<ol class="arabic simple">
+<li><p>You can change the <span class="guilabel">Video device name</span> and <span class="guilabel">Audio device name</span>.</p></li>
+<li><p>Users can also adjust the configuration for these devices by clicking <span class="guilabel">Configure</span>.</p></li>
+<li><p>Users can set the size of the video that will be played by the Direct Show plugin and options such as <span class="guilabel">Device Properties</span> and <span class="guilabel">Tuner Properties</span> by clicking <span class="guilabel">Advanced Options</span>.</p></li>
+</ol>
+<div class="section" id="video4linux">
+<h3>Video4Linux<a class="headerlink" href="#video4linux" title="Permalink to this headline">¶</a></h3>
+<p>For Video4Linux devices, you can set the name of the
+video and audio devices using the <span class="guilabel">Video device name</span> and <span class="guilabel">Audio device name</span> text inputs. The <span class="guilabel">Advanced options</span> button allows you to select some further
+settings useful in some rare cases, such as the chroma of the input (the way colors are encoded) and the size of the input buffer.</p>
+</div>
+<div class="section" id="hauppauge-pvr-card">
+<h3>Hauppauge PVR card<a class="headerlink" href="#hauppauge-pvr-card" title="Permalink to this headline">¶</a></h3>
+<p>To use a Hauppauge PVR card, select the <span class="guilabel">PVR</span> tab in the <span class="guilabel">Open</span> dialog box. Use the <span class="guilabel">Device</span> text input to set
+the device of the card you want to use. You can set the Norm of the tuner (PAL, SECAM or NTSC) by using the <span class="guilabel">Norm</span> Drop Down. The <span class="guilabel">Frequency</span> selector allows
+you to set the frequency of the tuner (in kHz), the bitrate selector to set the bitrate of the resulting encoded stream (in bit/s). The <span class="guilabel">Advanced Options</span>
+button allows to set some more settings, such as the size of the encoded video (in pixels), its framerate (in frame per second), the interval between 2 key frames, etc.</p>
+<p>To start <strong>playback from an acquisition card</strong>, click <span class="guilabel">Play</span>.</p>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="playback.html" class="btn btn-neutral float-right" title="Playback" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="index.html" class="btn btn-neutral float-left" title="User Guides" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2019, Edidiong Asikpo
+      
+        <span class="commit">
+          Revision <code>6bc77f9e</code>.
+        </span>
+      
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+   
+
+</body>
+
+<!-- Mirrored from vlc-user-documentation.readthedocs.io/en/latest/userguide/media.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 08 Dec 2025 01:30:43 GMT -->
+</html>

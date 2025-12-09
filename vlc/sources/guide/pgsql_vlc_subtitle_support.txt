@@ -1,0 +1,12 @@
+Enable optional multiple subtitle rendering (experimental)
+
+- Add per-track enabled flag (input_item)
+- Manage decoder instances per enabled subtitle track
+- Tag subpictures with track_id and layer
+- Renderer composes multiple subpictures per frame (primary + secondary)
+- Qt UI: preferences checkbox "Enable multiple subtitles (experimental)" and checkbox menu for subtitle tracks
+- Default: disabled (no change in behavior unless enabled)
+Limitations: ASS with absolute positions may overlap; hardware-accelerated output may need additional conversions.
+
+Signed-off-by: Your Name <you@example.com>
+DCO: Yes

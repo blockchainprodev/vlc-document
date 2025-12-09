@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+MKV="multi_subs.mkv"
+LOG="vlc_multi_subs.log"
+PREFS="$HOME/.config/vlc/vlcrc" # adjust path
+
+# enable experimental multi subtitle in vlc config
+# (if pref name is 'subtitles.multiple.enabled' in vlcrc style)
+# Append a config line if not present
+grep -q "^subtitles\.multiple\.enabled=" "$PREFS" || echo "subtitles.multiple.enabled=1" >> "$PREFS"
+sed -i 's/^subtitles\.multiple\.enabled=.*/subtitles.multiple.enabled=1/' "$PREFS"
+
+# run cvlc with debug logging to file
+cvlc --verbose 2 --file-logging --logfile="$LOG" "$MKV" &
+VLC_PID=$!
+
+# wait a few seconds for playback to start
+sleep 4
+
+# take an x11 screenshot of the VLC window (for visual verification)
+# requires 'import' (ImageMagick) or 'scrot'
+SC="vlc_frame.png"
+import -window root "$SC" || scrot "$SC"
+
+# Wait 10 seconds while playback continues
+sleep 10
+
+# kill VLC
+kill $VLC_PID
+wait $VLC_PID 2>/dev/null || true
+
+# provide a quick report
+echo "-- last 200 lines of vlc log --"
+tail -n 200 "$LOG"
+echo "-- saved screenshot: $SC --"

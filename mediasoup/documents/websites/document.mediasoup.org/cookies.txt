@@ -1,0 +1,7 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+github.com	TRUE	/	FALSE	1999999999	_gh_sess	9Yozo7vPfJcEjGEYZoPzUxVe%2BeC9sHs9XaLF%2BRBF6NKXAo9gySqRkCjqxXG1OhezZidt%2FBTr1UflAevKrEMpNsDKF5H1wf8bzTlpOkJo10j6wv%2FaBiXHQe5zwwJB%2Fgs%2BbNssTnVgomXOuw%2FKQb2Hr1YaZFHQO3xlzT7Ae56UHhnAG4xjgSzEpDraWzsMRc%2BhL6uSk6843jNbT%2Bz6HRLNqvnLSInfss8feEpq7tVwzW4UhH9dDlIhN%2B87PnHPpCrqrcvvX73mEf8elXw2rl9VWA%3D%3D--q0AOU9bIW5El8bkY--LNT2mqjKkrlj9qMaNqYS0g%3D%3D
+github.com	TRUE	/	FALSE	1999999999	_octo	GH1.1.2000176162.1764680577
+github.com	TRUE	/	FALSE	1999999999	logged_in	no
+github.com	TRUE	/	FALSE	1999999999	SameSite	Lax
+

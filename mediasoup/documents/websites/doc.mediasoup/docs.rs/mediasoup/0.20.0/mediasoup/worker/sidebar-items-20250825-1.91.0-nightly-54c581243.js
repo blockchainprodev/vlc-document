@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["CreateRouterError","CreateWebRtcServerError","ExitError","RequestError","RtpCapabilitiesError","WorkerLogLevel","WorkerLogTag"],"struct":["Worker","WorkerDtlsFiles","WorkerId","WorkerSettings","WorkerUpdateSettings"]};

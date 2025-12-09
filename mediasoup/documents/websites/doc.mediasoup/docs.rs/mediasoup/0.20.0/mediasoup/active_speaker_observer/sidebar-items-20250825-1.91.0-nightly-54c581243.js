@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["ActiveSpeakerObserver","ActiveSpeakerObserverDominantSpeaker","ActiveSpeakerObserverOptions","WeakActiveSpeakerObserver"]};

@@ -1,0 +1,621 @@
+<!DOCTYPE html><html lang="en">
+<!-- Mirrored from docs.rs/mediasoup/latest/mediasoup/transport/trait.Transport.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 05 Dec 2025 01:49:53 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="A transport connects an endpoint with a mediasoup router and enables transmission of media in both directions by means of `Producer`, `Consumer`, `DataProducer` and `DataConsumer` instances created on it."><title>Transport in mediasoup::transport - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="/-/rustdoc.static/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../-/rustdoc.static/normalize-9960930a.css"><link rel="stylesheet" href="../../../../-/static/vendored0cad.css?0-6-0-42f000b7-2025-12-03" media="all" /><link rel="stylesheet" href="../../../../-/rustdoc.static/rustdoc-7dc20aaa.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="/-/rustdoc.static/" data-current-crate="mediasoup" data-themes="" data-resource-suffix="-20250825-1.91.0-nightly-54c581243" data-rustdoc-version="1.91.0-nightly (54c581243 2025-08-25)" data-channel="nightly" data-search-js="search-5fc2c5c0.js" data-stringdex-js="stringdex-0e748618.js" data-settings-js="settings-c38705f0.js" ><script src="../../../../-/rustdoc.static/storage-e2aeef58.js"></script><script defer src="sidebar-items-20250825-1.91.0-nightly-54c581243.js"></script><script defer src="../../../../-/rustdoc.static/main-17c00ba7.js"></script><noscript><link rel="stylesheet" href="../../../../-/rustdoc.static/noscript-32bb7600.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../-/rustdoc.static/favicon-32x32-6580c154.png"><link rel="icon" type="image/svg+xml" href="https://docs.rs/-/rustdoc.static/favicon-044be391.svg"><link rel="stylesheet" href="../../../../-/static/rustdoc-2025-08-200cad.css?0-6-0-42f000b7-2025-12-03" media="all" /><link rel="stylesheet" href="../../../../-/static/font-awesome0cad.css?0-6-0-42f000b7-2025-12-03" media="all" />
+
+        <link rel="search" href="https://docs.rs/-/static/opensearch.xml" type="application/opensearchdescription+xml" title="Docs.rs" />
+
+        <script type="text/javascript">(function() {
+    function applyTheme(theme) {
+        if (theme) {
+            document.documentElement.dataset.docsRsTheme = theme;
+        }
+    }
+
+    window.addEventListener("storage", ev => {
+        if (ev.key === "rustdoc-theme") {
+            applyTheme(ev.newValue);
+        }
+    });
+
+    // see ./storage-change-detection.html for details
+    window.addEventListener("message", ev => {
+        if (ev.data && ev.data.storage && ev.data.storage.key === "rustdoc-theme") {
+            applyTheme(ev.data.storage.value);
+        }
+    });
+
+    applyTheme(window.localStorage.getItem("rustdoc-theme"));
+})();</script></head><body class="rustdoc-page">
+<div class="nav-container">
+    <div class="container">
+        <div class="pure-menu pure-menu-horizontal" role="navigation" aria-label="Main navigation">
+            <form action="https://docs.rs/releases/search"
+                  method="GET"
+                  id="nav-search-form"
+                  class="landing-search-form-nav  ">
+
+                
+                <a href="https://docs.rs/" class="pure-menu-heading pure-menu-link docsrs-logo" aria-label="Docs.rs">
+                    <span title="Docs.rs"><span class="fa fa-solid fa-cubes " aria-hidden="true"></span></span>
+                    <span class="title">Docs.rs</span>
+                </a><ul class="pure-menu-list">
+    <script id="crate-metadata" type="application/json">
+        
+        {
+            "name": "mediasoup",
+            "version": "0.20.0"
+        }
+    </script><li class="pure-menu-item pure-menu-has-children">
+            <a href="#" class="pure-menu-link crate-name" title="Cutting Edge WebRTC Video Conferencing in Rust">
+                <span class="fa fa-solid fa-cube " aria-hidden="true"></span>
+                <span class="title">mediasoup-0.20.0</span>
+            </a><div class="pure-menu-children package-details-menu">
+                
+                <ul class="pure-menu-list menu-item-divided">
+                    <li class="pure-menu-heading" id="crate-title">
+                        mediasoup 0.20.0
+                        <span id="clipboard" class="svg-clipboard" title="Copy crate name and version information"></span>
+                    </li><li class="pure-menu-item">
+                        <a href="../../../0.20.0/mediasoup/transport/trait.Transport.html" class="pure-menu-link description" id="permalink" title="Get a link to this specific version"><span class="fa fa-solid fa-link " aria-hidden="true"></span> Permalink
+                        </a>
+                    </li><li class="pure-menu-item">
+                        <a href="https://docs.rs/crate/mediasoup/latest" class="pure-menu-link description" title="See mediasoup in docs.rs">
+                            <span class="fa fa-solid fa-cube " aria-hidden="true"></span> Docs.rs crate page
+                        </a>
+                    </li><li class="pure-menu-item">
+                            <span class="pure-menu-link description"><span class="fa fa-solid fa-scale-unbalanced-flip " aria-hidden="true"></span>
+                            <a href="https://spdx.org/licenses/ISC" class="pure-menu-sublink">ISC</a></span>
+                        </li></ul>
+
+                <div class="pure-g menu-item-divided">
+                    <div class="pure-u-1-2 right-border">
+                        <ul class="pure-menu-list">
+                            <li class="pure-menu-heading">Links</li>
+
+                            <li class="pure-menu-item">
+                                    <a href="https://github.com/versatica/mediasoup" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-code-branch " aria-hidden="true"></span> Repository
+                                    </a>
+                                </li><li class="pure-menu-item">
+                                <a href="https://crates.io/crates/mediasoup" class="pure-menu-link" title="See mediasoup in crates.io">
+                                    <span class="fa fa-solid fa-cube " aria-hidden="true"></span> crates.io
+                                </a>
+                            </li>
+
+                            
+                            <li class="pure-menu-item">
+                                <a href="https://docs.rs/crate/mediasoup/latest/source/" title="Browse source of mediasoup-0.20.0" class="pure-menu-link">
+                                    <span class="fa fa-solid fa-folder-open " aria-hidden="true"></span> Source
+                                </a>
+                            </li>
+                        </ul>
+                    </div><div class="pure-u-1-2">
+                        <ul class="pure-menu-list" id="topbar-owners">
+                            <li class="pure-menu-heading">Owners</li><li class="pure-menu-item">
+                                    <a href="https://crates.io/users/nazar-pc" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-user " aria-hidden="true"></span> nazar-pc
+                                    </a>
+                                </li><li class="pure-menu-item">
+                                    <a href="https://crates.io/users/jmillan" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-user " aria-hidden="true"></span> jmillan
+                                    </a>
+                                </li><li class="pure-menu-item">
+                                    <a href="https://crates.io/users/ibc" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-user " aria-hidden="true"></span> ibc
+                                    </a>
+                                </li></ul>
+                    </div>
+                </div>
+
+                <div class="pure-g menu-item-divided">
+                    <div class="pure-u-1-2 right-border">
+                        <ul class="pure-menu-list">
+                            <li class="pure-menu-heading">Dependencies</li>
+
+                            
+                            <li class="pure-menu-item">
+                                <div class="pure-menu pure-menu-scrollable sub-menu" tabindex="-1">
+                                    <ul class="pure-menu-list">
+                                        <li class="pure-menu-item"><a href="https://docs.rs/async-channel/^1.7.1/" class="pure-menu-link">
+                async-channel ^1.7.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-executor/^1.4.1/" class="pure-menu-link">
+                async-executor ^1.4.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-lock/^2.6.0/" class="pure-menu-link">
+                async-lock ^2.6.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-oneshot/^0.5.0/" class="pure-menu-link">
+                async-oneshot ^0.5.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-trait/^0.1.58/" class="pure-menu-link">
+                async-trait ^0.1.58
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/atomic-take/^1.0.0/" class="pure-menu-link">
+                atomic-take ^1.0.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/event-listener-primitives/^2.0.1/" class="pure-menu-link">
+                event-listener-primitives ^2.0.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/fastrand/^1.8.0/" class="pure-menu-link">
+                fastrand ^1.8.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/futures-lite/^1.12.0/" class="pure-menu-link">
+                futures-lite ^1.12.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/h264-profile-level-id/^0.2.0/" class="pure-menu-link">
+                h264-profile-level-id ^0.2.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/hash_hasher/^2.0.3/" class="pure-menu-link">
+                hash_hasher ^2.0.3
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/log/^0.4.17/" class="pure-menu-link">
+                log ^0.4.17
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/lru/^0.8.1/" class="pure-menu-link">
+                lru ^0.8.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/mediasoup-sys/^0.10.0/" class="pure-menu-link">
+                mediasoup-sys ^0.10.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/mediasoup-types/^0.2.1/" class="pure-menu-link">
+                mediasoup-types ^0.2.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/nohash-hasher/^0.2.0/" class="pure-menu-link">
+                nohash-hasher ^0.2.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/once_cell/^1.16.0/" class="pure-menu-link">
+                once_cell ^1.16.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/parking_lot/^0.12.1/" class="pure-menu-link">
+                parking_lot ^0.12.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/planus/^0.4.0/" class="pure-menu-link">
+                planus ^0.4.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/regex/^1.6.0/" class="pure-menu-link">
+                regex ^1.6.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/serde/^1.0.190/" class="pure-menu-link">
+                serde ^1.0.190
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/serde_json/^1.0.87/" class="pure-menu-link">
+                serde_json ^1.0.87
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/serde_repr/^0.1.9/" class="pure-menu-link">
+                serde_repr ^0.1.9
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/thiserror/^1.0.37/" class="pure-menu-link">
+                thiserror ^1.0.37
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/uuid/^1.2.1/" class="pure-menu-link">
+                uuid ^1.2.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/actix/^0.13.0/" class="pure-menu-link">
+                actix ^0.13.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/actix-web/^4.2.1/" class="pure-menu-link">
+                actix-web ^4.2.1
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/actix-web-actors/^4.1.0/" class="pure-menu-link">
+                actix-web-actors ^4.1.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-io/^1.10.0/" class="pure-menu-link">
+                async-io ^1.10.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/criterion/^0.4.0/" class="pure-menu-link">
+                criterion ^0.4.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/env_logger/^0.9.1/" class="pure-menu-link">
+                env_logger ^0.9.1
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/portpicker/^0.1.1/" class="pure-menu-link">
+                portpicker ^0.1.1
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pure-u-1-2">
+                        <ul class="pure-menu-list">
+                            <li class="pure-menu-heading">Versions</li>
+
+                            <li class="pure-menu-item">
+                                <div class="pure-menu pure-menu-scrollable sub-menu" id="releases-list" tabindex="-1" data-url="/crate/mediasoup/latest/menus/releases/mediasoup/transport/trait.Transport.html">
+                                    <span class="rotate"><span class="fa fa-solid fa-spinner " aria-hidden="true"></span></span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                    
+                    
+                    <div class="pure-g">
+                        <div class="pure-u-1">
+                            <ul class="pure-menu-list">
+                                <li>
+                                    <a href="https://docs.rs/crate/mediasoup/latest" class="pure-menu-link">
+                                        <b>100%</b>
+                                        of the crate is documented
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div></div>
+        </li><li class="pure-menu-item pure-menu-has-children">
+                <a href="#" class="pure-menu-link" aria-label="Platform">
+                    <span class="fa fa-solid fa-gears " aria-hidden="true"></span>
+                    <span class="title">Platform</span>
+                </a>
+
+                
+                <ul class="pure-menu-children" id="platforms" data-url="/crate/mediasoup/latest/menus/platforms/mediasoup/transport/trait.Transport.html"><li class="pure-menu-item">
+            <a href="https://docs.rs/crate/mediasoup/latest/target-redirect/mediasoup/transport/trait.Transport.html" class="pure-menu-link" data-fragment="retain" rel="nofollow">x86_64-unknown-linux-gnu</a>
+        </li></ul>
+            </li><li class="pure-menu-item">
+                <a href="https://docs.rs/crate/mediasoup/latest/features" title="Browse available feature flags of mediasoup-0.20.0" class="pure-menu-link">
+                    <span class="fa fa-solid fa-flag " aria-hidden="true"></span>
+                    <span class="title">Feature flags</span>
+                </a>
+            </li>
+        
+    
+</ul><div class="spacer"></div>
+                
+                
+
+<ul class="pure-menu-list">
+                    <li class="pure-menu-item pure-menu-has-children">
+                        <a href="#" class="pure-menu-link" aria-label="docs.rs">docs.rs</a>
+                        <ul class="pure-menu-children aligned-icons"><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about"><span class="fa fa-solid fa-circle-info " aria-hidden="true"></span> About docs.rs</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/badges"><span class="fa fa-brands fa-fonticons " aria-hidden="true"></span> Badges</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/builds"><span class="fa fa-solid fa-gears " aria-hidden="true"></span> Builds</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/metadata"><span class="fa fa-solid fa-table " aria-hidden="true"></span> Metadata</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/redirections"><span class="fa fa-solid fa-road " aria-hidden="true"></span> Shorthand URLs</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/download"><span class="fa fa-solid fa-download " aria-hidden="true"></span> Download</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/rustdoc-json"><span class="fa fa-solid fa-file-code " aria-hidden="true"></span> Rustdoc JSON</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/releases/queue"><span class="fa fa-solid fa-gears " aria-hidden="true"></span> Build queue</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://foundation.rust-lang.org/policies/privacy-policy/#docs.rs" target="_blank"><span class="fa fa-solid fa-shield-halved " aria-hidden="true"></span> Privacy policy</a></li></ul>
+                    </li>
+                </ul>
+                <ul class="pure-menu-list"><li class="pure-menu-item pure-menu-has-children">
+                        <a href="#" class="pure-menu-link" aria-label="Rust">Rust</a>
+                        <ul class="pure-menu-children">
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://www.rust-lang.org/" target="_blank">Rust website</a></li>
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/book/" target="_blank">The Book</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/std/" target="_blank">Standard Library API Reference</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/rust-by-example/" target="_blank">Rust by Example</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/cargo/guide/" target="_blank">The Cargo Guide</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/nightly/clippy" target="_blank">Clippy Documentation</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div id="search-input-nav">
+                    <label for="nav-search">
+                        <span class="fa fa-solid fa-magnifying-glass " aria-hidden="true"></span>
+                    </label>
+
+                    
+                    
+                    <input id="nav-search" name="query" type="text" aria-label="Find crate by search query" tabindex="-1"
+                        placeholder="Find crate"
+                        >
+                </div>
+            </form>
+        </div>
+    </div>
+</div><div class="rustdoc trait container-rustdoc" id="rustdoc_body_wrapper" tabindex="-1"><script async src="../../../../-/static/menu0cad.js?0-6-0-42f000b7-2025-12-03"></script>
+<script async src="../../../../-/static/index0cad.js?0-6-0-42f000b7-2025-12-03"></script>
+
+<iframe src="https://docs.rs/-/storage-change-detection.html" width="0" height="0" style="display: none"></iframe><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Transport</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../index-2.html">mediasoup</a><span class="version">0.20.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Transport</a></h2><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.app_data" title="app_data">app_data</a></li><li><a href="#tymethod.closed" title="closed">closed</a></li><li><a href="#tymethod.consume" title="consume">consume</a></li><li><a href="#tymethod.consume_data" title="consume_data">consume_data</a></li><li><a href="#tymethod.enable_trace_event" title="enable_trace_event">enable_trace_event</a></li><li><a href="#tymethod.id" title="id">id</a></li><li><a href="#tymethod.on_close" title="on_close">on_close</a></li><li><a href="#tymethod.on_new_consumer" title="on_new_consumer">on_new_consumer</a></li><li><a href="#tymethod.on_new_data_consumer" title="on_new_data_consumer">on_new_data_consumer</a></li><li><a href="#tymethod.on_new_data_producer" title="on_new_data_producer">on_new_data_producer</a></li><li><a href="#tymethod.on_new_producer" title="on_new_producer">on_new_producer</a></li><li><a href="#tymethod.on_router_close" title="on_router_close">on_router_close</a></li><li><a href="#tymethod.on_trace" title="on_trace">on_trace</a></li><li><a href="#tymethod.produce" title="produce">produce</a></li><li><a href="#tymethod.produce_data" title="produce_data">produce_data</a></li><li><a href="#tymethod.router" title="router">router</a></li></ul><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In mediasoup::<wbr>transport</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index-2.html">mediasoup</a>::<wbr><a href="index.html">transport</a></div><h1>Trait <span class="trait">Transport</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/mediasoup/router/transport.rs.html#227-349">Source</a> </span></div><pre class="rust item-decl"><code>pub trait Transport:
+    <a class="trait" href="https://doc.rust-lang.org/nightly/core/fmt/trait.Debug.html" title="trait core::fmt::Debug">Debug</a>
+    + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a>
+    + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a> {
+<details class="toggle type-contents-toggle"><summary class="hideme"><span>Show 16 methods</span></summary>    // Required methods
+    fn <a href="#tymethod.id" class="fn">id</a>(&amp;self) -&gt; <a class="struct" href="struct.TransportId.html" title="struct mediasoup::transport::TransportId">TransportId</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.router" class="fn">router</a>(&amp;self) -&gt; &amp;<a class="struct" href="../router/struct.Router.html" title="struct mediasoup::router::Router">Router</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.app_data" class="fn">app_data</a>(&amp;self) -&gt; &amp;<a class="struct" href="../prelude/struct.AppData.html" title="struct mediasoup::prelude::AppData">AppData</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.closed" class="fn">closed</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.bool.html">bool</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.produce" class="fn">produce</a>&lt;'life0, 'async_trait&gt;(
+        &amp;'life0 self,
+        producer_options: <a class="struct" href="../producer/struct.ProducerOptions.html" title="struct mediasoup::producer::ProducerOptions">ProducerOptions</a>,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="enum" href="../producer/enum.Producer.html" title="enum mediasoup::producer::Producer">Producer</a>, <a class="enum" href="enum.ProduceError.html" title="enum mediasoup::transport::ProduceError">ProduceError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;
+       <span class="where">where Self: 'async_trait,
+             'life0: 'async_trait</span>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.consume" class="fn">consume</a>&lt;'life0, 'async_trait&gt;(
+        &amp;'life0 self,
+        consumer_options: <a class="struct" href="../consumer/struct.ConsumerOptions.html" title="struct mediasoup::consumer::ConsumerOptions">ConsumerOptions</a>,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="../consumer/struct.Consumer.html" title="struct mediasoup::consumer::Consumer">Consumer</a>, <a class="enum" href="enum.ConsumeError.html" title="enum mediasoup::transport::ConsumeError">ConsumeError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;
+       <span class="where">where Self: 'async_trait,
+             'life0: 'async_trait</span>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.produce_data" class="fn">produce_data</a>&lt;'life0, 'async_trait&gt;(
+        &amp;'life0 self,
+        data_producer_options: <a class="struct" href="../data_producer/struct.DataProducerOptions.html" title="struct mediasoup::data_producer::DataProducerOptions">DataProducerOptions</a>,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="enum" href="../data_producer/enum.DataProducer.html" title="enum mediasoup::data_producer::DataProducer">DataProducer</a>, <a class="enum" href="enum.ProduceDataError.html" title="enum mediasoup::transport::ProduceDataError">ProduceDataError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;
+       <span class="where">where Self: 'async_trait,
+             'life0: 'async_trait</span>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.consume_data" class="fn">consume_data</a>&lt;'life0, 'async_trait&gt;(
+        &amp;'life0 self,
+        data_consumer_options: <a class="struct" href="../data_consumer/struct.DataConsumerOptions.html" title="struct mediasoup::data_consumer::DataConsumerOptions">DataConsumerOptions</a>,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="enum" href="../data_consumer/enum.DataConsumer.html" title="enum mediasoup::data_consumer::DataConsumer">DataConsumer</a>, <a class="enum" href="enum.ConsumeDataError.html" title="enum mediasoup::transport::ConsumeDataError">ConsumeDataError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;
+       <span class="where">where Self: 'async_trait,
+             'life0: 'async_trait</span>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.enable_trace_event" class="fn">enable_trace_event</a>&lt;'life0, 'async_trait&gt;(
+        &amp;'life0 self,
+        types: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="enum" href="enum.TransportTraceEventType.html" title="enum mediasoup::transport::TransportTraceEventType">TransportTraceEventType</a>&gt;,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>, <a class="enum" href="../worker/enum.RequestError.html" title="enum mediasoup::worker::RequestError">RequestError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;
+       <span class="where">where Self: 'async_trait,
+             'life0: 'async_trait</span>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.on_new_producer" class="fn">on_new_producer</a>(
+        &amp;self,
+        callback: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/ops/function/trait.Fn.html" title="trait core::ops::function::Fn">Fn</a>(&amp;<a class="enum" href="../producer/enum.Producer.html" title="enum mediasoup::producer::Producer">Producer</a>) + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a> + 'static&gt;,
+    ) -&gt; <a class="struct" href="https://docs.rs/event-listener-primitives/2.0.1/x86_64-unknown-linux-gnu/event_listener_primitives/handler_id/struct.HandlerId.html" title="struct event_listener_primitives::handler_id::HandlerId">HandlerId</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.on_new_consumer" class="fn">on_new_consumer</a>(
+        &amp;self,
+        callback: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/ops/function/trait.Fn.html" title="trait core::ops::function::Fn">Fn</a>(&amp;<a class="struct" href="../consumer/struct.Consumer.html" title="struct mediasoup::consumer::Consumer">Consumer</a>) + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a> + 'static&gt;,
+    ) -&gt; <a class="struct" href="https://docs.rs/event-listener-primitives/2.0.1/x86_64-unknown-linux-gnu/event_listener_primitives/handler_id/struct.HandlerId.html" title="struct event_listener_primitives::handler_id::HandlerId">HandlerId</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.on_new_data_producer" class="fn">on_new_data_producer</a>(
+        &amp;self,
+        callback: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/ops/function/trait.Fn.html" title="trait core::ops::function::Fn">Fn</a>(&amp;<a class="enum" href="../data_producer/enum.DataProducer.html" title="enum mediasoup::data_producer::DataProducer">DataProducer</a>) + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a> + 'static&gt;,
+    ) -&gt; <a class="struct" href="https://docs.rs/event-listener-primitives/2.0.1/x86_64-unknown-linux-gnu/event_listener_primitives/handler_id/struct.HandlerId.html" title="struct event_listener_primitives::handler_id::HandlerId">HandlerId</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.on_new_data_consumer" class="fn">on_new_data_consumer</a>(
+        &amp;self,
+        callback: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/ops/function/trait.Fn.html" title="trait core::ops::function::Fn">Fn</a>(&amp;<a class="enum" href="../data_consumer/enum.DataConsumer.html" title="enum mediasoup::data_consumer::DataConsumer">DataConsumer</a>) + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a> + 'static&gt;,
+    ) -&gt; <a class="struct" href="https://docs.rs/event-listener-primitives/2.0.1/x86_64-unknown-linux-gnu/event_listener_primitives/handler_id/struct.HandlerId.html" title="struct event_listener_primitives::handler_id::HandlerId">HandlerId</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.on_trace" class="fn">on_trace</a>(
+        &amp;self,
+        callback: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/ops/function/trait.Fn.html" title="trait core::ops::function::Fn">Fn</a>(&amp;<a class="enum" href="enum.TransportTraceEventData.html" title="enum mediasoup::transport::TransportTraceEventData">TransportTraceEventData</a>) + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a> + 'static&gt;,
+    ) -&gt; <a class="struct" href="https://docs.rs/event-listener-primitives/2.0.1/x86_64-unknown-linux-gnu/event_listener_primitives/handler_id/struct.HandlerId.html" title="struct event_listener_primitives::handler_id::HandlerId">HandlerId</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.on_router_close" class="fn">on_router_close</a>(
+        &amp;self,
+        callback: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/ops/function/trait.FnOnce.html" title="trait core::ops::function::FnOnce">FnOnce</a>() + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'static&gt;,
+    ) -&gt; <a class="struct" href="https://docs.rs/event-listener-primitives/2.0.1/x86_64-unknown-linux-gnu/event_listener_primitives/handler_id/struct.HandlerId.html" title="struct event_listener_primitives::handler_id::HandlerId">HandlerId</a>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.on_close" class="fn">on_close</a>(
+        &amp;self,
+        callback: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/ops/function/trait.FnOnce.html" title="trait core::ops::function::FnOnce">FnOnce</a>() + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'static&gt;,
+    ) -&gt; <a class="struct" href="https://docs.rs/event-listener-primitives/2.0.1/x86_64-unknown-linux-gnu/event_listener_primitives/handler_id/struct.HandlerId.html" title="struct event_listener_primitives::handler_id::HandlerId">HandlerId</a>;
+</details>}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>A transport connects an endpoint with a mediasoup router and enables transmission of media in
+both directions by means of <a href="../producer/enum.Producer.html" title="enum mediasoup::producer::Producer"><code>Producer</code></a>, <a href="../consumer/struct.Consumer.html" title="struct mediasoup::consumer::Consumer"><code>Consumer</code></a>, <a href="../data_producer/enum.DataProducer.html" title="enum mediasoup::data_producer::DataProducer"><code>DataProducer</code></a> and <a href="../data_consumer/enum.DataConsumer.html" title="enum mediasoup::data_consumer::DataConsumer"><code>DataConsumer</code></a>
+instances created on it.</p>
+<p>mediasoup implements the following transports:</p>
+<ul>
+<li><a href="../webrtc_transport/struct.WebRtcTransport.html" title="struct mediasoup::webrtc_transport::WebRtcTransport"><code>WebRtcTransport</code></a></li>
+<li><a href="../plain_transport/struct.PlainTransport.html" title="struct mediasoup::plain_transport::PlainTransport"><code>PlainTransport</code></a></li>
+<li><a href="../pipe_transport/struct.PipeTransport.html" title="struct mediasoup::pipe_transport::PipeTransport"><code>PipeTransport</code></a></li>
+<li><a href="../direct_transport/struct.DirectTransport.html" title="struct mediasoup::direct_transport::DirectTransport"><code>DirectTransport</code></a></li>
+</ul>
+<p>For additional methods see <a href="trait.TransportGeneric.html" title="trait mediasoup::transport::TransportGeneric"><code>TransportGeneric</code></a>.</p>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.id" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#230">Source</a><h4 class="code-header">fn <a href="#tymethod.id" class="fn">id</a>(&amp;self) -&gt; <a class="struct" href="struct.TransportId.html" title="struct mediasoup::transport::TransportId">TransportId</a></h4></section></summary><div class="docblock"><p>Transport id.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.router" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#233">Source</a><h4 class="code-header">fn <a href="#tymethod.router" class="fn">router</a>(&amp;self) -&gt; &amp;<a class="struct" href="../router/struct.Router.html" title="struct mediasoup::router::Router">Router</a></h4></section></summary><div class="docblock"><p>Router to which transport belongs.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.app_data" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#237">Source</a><h4 class="code-header">fn <a href="#tymethod.app_data" class="fn">app_data</a>(&amp;self) -&gt; &amp;<a class="struct" href="../prelude/struct.AppData.html" title="struct mediasoup::prelude::AppData">AppData</a></h4></section></summary><div class="docblock"><p>Custom application data.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.closed" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#241">Source</a><h4 class="code-header">fn <a href="#tymethod.closed" class="fn">closed</a>(&amp;self) -&gt; <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.bool.html">bool</a></h4></section></summary><div class="docblock"><p>Whether the transport is closed.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.produce" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#251">Source</a><h4 class="code-header">fn <a href="#tymethod.produce" class="fn">produce</a>&lt;'life0, 'async_trait&gt;(
+    &amp;'life0 self,
+    producer_options: <a class="struct" href="../producer/struct.ProducerOptions.html" title="struct mediasoup::producer::ProducerOptions">ProducerOptions</a>,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="enum" href="../producer/enum.Producer.html" title="enum mediasoup::producer::Producer">Producer</a>, <a class="enum" href="enum.ProduceError.html" title="enum mediasoup::transport::ProduceError">ProduceError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;<div class="where">where
+    Self: 'async_trait,
+    'life0: 'async_trait,</div></h4></section></summary><div class="docblock"><p>Instructs the router to receive audio or video RTP (or SRTP depending on the transport).
+This is the way to inject media into mediasoup.</p>
+<p>Transport will be kept alive as long as at least one producer instance is alive.</p>
+<h5 id="notes-on-usage"><a class="doc-anchor" href="#notes-on-usage">§</a>Notes on usage</h5>
+<p>Check the <a href="https://mediasoup.org/documentation/v3/mediasoup/rtp-parameters-and-capabilities/">RTP Parameters and Capabilities</a>
+section for more details (TypeScript-oriented, but concepts apply here as well).</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.consume" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#280">Source</a><h4 class="code-header">fn <a href="#tymethod.consume" class="fn">consume</a>&lt;'life0, 'async_trait&gt;(
+    &amp;'life0 self,
+    consumer_options: <a class="struct" href="../consumer/struct.ConsumerOptions.html" title="struct mediasoup::consumer::ConsumerOptions">ConsumerOptions</a>,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="../consumer/struct.Consumer.html" title="struct mediasoup::consumer::Consumer">Consumer</a>, <a class="enum" href="enum.ConsumeError.html" title="enum mediasoup::transport::ConsumeError">ConsumeError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;<div class="where">where
+    Self: 'async_trait,
+    'life0: 'async_trait,</div></h4></section></summary><div class="docblock"><p>Instructs the router to send audio or video RTP (or SRTP depending on the transport).
+This is the way to extract media from mediasoup.</p>
+<p>Transport will be kept alive as long as at least one consumer instance is alive.</p>
+<h5 id="notes-on-usage-1"><a class="doc-anchor" href="#notes-on-usage-1">§</a>Notes on usage</h5>
+<p>Check the <a href="https://mediasoup.org/documentation/v3/mediasoup/rtp-parameters-and-capabilities/">RTP Parameters and Capabilities</a>
+section for more details (TypeScript-oriented, but concepts apply here as well).</p>
+<p>When creating a consumer it’s recommended to set <a href="../consumer/struct.ConsumerOptions.html#structfield.paused" title="field mediasoup::consumer::ConsumerOptions::paused"><code>ConsumerOptions::paused</code></a> to <code>true</code>, then
+transmit the consumer parameters to the consuming endpoint and, once the consuming endpoint
+has created its local side consumer, unpause the server side consumer using the
+<a href="../consumer/struct.Consumer.html#method.resume" title="method mediasoup::consumer::Consumer::resume"><code>Consumer::resume()</code></a> method.</p>
+<p>Reasons for create the server side consumer in <code>paused</code> mode:</p>
+<ul>
+<li>If the remote endpoint is a WebRTC browser or application and it receives a RTP packet of
+the new consumer before the remote <a href="https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection"><code>RTCPeerConnection</code></a>
+is ready to process it (this is, before the remote consumer is created in the remote
+endpoint) it may happen that the <code>RTCPeerConnection</code> will wrongly associate the SSRC of
+the received packet to an already existing SDP <code>m=</code> section, so the imminent creation of
+the new consumer and its associated <code>m=</code> section will fail.
+<ul>
+<li>Related <a href="https://github.com/versatica/libmediasoupclient/issues/57">issue</a>.</li>
+</ul>
+</li>
+<li>Also, when creating a video consumer, this is an optimization to make it possible for the
+consuming endpoint to render the video as far as possible. If the server side consumer was
+created with <code>paused: false</code>, mediasoup will immediately request a key frame to the
+producer and that key frame may reach the consuming endpoint even before it’s ready to
+consume it, generating “black” video until the device requests a keyframe by itself.</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.produce_data" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#288-291">Source</a><h4 class="code-header">fn <a href="#tymethod.produce_data" class="fn">produce_data</a>&lt;'life0, 'async_trait&gt;(
+    &amp;'life0 self,
+    data_producer_options: <a class="struct" href="../data_producer/struct.DataProducerOptions.html" title="struct mediasoup::data_producer::DataProducerOptions">DataProducerOptions</a>,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="enum" href="../data_producer/enum.DataProducer.html" title="enum mediasoup::data_producer::DataProducer">DataProducer</a>, <a class="enum" href="enum.ProduceDataError.html" title="enum mediasoup::transport::ProduceDataError">ProduceDataError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;<div class="where">where
+    Self: 'async_trait,
+    'life0: 'async_trait,</div></h4></section></summary><div class="docblock"><p>Instructs the router to receive data messages. Those messages can be delivered by an
+endpoint via SCTP protocol (AKA <a href="https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel"><code>DataChannel</code></a>
+in WebRTC) or can be directly sent from the Rust application if the transport is a
+<a href="../direct_transport/struct.DirectTransport.html" title="struct mediasoup::direct_transport::DirectTransport"><code>DirectTransport</code></a>.</p>
+<p>Transport will be kept alive as long as at least one data producer instance is alive.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.consume_data" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#299-302">Source</a><h4 class="code-header">fn <a href="#tymethod.consume_data" class="fn">consume_data</a>&lt;'life0, 'async_trait&gt;(
+    &amp;'life0 self,
+    data_consumer_options: <a class="struct" href="../data_consumer/struct.DataConsumerOptions.html" title="struct mediasoup::data_consumer::DataConsumerOptions">DataConsumerOptions</a>,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="enum" href="../data_consumer/enum.DataConsumer.html" title="enum mediasoup::data_consumer::DataConsumer">DataConsumer</a>, <a class="enum" href="enum.ConsumeDataError.html" title="enum mediasoup::transport::ConsumeDataError">ConsumeDataError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;<div class="where">where
+    Self: 'async_trait,
+    'life0: 'async_trait,</div></h4></section></summary><div class="docblock"><p>Instructs the router to send data messages to the endpoint via SCTP protocol (AKA
+<a href="https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel"><code>DataChannel</code></a> in WebRTC)
+or directly to the Rust process if the transport is a
+<a href="../direct_transport/struct.DirectTransport.html" title="struct mediasoup::direct_transport::DirectTransport"><code>DirectTransport</code></a>.</p>
+<p>Transport will be kept alive as long as at least one data consumer instance is alive.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.enable_trace_event" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#305-308">Source</a><h4 class="code-header">fn <a href="#tymethod.enable_trace_event" class="fn">enable_trace_event</a>&lt;'life0, 'async_trait&gt;(
+    &amp;'life0 self,
+    types: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="enum" href="enum.TransportTraceEventType.html" title="enum mediasoup::transport::TransportTraceEventType">TransportTraceEventType</a>&gt;,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>, <a class="enum" href="../worker/enum.RequestError.html" title="enum mediasoup::worker::RequestError">RequestError</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;<div class="where">where
+    Self: 'async_trait,
+    'life0: 'async_trait,</div></h4></section></summary><div class="docblock"><p>Instructs the transport to emit “trace” events. For monitoring purposes. Use with caution.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.on_new_producer" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#311-314">Source</a><h4 class="code-header">fn <a href="#tymethod.on_new_producer" class="fn">on_new_producer</a>(
+    &amp;self,
+    callback: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/ops/function/trait.Fn.html" title="trait core::ops::function::Fn">Fn</a>(&amp;<a class="enum" href="../producer/enum.Producer.html" title="enum mediasoup::producer::Producer">Producer</a>) + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a> + 'static&gt;,
+) -&gt; <a class="struct" href="https://docs.rs/event-listener-primitives/2.0.1/x86_64-unknown-linux-gnu/event_listener_primitives/handler_id/struct.HandlerId.html" title="struct event_listener_primitives::handler_id::HandlerId">HandlerId</a></h4></section></summary><div class="docblock"><p>Callback is called when a new producer is created.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.on_new_consumer" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#317-320">Source</a><h4 class="code-header">fn <a href="#tymethod.on_new_consumer" class="fn">on_new_consumer</a>(
+    &amp;self,
+    callback: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/ops/function/trait.Fn.html" title="trait core::ops::function::Fn">Fn</a>(&amp;<a class="struct" href="../consumer/struct.Consumer.html" title="struct mediasoup::consumer::Consumer">Consumer</a>) + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a> + 'static&gt;,
+) -&gt; <a class="struct" href="https://docs.rs/event-listener-primitives/2.0.1/x86_64-unknown-linux-gnu/event_listener_primitives/handler_id/struct.HandlerId.html" title="struct event_listener_primitives::handler_id::HandlerId">HandlerId</a></h4></section></summary><div class="docblock"><p>Callback is called when a new consumer is created.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.on_new_data_producer" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#323-326">Source</a><h4 class="code-header">fn <a href="#tymethod.on_new_data_producer" class="fn">on_new_data_producer</a>(
+    &amp;self,
+    callback: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/ops/function/trait.Fn.html" title="trait core::ops::function::Fn">Fn</a>(&amp;<a class="enum" href="../data_producer/enum.DataProducer.html" title="enum mediasoup::data_producer::DataProducer">DataProducer</a>) + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a> + 'static&gt;,
+) -&gt; <a class="struct" href="https://docs.rs/event-listener-primitives/2.0.1/x86_64-unknown-linux-gnu/event_listener_primitives/handler_id/struct.HandlerId.html" title="struct event_listener_primitives::handler_id::HandlerId">HandlerId</a></h4></section></summary><div class="docblock"><p>Callback is called when a new data producer is created.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.on_new_data_consumer" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#329-332">Source</a><h4 class="code-header">fn <a href="#tymethod.on_new_data_consumer" class="fn">on_new_data_consumer</a>(
+    &amp;self,
+    callback: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/ops/function/trait.Fn.html" title="trait core::ops::function::Fn">Fn</a>(&amp;<a class="enum" href="../data_consumer/enum.DataConsumer.html" title="enum mediasoup::data_consumer::DataConsumer">DataConsumer</a>) + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a> + 'static&gt;,
+) -&gt; <a class="struct" href="https://docs.rs/event-listener-primitives/2.0.1/x86_64-unknown-linux-gnu/event_listener_primitives/handler_id/struct.HandlerId.html" title="struct event_listener_primitives::handler_id::HandlerId">HandlerId</a></h4></section></summary><div class="docblock"><p>Callback is called when a new data consumer is created.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.on_trace" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#335-338">Source</a><h4 class="code-header">fn <a href="#tymethod.on_trace" class="fn">on_trace</a>(
+    &amp;self,
+    callback: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/ops/function/trait.Fn.html" title="trait core::ops::function::Fn">Fn</a>(&amp;<a class="enum" href="enum.TransportTraceEventData.html" title="enum mediasoup::transport::TransportTraceEventData">TransportTraceEventData</a>) + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a> + 'static&gt;,
+) -&gt; <a class="struct" href="https://docs.rs/event-listener-primitives/2.0.1/x86_64-unknown-linux-gnu/event_listener_primitives/handler_id/struct.HandlerId.html" title="struct event_listener_primitives::handler_id::HandlerId">HandlerId</a></h4></section></summary><div class="docblock"><p>See <a href="trait.Transport.html#tymethod.enable_trace_event" title="method mediasoup::transport::Transport::enable_trace_event"><code>Transport::enable_trace_event()</code></a></p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.on_router_close" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#343">Source</a><h4 class="code-header">fn <a href="#tymethod.on_router_close" class="fn">on_router_close</a>(
+    &amp;self,
+    callback: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/ops/function/trait.FnOnce.html" title="trait core::ops::function::FnOnce">FnOnce</a>() + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'static&gt;,
+) -&gt; <a class="struct" href="https://docs.rs/event-listener-primitives/2.0.1/x86_64-unknown-linux-gnu/event_listener_primitives/handler_id/struct.HandlerId.html" title="struct event_listener_primitives::handler_id::HandlerId">HandlerId</a></h4></section></summary><div class="docblock"><p>Callback is called when the router this transport belongs to is closed for whatever reason.
+The transport itself is also closed. <code>on_transport_close</code> callbacks are also called on all
+its producers and consumers.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.on_close" class="method"><a class="src rightside" href="../../src/mediasoup/router/transport.rs.html#348">Source</a><h4 class="code-header">fn <a href="#tymethod.on_close" class="fn">on_close</a>(&amp;self, callback: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/ops/function/trait.FnOnce.html" title="trait core::ops::function::FnOnce">FnOnce</a>() + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'static&gt;) -&gt; <a class="struct" href="https://docs.rs/event-listener-primitives/2.0.1/x86_64-unknown-linux-gnu/event_listener_primitives/handler_id/struct.HandlerId.html" title="struct event_listener_primitives::handler_id::HandlerId">HandlerId</a></h4></section></summary><div class="docblock"><p>Callback is called when the router is closed for whatever reason.</p>
+<p>NOTE: Callback will be called in place if transport is already closed.</p>
+</div></details></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"><section id="impl-Transport-for-DirectTransport" class="impl"><a class="src rightside" href="../../src/mediasoup/router/direct_transport.rs.html#361-501">Source</a><a href="#impl-Transport-for-DirectTransport" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Transport.html" title="trait mediasoup::transport::Transport">Transport</a> for <a class="struct" href="../direct_transport/struct.DirectTransport.html" title="struct mediasoup::direct_transport::DirectTransport">DirectTransport</a></h3></section><section id="impl-Transport-for-PipeTransport" class="impl"><a class="src rightside" href="../../src/mediasoup/router/pipe_transport.rs.html#413-553">Source</a><a href="#impl-Transport-for-PipeTransport" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Transport.html" title="trait mediasoup::transport::Transport">Transport</a> for <a class="struct" href="../pipe_transport/struct.PipeTransport.html" title="struct mediasoup::pipe_transport::PipeTransport">PipeTransport</a></h3></section><section id="impl-Transport-for-PlainTransport" class="impl"><a class="src rightside" href="../../src/mediasoup/router/plain_transport.rs.html#484-624">Source</a><a href="#impl-Transport-for-PlainTransport" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Transport.html" title="trait mediasoup::transport::Transport">Transport</a> for <a class="struct" href="../plain_transport/struct.PlainTransport.html" title="struct mediasoup::plain_transport::PlainTransport">PlainTransport</a></h3></section><section id="impl-Transport-for-WebRtcTransport" class="impl"><a class="src rightside" href="../../src/mediasoup/router/webrtc_transport.rs.html#603-743">Source</a><a href="#impl-Transport-for-WebRtcTransport" class="anchor">§</a><h3 class="code-header">impl <a class="trait" href="trait.Transport.html" title="trait mediasoup::transport::Transport">Transport</a> for <a class="struct" href="../webrtc_transport/struct.WebRtcTransport.html" title="struct mediasoup::webrtc_transport::WebRtcTransport">WebRtcTransport</a></h3></section></div><script src="../../trait.impl/mediasoup/router/transport/trait.Transport.js" async></script></section></div></main></div></body>
+<!-- Mirrored from docs.rs/mediasoup/latest/mediasoup/transport/trait.Transport.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 05 Dec 2025 01:49:57 GMT -->
+</html>

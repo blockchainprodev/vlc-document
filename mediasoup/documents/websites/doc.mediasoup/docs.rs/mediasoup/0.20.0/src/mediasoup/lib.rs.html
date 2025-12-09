@@ -1,0 +1,651 @@
+<!DOCTYPE html><html lang="en">
+<!-- Mirrored from docs.rs/mediasoup/0.20.0/src/mediasoup/lib.rs.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 05 Dec 2025 01:51:30 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `src/lib.rs`."><title>lib.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="/-/rustdoc.static/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../-/rustdoc.static/normalize-9960930a.css"><link rel="stylesheet" href="../../../../-/static/vendored0cad.css?0-6-0-42f000b7-2025-12-03" media="all" /><link rel="stylesheet" href="../../../../-/rustdoc.static/rustdoc-7dc20aaa.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="/-/rustdoc.static/" data-current-crate="mediasoup" data-themes="" data-resource-suffix="-20250825-1.91.0-nightly-54c581243" data-rustdoc-version="1.91.0-nightly (54c581243 2025-08-25)" data-channel="nightly" data-search-js="search-5fc2c5c0.js" data-stringdex-js="stringdex-0e748618.js" data-settings-js="settings-c38705f0.js" ><script src="../../../../-/rustdoc.static/storage-e2aeef58.js"></script><script defer src="../../../../-/rustdoc.static/src-script-813739b1.js"></script><script defer src="../../src-files-20250825-1.91.0-nightly-54c581243.js"></script><script defer src="../../../../-/rustdoc.static/main-17c00ba7.js"></script><noscript><link rel="stylesheet" href="../../../../-/rustdoc.static/noscript-32bb7600.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../-/rustdoc.static/favicon-32x32-6580c154.png"><link rel="icon" type="image/svg+xml" href="https://docs.rs/-/rustdoc.static/favicon-044be391.svg"><link rel="stylesheet" href="../../../../-/static/rustdoc-2025-08-200cad.css?0-6-0-42f000b7-2025-12-03" media="all" /><link rel="stylesheet" href="../../../../-/static/font-awesome0cad.css?0-6-0-42f000b7-2025-12-03" media="all" />
+
+        <link rel="search" href="https://docs.rs/-/static/opensearch.xml" type="application/opensearchdescription+xml" title="Docs.rs" />
+
+        <script type="text/javascript">(function() {
+    function applyTheme(theme) {
+        if (theme) {
+            document.documentElement.dataset.docsRsTheme = theme;
+        }
+    }
+
+    window.addEventListener("storage", ev => {
+        if (ev.key === "rustdoc-theme") {
+            applyTheme(ev.newValue);
+        }
+    });
+
+    // see ./storage-change-detection.html for details
+    window.addEventListener("message", ev => {
+        if (ev.data && ev.data.storage && ev.data.storage.key === "rustdoc-theme") {
+            applyTheme(ev.data.storage.value);
+        }
+    });
+
+    applyTheme(window.localStorage.getItem("rustdoc-theme"));
+})();</script></head><body class="rustdoc-page">
+<div class="nav-container">
+    <div class="container">
+        <div class="pure-menu pure-menu-horizontal" role="navigation" aria-label="Main navigation">
+            <form action="https://docs.rs/releases/search"
+                  method="GET"
+                  id="nav-search-form"
+                  class="landing-search-form-nav  ">
+
+                
+                <a href="https://docs.rs/" class="pure-menu-heading pure-menu-link docsrs-logo" aria-label="Docs.rs">
+                    <span title="Docs.rs"><span class="fa fa-solid fa-cubes " aria-hidden="true"></span></span>
+                    <span class="title">Docs.rs</span>
+                </a><ul class="pure-menu-list">
+    <script id="crate-metadata" type="application/json">
+        
+        {
+            "name": "mediasoup",
+            "version": "0.20.0"
+        }
+    </script><li class="pure-menu-item pure-menu-has-children">
+            <a href="#" class="pure-menu-link crate-name" title="Cutting Edge WebRTC Video Conferencing in Rust">
+                <span class="fa fa-solid fa-cube " aria-hidden="true"></span>
+                <span class="title">mediasoup-0.20.0</span>
+            </a><div class="pure-menu-children package-details-menu">
+                
+                <ul class="pure-menu-list menu-item-divided">
+                    <li class="pure-menu-heading" id="crate-title">
+                        mediasoup 0.20.0
+                        <span id="clipboard" class="svg-clipboard" title="Copy crate name and version information"></span>
+                    </li><li class="pure-menu-item">
+                        <a href="https://docs.rs/crate/mediasoup/0.20.0" class="pure-menu-link description" title="See mediasoup in docs.rs">
+                            <span class="fa fa-solid fa-cube " aria-hidden="true"></span> Docs.rs crate page
+                        </a>
+                    </li><li class="pure-menu-item">
+                            <span class="pure-menu-link description"><span class="fa fa-solid fa-scale-unbalanced-flip " aria-hidden="true"></span>
+                            <a href="https://spdx.org/licenses/ISC" class="pure-menu-sublink">ISC</a></span>
+                        </li></ul>
+
+                <div class="pure-g menu-item-divided">
+                    <div class="pure-u-1-2 right-border">
+                        <ul class="pure-menu-list">
+                            <li class="pure-menu-heading">Links</li>
+
+                            <li class="pure-menu-item">
+                                    <a href="https://github.com/versatica/mediasoup" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-code-branch " aria-hidden="true"></span> Repository
+                                    </a>
+                                </li><li class="pure-menu-item">
+                                <a href="https://crates.io/crates/mediasoup" class="pure-menu-link" title="See mediasoup in crates.io">
+                                    <span class="fa fa-solid fa-cube " aria-hidden="true"></span> crates.io
+                                </a>
+                            </li>
+
+                            
+                            <li class="pure-menu-item">
+                                <a href="https://docs.rs/crate/mediasoup/0.20.0/source/" title="Browse source of mediasoup-0.20.0" class="pure-menu-link">
+                                    <span class="fa fa-solid fa-folder-open " aria-hidden="true"></span> Source
+                                </a>
+                            </li>
+                        </ul>
+                    </div><div class="pure-u-1-2">
+                        <ul class="pure-menu-list" id="topbar-owners">
+                            <li class="pure-menu-heading">Owners</li><li class="pure-menu-item">
+                                    <a href="https://crates.io/users/nazar-pc" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-user " aria-hidden="true"></span> nazar-pc
+                                    </a>
+                                </li><li class="pure-menu-item">
+                                    <a href="https://crates.io/users/jmillan" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-user " aria-hidden="true"></span> jmillan
+                                    </a>
+                                </li><li class="pure-menu-item">
+                                    <a href="https://crates.io/users/ibc" class="pure-menu-link">
+                                        <span class="fa fa-solid fa-user " aria-hidden="true"></span> ibc
+                                    </a>
+                                </li></ul>
+                    </div>
+                </div>
+
+                <div class="pure-g menu-item-divided">
+                    <div class="pure-u-1-2 right-border">
+                        <ul class="pure-menu-list">
+                            <li class="pure-menu-heading">Dependencies</li>
+
+                            
+                            <li class="pure-menu-item">
+                                <div class="pure-menu pure-menu-scrollable sub-menu" tabindex="-1">
+                                    <ul class="pure-menu-list">
+                                        <li class="pure-menu-item"><a href="https://docs.rs/async-channel/^1.7.1/" class="pure-menu-link">
+                async-channel ^1.7.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-executor/^1.4.1/" class="pure-menu-link">
+                async-executor ^1.4.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-lock/^2.6.0/" class="pure-menu-link">
+                async-lock ^2.6.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-oneshot/^0.5.0/" class="pure-menu-link">
+                async-oneshot ^0.5.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-trait/^0.1.58/" class="pure-menu-link">
+                async-trait ^0.1.58
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/atomic-take/^1.0.0/" class="pure-menu-link">
+                atomic-take ^1.0.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/event-listener-primitives/^2.0.1/" class="pure-menu-link">
+                event-listener-primitives ^2.0.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/fastrand/^1.8.0/" class="pure-menu-link">
+                fastrand ^1.8.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/futures-lite/^1.12.0/" class="pure-menu-link">
+                futures-lite ^1.12.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/h264-profile-level-id/^0.2.0/" class="pure-menu-link">
+                h264-profile-level-id ^0.2.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/hash_hasher/^2.0.3/" class="pure-menu-link">
+                hash_hasher ^2.0.3
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/log/^0.4.17/" class="pure-menu-link">
+                log ^0.4.17
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/lru/^0.8.1/" class="pure-menu-link">
+                lru ^0.8.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/mediasoup-sys/^0.10.0/" class="pure-menu-link">
+                mediasoup-sys ^0.10.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/mediasoup-types/^0.2.1/" class="pure-menu-link">
+                mediasoup-types ^0.2.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/nohash-hasher/^0.2.0/" class="pure-menu-link">
+                nohash-hasher ^0.2.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/once_cell/^1.16.0/" class="pure-menu-link">
+                once_cell ^1.16.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/parking_lot/^0.12.1/" class="pure-menu-link">
+                parking_lot ^0.12.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/planus/^0.4.0/" class="pure-menu-link">
+                planus ^0.4.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/regex/^1.6.0/" class="pure-menu-link">
+                regex ^1.6.0
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/serde/^1.0.190/" class="pure-menu-link">
+                serde ^1.0.190
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/serde_json/^1.0.87/" class="pure-menu-link">
+                serde_json ^1.0.87
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/serde_repr/^0.1.9/" class="pure-menu-link">
+                serde_repr ^0.1.9
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/thiserror/^1.0.37/" class="pure-menu-link">
+                thiserror ^1.0.37
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/uuid/^1.2.1/" class="pure-menu-link">
+                uuid ^1.2.1
+                
+                    <i class="dependencies normal">normal</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/actix/^0.13.0/" class="pure-menu-link">
+                actix ^0.13.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/actix-web/^4.2.1/" class="pure-menu-link">
+                actix-web ^4.2.1
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/actix-web-actors/^4.1.0/" class="pure-menu-link">
+                actix-web-actors ^4.1.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/async-io/^1.10.0/" class="pure-menu-link">
+                async-io ^1.10.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/criterion/^0.4.0/" class="pure-menu-link">
+                criterion ^0.4.0
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/env_logger/^0.9.1/" class="pure-menu-link">
+                env_logger ^0.9.1
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li><li class="pure-menu-item"><a href="https://docs.rs/portpicker/^0.1.1/" class="pure-menu-link">
+                portpicker ^0.1.1
+                
+                    <i class="dependencies dev">dev</i>
+                    
+                
+            </a>
+        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pure-u-1-2">
+                        <ul class="pure-menu-list">
+                            <li class="pure-menu-heading">Versions</li>
+
+                            <li class="pure-menu-item">
+                                <div class="pure-menu pure-menu-scrollable sub-menu" id="releases-list" tabindex="-1" data-url="/crate/mediasoup/0.20.0/menus/releases/src/mediasoup/lib.rs.html">
+                                    <span class="rotate"><span class="fa fa-solid fa-spinner " aria-hidden="true"></span></span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                    
+                    
+                    <div class="pure-g">
+                        <div class="pure-u-1">
+                            <ul class="pure-menu-list">
+                                <li>
+                                    <a href="https://docs.rs/crate/mediasoup/0.20.0" class="pure-menu-link">
+                                        <b>100%</b>
+                                        of the crate is documented
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div></div>
+        </li><li class="pure-menu-item pure-menu-has-children">
+                <a href="#" class="pure-menu-link" aria-label="Platform">
+                    <span class="fa fa-solid fa-gears " aria-hidden="true"></span>
+                    <span class="title">Platform</span>
+                </a>
+
+                
+                <ul class="pure-menu-children" id="platforms" data-url="/crate/mediasoup/0.20.0/menus/platforms/src/mediasoup/lib.rs.html"><li class="pure-menu-item">
+            <a href="https://docs.rs/crate/mediasoup/0.20.0/target-redirect/src/mediasoup/lib.rs.html" class="pure-menu-link" data-fragment="retain" rel="nofollow">x86_64-unknown-linux-gnu</a>
+        </li></ul>
+            </li><li class="pure-menu-item">
+                <a href="https://docs.rs/crate/mediasoup/0.20.0/features" title="Browse available feature flags of mediasoup-0.20.0" class="pure-menu-link">
+                    <span class="fa fa-solid fa-flag " aria-hidden="true"></span>
+                    <span class="title">Feature flags</span>
+                </a>
+            </li>
+        
+    
+</ul><div class="spacer"></div>
+                
+                
+
+<ul class="pure-menu-list">
+                    <li class="pure-menu-item pure-menu-has-children">
+                        <a href="#" class="pure-menu-link" aria-label="docs.rs">docs.rs</a>
+                        <ul class="pure-menu-children aligned-icons"><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about"><span class="fa fa-solid fa-circle-info " aria-hidden="true"></span> About docs.rs</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/badges"><span class="fa fa-brands fa-fonticons " aria-hidden="true"></span> Badges</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/builds"><span class="fa fa-solid fa-gears " aria-hidden="true"></span> Builds</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/metadata"><span class="fa fa-solid fa-table " aria-hidden="true"></span> Metadata</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/redirections"><span class="fa fa-solid fa-road " aria-hidden="true"></span> Shorthand URLs</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/download"><span class="fa fa-solid fa-download " aria-hidden="true"></span> Download</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/about/rustdoc-json"><span class="fa fa-solid fa-file-code " aria-hidden="true"></span> Rustdoc JSON</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://docs.rs/releases/queue"><span class="fa fa-solid fa-gears " aria-hidden="true"></span> Build queue</a></li><li class="pure-menu-item"><a class="pure-menu-link" href="https://foundation.rust-lang.org/policies/privacy-policy/#docs.rs" target="_blank"><span class="fa fa-solid fa-shield-halved " aria-hidden="true"></span> Privacy policy</a></li></ul>
+                    </li>
+                </ul>
+                <ul class="pure-menu-list"><li class="pure-menu-item pure-menu-has-children">
+                        <a href="#" class="pure-menu-link" aria-label="Rust">Rust</a>
+                        <ul class="pure-menu-children">
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://www.rust-lang.org/" target="_blank">Rust website</a></li>
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/book/" target="_blank">The Book</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/std/" target="_blank">Standard Library API Reference</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/rust-by-example/" target="_blank">Rust by Example</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/cargo/guide/" target="_blank">The Cargo Guide</a></li>
+
+                            <li class="pure-menu-item"><a class="pure-menu-link" href="https://doc.rust-lang.org/nightly/clippy" target="_blank">Clippy Documentation</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div id="search-input-nav">
+                    <label for="nav-search">
+                        <span class="fa fa-solid fa-magnifying-glass " aria-hidden="true"></span>
+                    </label>
+
+                    
+                    
+                    <input id="nav-search" name="query" type="text" aria-label="Find crate by search query" tabindex="-1"
+                        placeholder="Find crate"
+                        >
+                </div>
+            </form>
+        </div>
+    </div>
+</div><div class="rustdoc src container-rustdoc" id="rustdoc_body_wrapper" tabindex="-1"><script async src="../../../../-/static/menu0cad.js?0-6-0-42f000b7-2025-12-03"></script>
+<script async src="../../../../-/static/index0cad.js?0-6-0-42f000b7-2025-12-03"></script>
+
+<iframe src="https://docs.rs/-/storage-change-detection.html" width="0" height="0" style="display: none"></iframe><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content"><div class="main-heading"><h1><div class="sub-heading">mediasoup/</div>lib.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="attr">#![warn(rust_2018_idioms, missing_debug_implementations, missing_docs)]
+<a href=#2 id=2 data-nosnippet>2</a></span><span class="doccomment">//! Rust port of [mediasoup](https://github.com/versatica/mediasoup) TypeScript library!
+<a href=#3 id=3 data-nosnippet>3</a>//!
+<a href=#4 id=4 data-nosnippet>4</a>//! For general information go to readme in repository.
+<a href=#5 id=5 data-nosnippet>5</a>//!
+<a href=#6 id=6 data-nosnippet>6</a>//! # For TypeScript users
+<a href=#7 id=7 data-nosnippet>7</a>//! If you were using mediasoup in TypeScript before, most of the API should be familiar to you.
+<a href=#8 id=8 data-nosnippet>8</a>//! However, this is not one-to-one port, API was adjusted to more idiomatic Rust style leveraging
+<a href=#9 id=9 data-nosnippet>9</a>//! powerful type system and ownership system to make API more robust and more misuse-resistant.
+<a href=#10 id=10 data-nosnippet>10</a>//!
+<a href=#11 id=11 data-nosnippet>11</a>//! So you will find specific types in most places where plain strings were used, instead of
+<a href=#12 id=12 data-nosnippet>12</a>//! `close()` you will see `Drop` implementation for major entities that will close everything
+<a href=#13 id=13 data-nosnippet>13</a>//! gracefully when it goes out of scope.
+<a href=#14 id=14 data-nosnippet>14</a>//!
+<a href=#15 id=15 data-nosnippet>15</a>//! # Before you start
+<a href=#16 id=16 data-nosnippet>16</a>//! This is very low-level **library**. Which means it doesn't come with a ready to use signaling
+<a href=#17 id=17 data-nosnippet>17</a>//! mechanism or easy to customize app scaffold (see
+<a href=#18 id=18 data-nosnippet>18</a>//! [design goals](https://github.com/versatica/mediasoup/tree/v3/rust/readme.md#design-goals)).
+<a href=#19 id=19 data-nosnippet>19</a>//!
+<a href=#20 id=20 data-nosnippet>20</a>//! It is recommended to visit mediasoup website and read
+<a href=#21 id=21 data-nosnippet>21</a>//! [design overview](https://mediasoup.org/documentation/v3/mediasoup/design/) first.
+<a href=#22 id=22 data-nosnippet>22</a>//!
+<a href=#23 id=23 data-nosnippet>23</a>//! There are some requirements for building underlying C++ `mediasoup-worker`, please find them in
+<a href=#24 id=24 data-nosnippet>24</a>//! [installation instructions](https://mediasoup.org/documentation/v3/mediasoup/installation/)
+<a href=#25 id=25 data-nosnippet>25</a>//!
+<a href=#26 id=26 data-nosnippet>26</a>//! # Examples
+<a href=#27 id=27 data-nosnippet>27</a>//! There are some examples in `examples` and `examples-frontend` directories (for server- and
+<a href=#28 id=28 data-nosnippet>28</a>//! client-side respectively), you may want to look at those to get a general idea of what API looks
+<a href=#29 id=29 data-nosnippet>29</a>//! like and what needs to be done in what order (check WebSocket messages in browser DevTools for
+<a href=#30 id=30 data-nosnippet>30</a>//! better understanding of what is happening under the hood).
+<a href=#31 id=31 data-nosnippet>31</a>//!
+<a href=#32 id=32 data-nosnippet>32</a>//! # How to start
+<a href=#33 id=33 data-nosnippet>33</a>//! With that in mind, you want start with creating [`WorkerManager`](worker_manager::WorkerManager)
+<a href=#34 id=34 data-nosnippet>34</a>//! instance and then 1 or more workers. Workers a responsible for low-level job of sending media
+<a href=#35 id=35 data-nosnippet>35</a>//! and data back and forth. Each worker is backed by single-core C++ worker thread. On each worker
+<a href=#36 id=36 data-nosnippet>36</a>//! you create one or more routers that enable injection, selection and forwarding of media and data
+<a href=#37 id=37 data-nosnippet>37</a>//! through [`transport`] instances. There are a few different transports available, but most likely
+<a href=#38 id=38 data-nosnippet>38</a>//! you'll want to use [`WebRtcTransport`](webrtc_transport::WebRtcTransport) most often. With
+<a href=#39 id=39 data-nosnippet>39</a>//! transport created you can start creating [`Producer`](producer::Producer)s to send data to
+<a href=#40 id=40 data-nosnippet>40</a>//! [`Router`](router::Router) and [`Consumer`](consumer::Consumer) instances to extract data from
+<a href=#41 id=41 data-nosnippet>41</a>//! [`Router`](router::Router).
+<a href=#42 id=42 data-nosnippet>42</a>//!
+<a href=#43 id=43 data-nosnippet>43</a>//! Some of the more advanced cases involve multiple routers and even workers that can user more
+<a href=#44 id=44 data-nosnippet>44</a>//! than one core on the machine or even scale beyond single host. Check
+<a href=#45 id=45 data-nosnippet>45</a>//! [scalability page](https://mediasoup.org/documentation/v3/scalability/) of the official
+<a href=#46 id=46 data-nosnippet>46</a>//! documentation.
+<a href=#47 id=47 data-nosnippet>47</a>//!
+<a href=#48 id=48 data-nosnippet>48</a>//! Please check integration and unit tests for usage examples, they cover all major functionality
+<a href=#49 id=49 data-nosnippet>49</a>//! and are a good place to start until we have demo apps built in Rust).
+<a href=#50 id=50 data-nosnippet>50</a>
+<a href=#51 id=51 data-nosnippet>51</a></span><span class="kw">pub use </span>mediasoup_types <span class="kw">as </span>types;
+<a href=#52 id=52 data-nosnippet>52</a><span class="kw">mod </span>data_structures;
+<a href=#53 id=53 data-nosnippet>53</a><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">mod </span>fbs;
+<a href=#54 id=54 data-nosnippet>54</a><span class="kw">mod </span>macros;
+<a href=#55 id=55 data-nosnippet>55</a><span class="kw">mod </span>messages;
+<a href=#56 id=56 data-nosnippet>56</a><span class="attr">#[doc(hidden)]
+<a href=#57 id=57 data-nosnippet>57</a></span><span class="kw">pub mod </span>ortc;
+<a href=#58 id=58 data-nosnippet>58</a><span class="kw">pub mod </span>prelude;
+<a href=#59 id=59 data-nosnippet>59</a><span class="kw">pub mod </span>router;
+<a href=#60 id=60 data-nosnippet>60</a><span class="kw">mod </span>rtp_parameters;
+<a href=#61 id=61 data-nosnippet>61</a><span class="kw">mod </span>sctp_parameters;
+<a href=#62 id=62 data-nosnippet>62</a><span class="kw">mod </span>srtp_parameters;
+<a href=#63 id=63 data-nosnippet>63</a><span class="kw">pub mod </span>supported_rtp_capabilities;
+<a href=#64 id=64 data-nosnippet>64</a><span class="kw">pub mod </span>webrtc_server;
+<a href=#65 id=65 data-nosnippet>65</a><span class="kw">pub mod </span>worker;
+<a href=#66 id=66 data-nosnippet>66</a><span class="kw">pub mod </span>worker_manager;
+<a href=#67 id=67 data-nosnippet>67</a>
+<a href=#68 id=68 data-nosnippet>68</a><span class="kw">pub mod </span>audio_level_observer {
+<a href=#69 id=69 data-nosnippet>69</a>    <span class="doccomment">//! An audio level observer monitors the volume of the selected audio producers.
+<a href=#70 id=70 data-nosnippet>70</a>
+<a href=#71 id=71 data-nosnippet>71</a>    </span><span class="kw">pub use </span><span class="kw">crate</span>::router::audio_level_observer::<span class="kw-2">*</span>;
+<a href=#72 id=72 data-nosnippet>72</a>}
+<a href=#73 id=73 data-nosnippet>73</a>
+<a href=#74 id=74 data-nosnippet>74</a><span class="kw">pub mod </span>active_speaker_observer {
+<a href=#75 id=75 data-nosnippet>75</a>    <span class="doccomment">//! An active speaker observer monitors the speaking activity of the selected audio producers.
+<a href=#76 id=76 data-nosnippet>76</a>
+<a href=#77 id=77 data-nosnippet>77</a>    </span><span class="kw">pub use </span><span class="kw">crate</span>::router::active_speaker_observer::<span class="kw-2">*</span>;
+<a href=#78 id=78 data-nosnippet>78</a>}
+<a href=#79 id=79 data-nosnippet>79</a>
+<a href=#80 id=80 data-nosnippet>80</a><span class="kw">pub mod </span>consumer {
+<a href=#81 id=81 data-nosnippet>81</a>    <span class="doccomment">//! A consumer represents an audio or video source being forwarded from a mediasoup router to an
+<a href=#82 id=82 data-nosnippet>82</a>    //! endpoint. It's created on top of a transport that defines how the media packets are carried.
+<a href=#83 id=83 data-nosnippet>83</a>
+<a href=#84 id=84 data-nosnippet>84</a>    </span><span class="kw">pub use </span><span class="kw">crate</span>::router::consumer::<span class="kw-2">*</span>;
+<a href=#85 id=85 data-nosnippet>85</a>}
+<a href=#86 id=86 data-nosnippet>86</a>
+<a href=#87 id=87 data-nosnippet>87</a><span class="kw">pub mod </span>data_consumer {
+<a href=#88 id=88 data-nosnippet>88</a>    <span class="doccomment">//! A data consumer represents an endpoint capable of receiving data messages from a mediasoup
+<a href=#89 id=89 data-nosnippet>89</a>    //! [`Router`](router::Router).
+<a href=#90 id=90 data-nosnippet>90</a>    //!
+<a href=#91 id=91 data-nosnippet>91</a>    //! A data consumer can use [SCTP](https://tools.ietf.org/html/rfc4960) (AKA
+<a href=#92 id=92 data-nosnippet>92</a>    //! DataChannel) to receive those messages, or can directly receive them in the Rust application
+<a href=#93 id=93 data-nosnippet>93</a>    //! if the data consumer was created on top of a
+<a href=#94 id=94 data-nosnippet>94</a>    //! [`DirectTransport`](direct_transport::DirectTransport).
+<a href=#95 id=95 data-nosnippet>95</a>
+<a href=#96 id=96 data-nosnippet>96</a>    </span><span class="attr">#[cfg(doc)]
+<a href=#97 id=97 data-nosnippet>97</a>    </span><span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#98 id=98 data-nosnippet>98</a>    <span class="kw">pub use </span><span class="kw">crate</span>::router::data_consumer::<span class="kw-2">*</span>;
+<a href=#99 id=99 data-nosnippet>99</a>}
+<a href=#100 id=100 data-nosnippet>100</a>
+<a href=#101 id=101 data-nosnippet>101</a><span class="kw">pub mod </span>producer {
+<a href=#102 id=102 data-nosnippet>102</a>    <span class="doccomment">//! A producer represents an audio or video source being injected into a mediasoup router. It's
+<a href=#103 id=103 data-nosnippet>103</a>    //! created on top of a transport that defines how the media packets are carried.
+<a href=#104 id=104 data-nosnippet>104</a>
+<a href=#105 id=105 data-nosnippet>105</a>    </span><span class="kw">pub use </span><span class="kw">crate</span>::router::producer::<span class="kw-2">*</span>;
+<a href=#106 id=106 data-nosnippet>106</a>}
+<a href=#107 id=107 data-nosnippet>107</a>
+<a href=#108 id=108 data-nosnippet>108</a><span class="kw">pub mod </span>data_producer {
+<a href=#109 id=109 data-nosnippet>109</a>    <span class="doccomment">//! A data producer represents an endpoint capable of injecting data messages into a mediasoup
+<a href=#110 id=110 data-nosnippet>110</a>    //! [`Router`](router::Router).
+<a href=#111 id=111 data-nosnippet>111</a>    //!
+<a href=#112 id=112 data-nosnippet>112</a>    //! A data producer can use [SCTP](https://tools.ietf.org/html/rfc4960) (AKA DataChannel) to
+<a href=#113 id=113 data-nosnippet>113</a>    //! deliver those messages, or can directly send them from the Rust application if the data
+<a href=#114 id=114 data-nosnippet>114</a>    //! producer was created on top of a [`DirectTransport`](direct_transport::DirectTransport).
+<a href=#115 id=115 data-nosnippet>115</a>
+<a href=#116 id=116 data-nosnippet>116</a>    </span><span class="attr">#[cfg(doc)]
+<a href=#117 id=117 data-nosnippet>117</a>    </span><span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#118 id=118 data-nosnippet>118</a>    <span class="kw">pub use </span><span class="kw">crate</span>::router::data_producer::<span class="kw-2">*</span>;
+<a href=#119 id=119 data-nosnippet>119</a>}
+<a href=#120 id=120 data-nosnippet>120</a>
+<a href=#121 id=121 data-nosnippet>121</a><span class="kw">pub mod </span>transport {
+<a href=#122 id=122 data-nosnippet>122</a>    <span class="doccomment">//! A transport connects an endpoint with a mediasoup router and enables transmission of media
+<a href=#123 id=123 data-nosnippet>123</a>    //! in both directions by means of [`Producer`](producer::Producer),
+<a href=#124 id=124 data-nosnippet>124</a>    //! [`Consumer`](consumer::Consumer), [`DataProducer`](data_producer::DataProducer) and
+<a href=#125 id=125 data-nosnippet>125</a>    //! [`DataConsumer`](data_consumer::DataConsumer) instances created on it.
+<a href=#126 id=126 data-nosnippet>126</a>    //!
+<a href=#127 id=127 data-nosnippet>127</a>    //! mediasoup implements the following transports:
+<a href=#128 id=128 data-nosnippet>128</a>    //! * [`WebRtcTransport`](webrtc_transport::WebRtcTransport)
+<a href=#129 id=129 data-nosnippet>129</a>    //! * [`PlainTransport`](plain_transport::PlainTransport)
+<a href=#130 id=130 data-nosnippet>130</a>    //! * [`PipeTransport`](pipe_transport::PipeTransport)
+<a href=#131 id=131 data-nosnippet>131</a>    //! * [`DirectTransport`](direct_transport::DirectTransport)
+<a href=#132 id=132 data-nosnippet>132</a>
+<a href=#133 id=133 data-nosnippet>133</a>    </span><span class="attr">#[cfg(doc)]
+<a href=#134 id=134 data-nosnippet>134</a>    </span><span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#135 id=135 data-nosnippet>135</a>    <span class="kw">pub use </span><span class="kw">crate</span>::router::transport::<span class="kw-2">*</span>;
+<a href=#136 id=136 data-nosnippet>136</a>}
+<a href=#137 id=137 data-nosnippet>137</a>
+<a href=#138 id=138 data-nosnippet>138</a><span class="kw">pub mod </span>direct_transport {
+<a href=#139 id=139 data-nosnippet>139</a>    <span class="doccomment">//! A direct transport represents a direct connection between the mediasoup Rust process and a
+<a href=#140 id=140 data-nosnippet>140</a>    //! [`Router`](router::Router) instance in a mediasoup-worker thread.
+<a href=#141 id=141 data-nosnippet>141</a>    //!
+<a href=#142 id=142 data-nosnippet>142</a>    //! A direct transport can be used to directly send and receive data messages from/to Rust by
+<a href=#143 id=143 data-nosnippet>143</a>    //! means of [`DataProducer`](data_producer::DataProducer)s and
+<a href=#144 id=144 data-nosnippet>144</a>    //! [`DataConsumer`](data_consumer::DataConsumer)s of type `Direct` created on a direct
+<a href=#145 id=145 data-nosnippet>145</a>    //! transport.
+<a href=#146 id=146 data-nosnippet>146</a>    //! Direct messages sent by a [`DataProducer`](data_producer::DataProducer) in a direct
+<a href=#147 id=147 data-nosnippet>147</a>    //! transport can be consumed by endpoints connected through a SCTP capable transport
+<a href=#148 id=148 data-nosnippet>148</a>    //! ([`WebRtcTransport`](webrtc_transport::WebRtcTransport),
+<a href=#149 id=149 data-nosnippet>149</a>    //! [`PlainTransport`](plain_transport::PlainTransport),
+<a href=#150 id=150 data-nosnippet>150</a>    //! [`PipeTransport`](pipe_transport::PipeTransport) and also by the Rust application by means
+<a href=#151 id=151 data-nosnippet>151</a>    //! of a [`DataConsumer`](data_consumer::DataConsumer) created on a [`DirectTransport`] (and
+<a href=#152 id=152 data-nosnippet>152</a>    //! vice-versa: messages sent over SCTP/DataChannel can be consumed by the Rust application by
+<a href=#153 id=153 data-nosnippet>153</a>    //! means of a [`DataConsumer`](data_consumer::DataConsumer) created on a [`DirectTransport`]).
+<a href=#154 id=154 data-nosnippet>154</a>    //!
+<a href=#155 id=155 data-nosnippet>155</a>    //! A direct transport can also be used to inject and directly consume RTP and RTCP packets in
+<a href=#156 id=156 data-nosnippet>156</a>    //! Rust by using the [`DirectProducer::send`](producer::DirectProducer::send) and
+<a href=#157 id=157 data-nosnippet>157</a>    //! [`Consumer::on_rtp`](consumer::Consumer::on_rtp) API (plus [`DirectTransport::send_rtcp`]
+<a href=#158 id=158 data-nosnippet>158</a>    //! and [`DirectTransport::on_rtcp`] API).
+<a href=#159 id=159 data-nosnippet>159</a>
+<a href=#160 id=160 data-nosnippet>160</a>    </span><span class="attr">#[cfg(doc)]
+<a href=#161 id=161 data-nosnippet>161</a>    </span><span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#162 id=162 data-nosnippet>162</a>    <span class="kw">pub use </span><span class="kw">crate</span>::router::direct_transport::<span class="kw-2">*</span>;
+<a href=#163 id=163 data-nosnippet>163</a>}
+<a href=#164 id=164 data-nosnippet>164</a>
+<a href=#165 id=165 data-nosnippet>165</a><span class="kw">pub mod </span>pipe_transport {
+<a href=#166 id=166 data-nosnippet>166</a>    <span class="doccomment">//! A pipe transport represents a network path through which RTP, RTCP (optionally secured with
+<a href=#167 id=167 data-nosnippet>167</a>    //! SRTP) and SCTP (DataChannel) is transmitted. Pipe transports are intended to
+<a href=#168 id=168 data-nosnippet>168</a>    //! intercommunicate two [`Router`](router::Router) instances collocated on the same host or on
+<a href=#169 id=169 data-nosnippet>169</a>    //! separate hosts.
+<a href=#170 id=170 data-nosnippet>170</a>    //!
+<a href=#171 id=171 data-nosnippet>171</a>    //! # Notes on usage
+<a href=#172 id=172 data-nosnippet>172</a>    //! When calling [`PipeTransport::consume`](transport::Transport::consume), all RTP streams of
+<a href=#173 id=173 data-nosnippet>173</a>    //! the [`Producer`](producer::Producer) are transmitted verbatim (in contrast to what happens
+<a href=#174 id=174 data-nosnippet>174</a>    //! in [`WebRtcTransport`](webrtc_transport::WebRtcTransport) and
+<a href=#175 id=175 data-nosnippet>175</a>    //! [`PlainTransport`](plain_transport::PlainTransport) in which a single and continuous RTP
+<a href=#176 id=176 data-nosnippet>176</a>    //! stream is sent to the consuming endpoint).
+<a href=#177 id=177 data-nosnippet>177</a>
+<a href=#178 id=178 data-nosnippet>178</a>    </span><span class="attr">#[cfg(doc)]
+<a href=#179 id=179 data-nosnippet>179</a>    </span><span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#180 id=180 data-nosnippet>180</a>    <span class="kw">pub use </span><span class="kw">crate</span>::router::pipe_transport::<span class="kw-2">*</span>;
+<a href=#181 id=181 data-nosnippet>181</a>}
+<a href=#182 id=182 data-nosnippet>182</a>
+<a href=#183 id=183 data-nosnippet>183</a><span class="kw">pub mod </span>plain_transport {
+<a href=#184 id=184 data-nosnippet>184</a>    <span class="doccomment">//! A plain transport represents a network path through which RTP, RTCP (optionally secured with
+<a href=#185 id=185 data-nosnippet>185</a>    //! SRTP) and SCTP (DataChannel) is transmitted.
+<a href=#186 id=186 data-nosnippet>186</a>
+<a href=#187 id=187 data-nosnippet>187</a>    </span><span class="kw">pub use </span><span class="kw">crate</span>::router::plain_transport::<span class="kw-2">*</span>;
+<a href=#188 id=188 data-nosnippet>188</a>}
+<a href=#189 id=189 data-nosnippet>189</a>
+<a href=#190 id=190 data-nosnippet>190</a><span class="kw">pub mod </span>rtp_observer {
+<a href=#191 id=191 data-nosnippet>191</a>    <span class="doccomment">//! An RTP observer inspects the media received by a set of selected producers.
+<a href=#192 id=192 data-nosnippet>192</a>    //!
+<a href=#193 id=193 data-nosnippet>193</a>    //! mediasoup implements the following RTP observers:
+<a href=#194 id=194 data-nosnippet>194</a>    //! * [`AudioLevelObserver`](audio_level_observer::AudioLevelObserver)
+<a href=#195 id=195 data-nosnippet>195</a>
+<a href=#196 id=196 data-nosnippet>196</a>    </span><span class="attr">#[cfg(doc)]
+<a href=#197 id=197 data-nosnippet>197</a>    </span><span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#198 id=198 data-nosnippet>198</a>    <span class="kw">pub use </span><span class="kw">crate</span>::router::rtp_observer::<span class="kw-2">*</span>;
+<a href=#199 id=199 data-nosnippet>199</a>}
+<a href=#200 id=200 data-nosnippet>200</a>
+<a href=#201 id=201 data-nosnippet>201</a><span class="kw">pub mod </span>webrtc_transport {
+<a href=#202 id=202 data-nosnippet>202</a>    <span class="doccomment">//! A WebRTC transport represents a network path negotiated by both, a WebRTC endpoint and
+<a href=#203 id=203 data-nosnippet>203</a>    //! mediasoup, via ICE and DTLS procedures. A WebRTC transport may be used to receive media, to
+<a href=#204 id=204 data-nosnippet>204</a>    //! send media or to both receive and send. There is no limitation in mediasoup. However, due to
+<a href=#205 id=205 data-nosnippet>205</a>    //! their design, mediasoup-client and libmediasoupclient require separate WebRTC transports for
+<a href=#206 id=206 data-nosnippet>206</a>    //! sending and receiving.
+<a href=#207 id=207 data-nosnippet>207</a>    //!
+<a href=#208 id=208 data-nosnippet>208</a>    //! # Notes on usage
+<a href=#209 id=209 data-nosnippet>209</a>    //! The WebRTC transport implementation of mediasoup is
+<a href=#210 id=210 data-nosnippet>210</a>    //! [ICE Lite](https://tools.ietf.org/html/rfc5245#section-2.7), meaning that it does not
+<a href=#211 id=211 data-nosnippet>211</a>    //! initiate ICE connections but expects ICE Binding Requests from endpoints.
+<a href=#212 id=212 data-nosnippet>212</a>
+<a href=#213 id=213 data-nosnippet>213</a>    </span><span class="kw">pub use </span><span class="kw">crate</span>::router::webrtc_transport::<span class="kw-2">*</span>;
+<a href=#214 id=214 data-nosnippet>214</a>}</code></pre></div></section></main></div></body>
+<!-- Mirrored from docs.rs/mediasoup/0.20.0/src/mediasoup/lib.rs.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 05 Dec 2025 01:51:31 GMT -->
+</html>

@@ -1,0 +1,437 @@
+# Cocos2d-x 3.x — OBB Loader Complete Project
+
+This canvas contains a ready-to-use **Cocos2d-x 3.x** project template and all source files required to support ZIP-style `.obb` expansion files. It includes:
+
+* Java `AppActivity.java` that opens the OBB
+* JNI bridge `ObbLoaderJni.cpp`
+* C++ loader class `ObbLoader.h` / `ObbLoader.cpp`
+* Example usage in `HelloWorldScene.cpp` (loads sprite, JSON, audio from OBB)
+* `AndroidManifest.xml` snippets and Gradle tips
+* `build_obb.sh` script to create a store-only OBB file
+* `README.md` with step-by-step instructions
+
+---
+
+## Project structure
+
+```
+CocosOBBProject/
+├─ Classes/
+│  ├─ AppDelegate.cpp    (existing Cocos)
+│  ├─ HelloWorldScene.cpp
+│  ├─ ObbLoader.h
+│  ├─ ObbLoader.cpp
+│  └─ ObbLoaderJni.cpp
+├─ proj.android/
+│  ├─ app/
+│  │  ├─ src/main/java/org/cocos2dx/cpp/AppActivity.java
+│  │  └─ AndroidManifest.xml (snippet shown below)
+│  └─ build_obb.sh
+└─ README.md
+```
+
+---
+
+## 1) `proj.android/app/src/main/java/org/cocos2dx/cpp/AppActivity.java`
+
+```java
+package org.cocos2dx.cpp;
+
+import android.os.Bundle;
+import android.util.Log;
+
+import org.cocos2dx.lib.Cocos2dxActivity;
+
+import com.google.android.vending.expansion.zipfile.APKExpansionSupport;
+import com.google.android.vending.expansion.zipfile.ZipResourceFile;
+
+import java.io.InputStream;
+
+public class AppActivity extends Cocos2dxActivity {
+    private static final String TAG = "AppActivity";
+    private static ZipResourceFile expansionFile = null;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        try {
+            int versionCode = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+            // Load main OBB (main.<version>.<package>.obb). patch is 0 here.
+            expansionFile = APKExpansionSupport.getAPKExpansionZipFile(this, versionCode, 0);
+            if (expansionFile != null) {
+                Log.i(TAG, "OBB opened successfully");
+            } else {
+                Log.i(TAG, "No OBB found for this version");
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error opening OBB", e);
+        }
+    }
+
+    // JNI helper: returns byte[] of the entry inside OBB or null
+    public byte[] getObbBytes(String assetPath) {
+        try {
+            if (expansionFile == null) return null;
+
+            InputStream is = expansionFile.getInputStream(assetPath);
+            if (is == null) return null;
+
+            int available = is.available();
+            byte[] data = new byte[available];
+            int read = 0;
+            while (read < available) {
+                int r = is.read(data, read, available - read);
+                if (r < 0) break;
+                read += r;
+            }
+            is.close();
+            return data;
+        } catch (Exception e) {
+            Log.e(TAG, "getObbBytes error", e);
+            return null;
+        }
+    }
+}
+```
+
+---
+
+## 2) `Classes/ObbLoaderJni.cpp`
+
+```cpp
+#include "platform/android/jni/JniHelper.h"
+#include <string>
+
+using namespace cocos2d;
+
+extern "C" {
+    // Forward declaration kept simple for clarity
+}
+
+std::string LoadFileFromOBB(const std::string& path)
+{
+    JNIEnv* env = JniHelper::getEnv();
+    if (!env) return std::string();
+
+    jobject activity = JniHelper::getActivity();
+    if (!activity) return std::string();
+
+    jclass cls = env->GetObjectClass(activity);
+    if (!cls) return std::string();
+
+    jmethodID mid = env->GetMethodID(cls, "getObbBytes", "(Ljava/lang/String;)[B");
+    if (!mid) return std::string();
+
+    jstring jPath = env->NewStringUTF(path.c_str());
+    jbyteArray byteArr = (jbyteArray) env->CallObjectMethod(activity, mid, jPath);
+    env->DeleteLocalRef(jPath);
+
+    if (!byteArr) return std::string();
+
+    jsize len = env->GetArrayLength(byteArr);
+    std::string out;
+    out.resize(len);
+    env->GetByteArrayRegion(byteArr, 0, len, reinterpret_cast<jbyte*>(&out[0]));
+    env->DeleteLocalRef(byteArr);
+
+    return out;
+}
+```
+
+---
+
+## 3) `Classes/ObbLoader.h`
+
+```cpp
+#pragma once
+#include <string>
+
+class ObbLoader {
+public:
+    // path should be the internal path inside the OBB, e.g. "res/images/hero.png"
+    static std::string load(const std::string& path);
+};
+```
+
+---
+
+## 4) `Classes/ObbLoader.cpp`
+
+```cpp
+#include "ObbLoader.h"
+
+// Declaration from JNI bridge
+std::string LoadFileFromOBB(const std::string& path);
+
+std::string ObbLoader::load(const std::string& path) {
+    return LoadFileFromOBB(path);
+}
+```
+
+---
+
+## 5) `Classes/HelloWorldScene.cpp` (Example usage)
+
+```cpp
+#include "HelloWorldScene.h"
+#include "ObbLoader.h"
+#include "SimpleAudioEngine.h"
+
+USING_NS_CC;
+
+Scene* HelloWorld::createScene()
+{
+    auto scene = Scene::create();
+    auto layer = HelloWorld::create();
+    scene->addChild(layer);
+    return scene;
+}
+
+bool HelloWorld::init()
+{
+    if (!Layer::init()) return false;
+
+    // --- 1) Load sprite from OBB
+    std::string imgData = ObbLoader::load("res/images/hero.png");
+    if (!imgData.empty()) {
+        Image img;
+        img.initWithImageData(reinterpret_cast<const unsigned char*>(imgData.data()), imgData.size());
+        auto tex = new Texture2D();
+        tex->initWithImage(&img);
+        auto sprite = Sprite::createWithTexture(tex);
+        sprite->setPosition(Vec2(240, 160));
+        this->addChild(sprite);
+        tex->release();
+    }
+
+    // --- 2) Load JSON
+    std::string jsonStr = ObbLoader::load("data/levels.json");
+    if (!jsonStr.empty()) {
+        CCLOG("Loaded JSON: %s", jsonStr.c_str());
+        // parse with your JSON lib
+    }
+
+    // --- 3) Load audio: write temporary file then play
+    std::string bgm = ObbLoader::load("sounds/bgm.mp3");
+    if (!bgm.empty()) {
+        std::string temp = FileUtils::getInstance()->getWritablePath() + "bgm_tmp.mp3";
+        FileUtils::getInstance()->writeDataToFile(Data((unsigned char*)bgm.data(), bgm.size()), temp);
+        CocosDenshion::SimpleAudioEngine::getInstance()->playBackgroundMusic(temp.c_str(), true);
+    }
+
+    return true;
+}
+```
+
+---
+
+## 6) `proj.android/app/src/main/AndroidManifest.xml` (snippets)
+
+Add inside `<manifest>` (top-level):
+
+```xml
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+```
+
+Inside `<application>` (optional uses-library):
+
+```xml
+<!-- Optional: not strictly required in newer APIs but shows intent -->
+<uses-library android:name="com.android.vending.expansion.zipfile" android:required="false" />
+```
+
+---
+
+## 7) `proj.android/build_obb.sh` — create store-only OBB (Unix/macOS/Linux)
+
+```bash
+#!/usr/bin/env bash
+# Usage: ./build_obb.sh <versionCode> <package.name> <assets_dir> <out_filename>
+# Example: ./build_obb.sh 1 com.example.mygame obb_assets main.1.com.example.mygame.obb
+
+set -e
+if [ "$#" -lt 4 ]; then
+  echo "Usage: $0 <versionCode> <package.name> <assets_dir> <out_filename>"
+  exit 1
+fi
+
+VERSION=$1
+PKG=$2
+ASSETS_DIR=$3
+OUT=$4
+
+if [ ! -d "$ASSETS_DIR" ]; then
+  echo "Assets dir not found: $ASSETS_DIR"
+  exit 1
+fi
+
+# Create store-only ZIP
+zip -r -0 "$OUT" "$ASSETS_DIR"
+
+echo "Created OBB: $OUT"
+
+echo "Reminder: filename should be main.$VERSION.$PKG.obb for main expansion."
+```
+
+Make executable: `chmod +x build_obb.sh`
+
+---
+
+## 8) `README.md` (quick start)
+
+```md
+# Cocos2d-x OBB Loader Example
+
+## 1. Prepare OBB assets
+
+Create a folder `obb_assets` with your subfolders, e.g.:
+
+```
+
+obb_assets/
+res/images/hero.png
+data/levels.json
+sounds/bgm.mp3
+
+```
+
+## 2. Build OBB
+
+On macOS/Linux:
+
+```
+
+./build_obb.sh 1 com.yourcompany.yourgame obb_assets main.1.com.yourcompany.yourgame.obb
+
+```
+
+This will produce `main.1.com.yourcompany.yourgame.obb` (store-only ZIP).
+
+## 3. Push to device
+
+```
+
+adb push main.1.com.yourcompany.yourgame.obb /sdcard/Android/obb/com.yourcompany.yourgame/
+
+```
+
+## 4. Build and run your Cocos project
+
+Open your `proj.android` in Android Studio and run on device. The Java activity will attempt to open the OBB for the APK version code.
+
+## Notes
+- OBB entries paths are case-sensitive.
+- Avoid storing native `.so` files in OBB.
+- For large audio files you can stream directly if required, but SimpleAudioEngine needs a file path so we write a temp file.
+```
+
+---
+
+### Done
+
+All files above are provided. Copy them into your Cocos2d-x project structure. If you want, I can also:
+
+* produce a downloadable ZIP of the complete project
+* generate a Windows (PowerShell) variant of `build_obb` script
+* create a small shell script that also pushes the OBB to connected device
+
+Tell me which of those you'd like next.
+
+---
+
+## 9) PowerShell Version — `build_obb.ps1` (Windows)
+
+```powershell
+param(
+    [Parameter(Mandatory=$true)] [int] $VersionCode,
+    [Parameter(Mandatory=$true)] [string] $PackageName,
+    [Parameter(Mandatory=$true)] [string] $AssetsDir,
+    [Parameter(Mandatory=$true)] [string] $OutputFile
+)
+
+if (-Not (Test-Path $AssetsDir)) {
+    Write-Error "Assets directory '$AssetsDir' not found"
+    exit 1
+}
+
+# Requires PowerShell 5+ and .NET ZIP APIs
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+# Ensure output does not already exist
+if (Test-Path $OutputFile) {
+    Remove-Item $OutputFile -Force
+}
+
+# Create ZIP with no compression (Store)
+$zip = [System.IO.Compression.ZipFile]::Open($OutputFile, 'Create')
+
+Get-ChildItem -Recurse $AssetsDir | ForEach-Object {
+    if (-Not $_.PSIsContainer) {
+        $relative = $_.FullName.Substring($AssetsDir.Length).TrimStart('\','/')
+        [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $relative, [System.IO.Compression.CompressionLevel]::NoCompression)
+    }
+}
+
+$zip.Dispose()
+
+Write-Host "Created OBB: $OutputFile"
+Write-Host "OBB name should match: main.$VersionCode.$PackageName.obb"
+```
+
+---
+
+## 10) Android Device Helper Script — `push_obb_and_run.sh`
+
+```bash
+#!/usr/bin/env bash
+# Usage: ./push_obb_and_run.sh <package.name> <obb_filename>
+
+set -e
+
+PKG=$1
+OBB=$2
+TARGET_PATH="/sdcard/Android/obb/$PKG/"
+
+if [ -z "$PKG" ] || [ -z "$OBB" ]; then
+  echo "Usage: $0 <package.name> <obb_filename>"
+  exit 1
+fi
+
+# Create folder if missing
+adb shell "mkdir -p $TARGET_PATH"
+
+# Push OBB
+adb push "$OBB" "$TARGET_PATH"
+
+# Launch app
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1
+
+echo "OBB pushed and app launched."
+```
+
+Make executable:
+
+```
+chmod +x push_obb_and_run.sh
+```
+
+---
+
+## 11) Downloadable ZIP (Instructions)
+
+Since the canvas cannot attach binary `.zip` files directly, here is how to generate a complete ZIP of this whole project on your machine.
+
+### macOS / Linux
+
+```bash
+zip -r CocosOBBProject.zip CocosOBBProject/
+```
+
+### Windows (PowerShell)
+
+```powershell
+Compress-Archive -Path CocosOBBProject -DestinationPath CocosOBBProject.zip
+```
+
+This creates a distributable project archive containing every file listed above.

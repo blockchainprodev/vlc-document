@@ -1,0 +1,841 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="">
+  
+<!-- Mirrored from docs.libuv.org/en/v1.x/threading.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 05 Dec 2025 03:16:57 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Miscellaneous utilities" href="misc.html" /><link rel="prev" title="Shared library handling" href="dll.html" />
+
+    <link rel="shortcut icon" href="_static/favicon.ico"/><!-- Generated with Sphinx 7.0.1 and Furo 2024.08.06 -->
+        <title>Threading and synchronization utilities - libuv documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo55d9.css?digest=04c057b233f3c8d71940eee6080f658a04e2027d" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions52ca.css?digest=cf727022eb7470bc603c08d2e55c3247faec75c9" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style><script async type="text/javascript" src="../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="libuv" /><meta name="readthedocs-version-slug" content="v1.x" /><meta name="readthedocs-resolver-filename" content="/threading.html" /><meta name="readthedocs-http-status" content="200" /></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index-2.html"><div class="brand">libuv documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index-2.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="_static/logo.png" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">libuv documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="https://docs.libuv.org/en/v1.x/search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="design.html">Design overview</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="api.html">API documentation</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of API documentation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="errors.html">Error handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html">Version-checking macros and functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="loop.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_loop_t</span></code> — Event loop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="handle.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_handle_t</span></code> — Base handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="request.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_req_t</span></code> — Base request</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timer.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_timer_t</span></code> — Timer handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prepare.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_prepare_t</span></code> — Prepare handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_check_t</span></code> — Check handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="idle.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_idle_t</span></code> — Idle handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="async.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_async_t</span></code> — Async handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="poll.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_poll_t</span></code> — Poll handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_signal_t</span></code> — Signal handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="process.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_process_t</span></code> — Process handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stream.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_stream_t</span></code> — Stream handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tcp.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_tcp_t</span></code> — TCP handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipe.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_pipe_t</span></code> — Pipe handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tty.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_tty_t</span></code> — TTY handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="udp.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_udp_t</span></code> — UDP handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fs_event.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_fs_event_t</span></code> — FS Event handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fs_poll.html"><code class="xref c c-type docutils literal notranslate"><span class="pre">uv_fs_poll_t</span></code> — FS Poll handle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fs.html">File system operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="threadpool.html">Thread pool work scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dns.html">DNS utility functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dll.html">Shared library handling</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Threading and synchronization utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="misc.html">Miscellaneous utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="metrics.html">Metrics operations</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="guide.html">User guide</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle navigation of User guide</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/introduction.html">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/basics.html">Basics of libuv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/filesystem.html">Filesystem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/networking.html">Networking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/threads.html">Threads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/processes.html">Processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/eventloops.html">Advanced event loops</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/utilities.html">Utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/about.html">About</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="upgrading.html">Upgrading</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle navigation of Upgrading</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="migration_010_100.html">libuv 0.10 -&gt; 1.0.0 migration guide</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/threading.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="threading-and-synchronization-utilities">
+<span id="threading"></span><h1>Threading and synchronization utilities<a class="headerlink" href="#threading-and-synchronization-utilities" title="Permalink to this heading">¶</a></h1>
+<p>libuv provides cross-platform implementations for multiple threading and
+synchronization primitives. The API largely follows the pthreads API.</p>
+<section id="data-types">
+<h2>Data types<a class="headerlink" href="#data-types" title="Permalink to this heading">¶</a></h2>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.uv_thread_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_t</span></span></span><a class="headerlink" href="#c.uv_thread_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Thread data type.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.uv_thread_cb">
+<span class="k"><span class="pre">typedef</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_cb</span></span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">arg</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#c.uv_thread_cb" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Callback that is invoked to initialize thread execution. <cite>arg</cite> is the same
+value that was passed to <a class="reference internal" href="#c.uv_thread_create" title="uv_thread_create"><code class="xref c c-func docutils literal notranslate"><span class="pre">uv_thread_create()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.uv_key_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_key_t</span></span></span><a class="headerlink" href="#c.uv_key_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Thread-local key data type.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.uv_once_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_once_t</span></span></span><a class="headerlink" href="#c.uv_once_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Once-only initializer data type.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.uv_mutex_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_mutex_t</span></span></span><a class="headerlink" href="#c.uv_mutex_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Mutex data type.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.uv_rwlock_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_rwlock_t</span></span></span><a class="headerlink" href="#c.uv_rwlock_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Read-write lock data type.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.uv_sem_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_sem_t</span></span></span><a class="headerlink" href="#c.uv_sem_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Semaphore data type.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.uv_cond_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_cond_t</span></span></span><a class="headerlink" href="#c.uv_cond_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Condition data type.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.uv_barrier_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_barrier_t</span></span></span><a class="headerlink" href="#c.uv_barrier_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Barrier data type.</p>
+</dd></dl>
+
+</section>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="Permalink to this heading">¶</a></h2>
+<section id="threads">
+<h3>Threads<a class="headerlink" href="#threads" title="Permalink to this heading">¶</a></h3>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.uv_thread_options_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_options_t</span></span></span><a class="headerlink" href="#c.uv_thread_options_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Options for spawning a new thread (passed to <a class="reference internal" href="#c.uv_thread_create_ex" title="uv_thread_create_ex"><code class="xref c c-func docutils literal notranslate"><span class="pre">uv_thread_create_ex()</span></code></a>).</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">typedef</span> <span class="n">struct</span> <span class="n">uv_thread_options_s</span> <span class="p">{</span>
+  <span class="n">enum</span> <span class="p">{</span>
+    <span class="n">UV_THREAD_NO_FLAGS</span> <span class="o">=</span> <span class="mh">0x00</span><span class="p">,</span>
+    <span class="n">UV_THREAD_HAS_STACK_SIZE</span> <span class="o">=</span> <span class="mh">0x01</span>
+  <span class="p">}</span> <span class="n">flags</span><span class="p">;</span>
+  <span class="n">size_t</span> <span class="n">stack_size</span><span class="p">;</span>
+<span class="p">}</span> <span class="n">uv_thread_options_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>More fields may be added to this struct at any time, so its exact
+layout and size should not be relied upon.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 1.26.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_thread_create">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_create</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_thread_t" title="uv_thread_t"><span class="n"><span class="pre">uv_thread_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tid</span></span>, <a class="reference internal" href="#c.uv_thread_cb" title="uv_thread_cb"><span class="n"><span class="pre">uv_thread_cb</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">arg</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_thread_create" title="Permalink to this definition">¶</a><br /></dt>
+<dd><div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 1.4.1: </span>returns a UV_E* error code on failure</p>
+</div>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_thread_detach">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_detach</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_thread_t" title="uv_thread_t"><span class="n"><span class="pre">uv_thread_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tid</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_thread_detach" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Detaches a thread. Detached threads automatically release their
+resources upon termination, eliminating the need for the application to
+call <cite>uv_thread_join</cite>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 1.50.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_thread_create_ex">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_create_ex</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_thread_t" title="uv_thread_t"><span class="n"><span class="pre">uv_thread_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tid</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.uv_thread_options_t" title="uv_thread_options_t"><span class="n"><span class="pre">uv_thread_options_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">params</span></span>, <a class="reference internal" href="#c.uv_thread_cb" title="uv_thread_cb"><span class="n"><span class="pre">uv_thread_cb</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">arg</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_thread_create_ex" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Like <a class="reference internal" href="#c.uv_thread_create" title="uv_thread_create"><code class="xref c c-func docutils literal notranslate"><span class="pre">uv_thread_create()</span></code></a>, but additionally specifies options for creating a new thread.</p>
+<p>If <cite>UV_THREAD_HAS_STACK_SIZE</cite> is set, <cite>stack_size</cite> specifies a stack size for the new thread.
+<cite>0</cite> indicates that the default value should be used, i.e. behaves as if the flag was not set.
+Other values will be rounded up to the nearest page boundary.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 1.26.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_thread_setaffinity">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_setaffinity</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_thread_t" title="uv_thread_t"><span class="n"><span class="pre">uv_thread_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tid</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">cpumask</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">oldmask</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">mask_size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_thread_setaffinity" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Sets the specified thread’s affinity to cpumask, which is specified in
+bytes. Optionally returning the previous affinity setting in oldmask.
+On Unix, uses <a class="reference external" href="https://man7.org/linux/man-pages/man3/pthread_getaffinity_np.3.html">pthread_getaffinity_np(3)</a> to get the affinity setting
+and maps the cpu_set_t to bytes in oldmask. Then maps the bytes in cpumask
+to a cpu_set_t and uses <a class="reference external" href="https://man7.org/linux/man-pages/man3/pthread_setaffinity_np.3.html">pthread_setaffinity_np(3)</a>. On Windows, maps
+the bytes in cpumask to a bitmask and uses SetThreadAffinityMask() which
+returns the previous affinity setting.</p>
+<p>The mask_size specifies the number of entries (bytes) in cpumask / oldmask,
+and must be greater-than-or-equal-to <a class="reference internal" href="misc.html#c.uv_cpumask_size" title="uv_cpumask_size"><code class="xref c c-func docutils literal notranslate"><span class="pre">uv_cpumask_size()</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Thread affinity setting is not atomic on Windows. Unsupported on macOS.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 1.45.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_thread_getaffinity">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_getaffinity</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_thread_t" title="uv_thread_t"><span class="n"><span class="pre">uv_thread_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tid</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">cpumask</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">mask_size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_thread_getaffinity" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Gets the specified thread’s affinity setting. On Unix, this maps the
+cpu_set_t returned by <a class="reference external" href="https://man7.org/linux/man-pages/man3/pthread_getaffinity_np.3.html">pthread_getaffinity_np(3)</a> to bytes in cpumask.</p>
+<p>The mask_size specifies the number of entries (bytes) in cpumask,
+and must be greater-than-or-equal-to <a class="reference internal" href="misc.html#c.uv_cpumask_size" title="uv_cpumask_size"><code class="xref c c-func docutils literal notranslate"><span class="pre">uv_cpumask_size()</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Thread affinity getting is not atomic on Windows. Unsupported on macOS.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 1.45.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_thread_getcpu">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_getcpu</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_thread_getcpu" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Gets the CPU number on which the calling thread is running.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Currently only implemented on Windows, Linux and FreeBSD.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 1.45.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_thread_self">
+<a class="reference internal" href="#c.uv_thread_t" title="uv_thread_t"><span class="n"><span class="pre">uv_thread_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_self</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_thread_self" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_thread_join">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_join</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_thread_t" title="uv_thread_t"><span class="n"><span class="pre">uv_thread_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tid</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_thread_join" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_thread_equal">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_equal</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.uv_thread_t" title="uv_thread_t"><span class="n"><span class="pre">uv_thread_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">t1</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.uv_thread_t" title="uv_thread_t"><span class="n"><span class="pre">uv_thread_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">t2</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_thread_equal" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_thread_setname">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_setname</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_thread_setname" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Sets the name of the current thread. Different platforms define different limits on the max number of characters
+a thread name can be: Linux, IBM i (16), macOS (64), Windows (32767), and NetBSD (32), etc. <cite>uv_thread_setname()</cite>
+will truncate it in case <cite>name</cite> is larger than the limit of the platform.</p>
+<p>Not supported on Windows Server 2016, returns <cite>UV_ENOSYS</cite>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 1.50.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_thread_getname">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_getname</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_thread_t" title="uv_thread_t"><span class="n"><span class="pre">uv_thread_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tid</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_thread_getname" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Gets the name of the thread specified by <cite>tid</cite>. The thread name is copied, with the trailing NUL, into the buffer
+pointed to by <cite>name</cite>. The <cite>size</cite> parameter specifies the size of the buffer pointed to by <cite>name</cite>.
+The buffer should be large enough to hold the name of the thread plus the trailing NUL, or it will be truncated to fit
+with the trailing NUL.</p>
+<p>Not supported on Windows Server 2016, returns <cite>UV_ENOSYS</cite>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 1.50.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_thread_setpriority">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_setpriority</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_thread_t" title="uv_thread_t"><span class="n"><span class="pre">uv_thread_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">tid</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">priority</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_thread_setpriority" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>If the function succeeds, the return value is 0.
+If the function fails, the return value is less than zero.
+Sets the scheduling priority of the thread specified by tid. It requires elevated
+privilege to set specific priorities on some platforms.
+The priority can be set to the following constants. UV_THREAD_PRIORITY_HIGHEST,
+UV_THREAD_PRIORITY_ABOVE_NORMAL, UV_THREAD_PRIORITY_NORMAL,
+UV_THREAD_PRIORITY_BELOW_NORMAL, UV_THREAD_PRIORITY_LOWEST.</p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_thread_getpriority">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_thread_getpriority</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_thread_t" title="uv_thread_t"><span class="n"><span class="pre">uv_thread_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">tid</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">priority</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_thread_getpriority" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>If the function succeeds, the return value is 0.
+If the function fails, the return value is less than zero.
+Retrieves the scheduling priority of the thread specified by tid. The value in the
+output parameter priority is platform dependent.
+For Linux, when schedule policy is SCHED_OTHER (default), priority is 0.</p>
+</dd></dl>
+
+</section>
+<section id="thread-local-storage">
+<h3>Thread-local storage<a class="headerlink" href="#thread-local-storage" title="Permalink to this heading">¶</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The total thread-local storage size may be limited. That is, it may not be possible to
+create many TLS keys.</p>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_key_create">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_key_create</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_key_t" title="uv_key_t"><span class="n"><span class="pre">uv_key_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_key_create" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_key_delete">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_key_delete</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_key_t" title="uv_key_t"><span class="n"><span class="pre">uv_key_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_key_delete" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_key_get">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">uv_key_get</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_key_t" title="uv_key_t"><span class="n"><span class="pre">uv_key_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_key_get" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_key_set">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_key_set</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_key_t" title="uv_key_t"><span class="n"><span class="pre">uv_key_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">key</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_key_set" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</section>
+<section id="once-only-initialization">
+<h3>Once-only initialization<a class="headerlink" href="#once-only-initialization" title="Permalink to this heading">¶</a></h3>
+<p>Runs a function once and only once. Concurrent calls to <a class="reference internal" href="#c.uv_once" title="uv_once"><code class="xref c c-func docutils literal notranslate"><span class="pre">uv_once()</span></code></a> with the
+same guard will block all callers except one (it’s unspecified which one).
+The guard should be initialized statically with the UV_ONCE_INIT macro.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_once">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_once</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_once_t" title="uv_once_t"><span class="n"><span class="pre">uv_once_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">guard</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">callback</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_once" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</section>
+<section id="mutex-locks">
+<h3>Mutex locks<a class="headerlink" href="#mutex-locks" title="Permalink to this heading">¶</a></h3>
+<p>Functions return 0 on success or an error code &lt; 0 (unless the
+return type is void, of course).</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_mutex_init">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_mutex_init</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_mutex_t" title="uv_mutex_t"><span class="n"><span class="pre">uv_mutex_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">handle</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_mutex_init" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_mutex_init_recursive">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_mutex_init_recursive</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_mutex_t" title="uv_mutex_t"><span class="n"><span class="pre">uv_mutex_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">handle</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_mutex_init_recursive" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_mutex_destroy">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_mutex_destroy</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_mutex_t" title="uv_mutex_t"><span class="n"><span class="pre">uv_mutex_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">handle</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_mutex_destroy" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_mutex_lock">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_mutex_lock</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_mutex_t" title="uv_mutex_t"><span class="n"><span class="pre">uv_mutex_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">handle</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_mutex_lock" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_mutex_trylock">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_mutex_trylock</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_mutex_t" title="uv_mutex_t"><span class="n"><span class="pre">uv_mutex_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">handle</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_mutex_trylock" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_mutex_unlock">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_mutex_unlock</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_mutex_t" title="uv_mutex_t"><span class="n"><span class="pre">uv_mutex_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">handle</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_mutex_unlock" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</section>
+<section id="read-write-locks">
+<h3>Read-write locks<a class="headerlink" href="#read-write-locks" title="Permalink to this heading">¶</a></h3>
+<p>Functions return 0 on success or an error code &lt; 0 (unless the
+return type is void, of course).</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_rwlock_init">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_rwlock_init</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_rwlock_t" title="uv_rwlock_t"><span class="n"><span class="pre">uv_rwlock_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">rwlock</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_rwlock_init" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_rwlock_destroy">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_rwlock_destroy</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_rwlock_t" title="uv_rwlock_t"><span class="n"><span class="pre">uv_rwlock_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">rwlock</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_rwlock_destroy" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_rwlock_rdlock">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_rwlock_rdlock</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_rwlock_t" title="uv_rwlock_t"><span class="n"><span class="pre">uv_rwlock_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">rwlock</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_rwlock_rdlock" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_rwlock_tryrdlock">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_rwlock_tryrdlock</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_rwlock_t" title="uv_rwlock_t"><span class="n"><span class="pre">uv_rwlock_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">rwlock</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_rwlock_tryrdlock" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_rwlock_rdunlock">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_rwlock_rdunlock</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_rwlock_t" title="uv_rwlock_t"><span class="n"><span class="pre">uv_rwlock_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">rwlock</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_rwlock_rdunlock" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_rwlock_wrlock">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_rwlock_wrlock</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_rwlock_t" title="uv_rwlock_t"><span class="n"><span class="pre">uv_rwlock_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">rwlock</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_rwlock_wrlock" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_rwlock_trywrlock">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_rwlock_trywrlock</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_rwlock_t" title="uv_rwlock_t"><span class="n"><span class="pre">uv_rwlock_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">rwlock</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_rwlock_trywrlock" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_rwlock_wrunlock">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_rwlock_wrunlock</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_rwlock_t" title="uv_rwlock_t"><span class="n"><span class="pre">uv_rwlock_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">rwlock</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_rwlock_wrunlock" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</section>
+<section id="semaphores">
+<h3>Semaphores<a class="headerlink" href="#semaphores" title="Permalink to this heading">¶</a></h3>
+<p>Functions return 0 on success or an error code &lt; 0 (unless the
+return type is void, of course).</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_sem_init">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_sem_init</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_sem_t" title="uv_sem_t"><span class="n"><span class="pre">uv_sem_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">sem</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_sem_init" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_sem_destroy">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_sem_destroy</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_sem_t" title="uv_sem_t"><span class="n"><span class="pre">uv_sem_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">sem</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_sem_destroy" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_sem_post">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_sem_post</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_sem_t" title="uv_sem_t"><span class="n"><span class="pre">uv_sem_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">sem</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_sem_post" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_sem_wait">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_sem_wait</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_sem_t" title="uv_sem_t"><span class="n"><span class="pre">uv_sem_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">sem</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_sem_wait" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_sem_trywait">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_sem_trywait</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_sem_t" title="uv_sem_t"><span class="n"><span class="pre">uv_sem_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">sem</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_sem_trywait" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</section>
+<section id="conditions">
+<h3>Conditions<a class="headerlink" href="#conditions" title="Permalink to this heading">¶</a></h3>
+<p>Functions return 0 on success or an error code &lt; 0 (unless the
+return type is void, of course).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ol class="arabic simple">
+<li><p>Callers should be prepared to deal with spurious wakeups on <a class="reference internal" href="#c.uv_cond_wait" title="uv_cond_wait"><code class="xref c c-func docutils literal notranslate"><span class="pre">uv_cond_wait()</span></code></a>
+and <a class="reference internal" href="#c.uv_cond_timedwait" title="uv_cond_timedwait"><code class="xref c c-func docutils literal notranslate"><span class="pre">uv_cond_timedwait()</span></code></a>.</p></li>
+<li><p>The timeout parameter for <a class="reference internal" href="#c.uv_cond_timedwait" title="uv_cond_timedwait"><code class="xref c c-func docutils literal notranslate"><span class="pre">uv_cond_timedwait()</span></code></a> is relative to the time
+at which function is called.</p></li>
+<li><p>On z/OS, the timeout parameter for <a class="reference internal" href="#c.uv_cond_timedwait" title="uv_cond_timedwait"><code class="xref c c-func docutils literal notranslate"><span class="pre">uv_cond_timedwait()</span></code></a> is converted to an
+absolute system time at which the wait expires. If the current system clock time
+passes the absolute time calculated before the condition is signaled, an ETIMEDOUT
+error results. After the wait begins, the wait time is not affected by changes
+to the system clock.</p></li>
+</ol>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_cond_init">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_cond_init</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_cond_t" title="uv_cond_t"><span class="n"><span class="pre">uv_cond_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">cond</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_cond_init" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_cond_destroy">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_cond_destroy</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_cond_t" title="uv_cond_t"><span class="n"><span class="pre">uv_cond_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">cond</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_cond_destroy" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_cond_signal">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_cond_signal</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_cond_t" title="uv_cond_t"><span class="n"><span class="pre">uv_cond_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">cond</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_cond_signal" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_cond_broadcast">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_cond_broadcast</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_cond_t" title="uv_cond_t"><span class="n"><span class="pre">uv_cond_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">cond</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_cond_broadcast" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_cond_wait">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_cond_wait</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_cond_t" title="uv_cond_t"><span class="n"><span class="pre">uv_cond_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">cond</span></span>, <a class="reference internal" href="#c.uv_mutex_t" title="uv_mutex_t"><span class="n"><span class="pre">uv_mutex_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">mutex</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_cond_wait" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_cond_timedwait">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_cond_timedwait</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_cond_t" title="uv_cond_t"><span class="n"><span class="pre">uv_cond_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">cond</span></span>, <a class="reference internal" href="#c.uv_mutex_t" title="uv_mutex_t"><span class="n"><span class="pre">uv_mutex_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">mutex</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">timeout</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_cond_timedwait" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</section>
+<section id="barriers">
+<h3>Barriers<a class="headerlink" href="#barriers" title="Permalink to this heading">¶</a></h3>
+<p>Functions return 0 on success or an error code &lt; 0 (unless the
+return type is void, of course).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#c.uv_barrier_wait" title="uv_barrier_wait"><code class="xref c c-func docutils literal notranslate"><span class="pre">uv_barrier_wait()</span></code></a> returns a value &gt; 0 to an arbitrarily chosen “serializer” thread
+to facilitate cleanup, i.e.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="p">(</span><span class="n">uv_barrier_wait</span><span class="p">(</span><span class="o">&amp;</span><span class="n">barrier</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">uv_barrier_destroy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">barrier</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_barrier_init">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_barrier_init</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_barrier_t" title="uv_barrier_t"><span class="n"><span class="pre">uv_barrier_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">barrier</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">count</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_barrier_init" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_barrier_destroy">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_barrier_destroy</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_barrier_t" title="uv_barrier_t"><span class="n"><span class="pre">uv_barrier_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">barrier</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_barrier_destroy" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.uv_barrier_wait">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uv_barrier_wait</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.uv_barrier_t" title="uv_barrier_t"><span class="n"><span class="pre">uv_barrier_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">barrier</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.uv_barrier_wait" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="misc.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Miscellaneous utilities</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="dll.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Shared library handling</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2014-present, libuv contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me/">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Threading and synchronization utilities</a><ul>
+<li><a class="reference internal" href="#data-types">Data types</a></li>
+<li><a class="reference internal" href="#api">API</a><ul>
+<li><a class="reference internal" href="#threads">Threads</a></li>
+<li><a class="reference internal" href="#thread-local-storage">Thread-local storage</a></li>
+<li><a class="reference internal" href="#once-only-initialization">Once-only initialization</a></li>
+<li><a class="reference internal" href="#mutex-locks">Mutex locks</a></li>
+<li><a class="reference internal" href="#read-write-locks">Read-write locks</a></li>
+<li><a class="reference internal" href="#semaphores">Semaphores</a></li>
+<li><a class="reference internal" href="#conditions">Conditions</a></li>
+<li><a class="reference internal" href="#barriers">Barriers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/scripts/furo.js"></script>
+    </body>
+
+<!-- Mirrored from docs.libuv.org/en/v1.x/threading.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 05 Dec 2025 03:16:57 GMT -->
+</html>

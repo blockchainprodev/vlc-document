@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ConsumeDataError","ConsumeError","ConsumerRtpParametersError","ProduceDataError","ProduceError","RtpCapabilitiesError","RtpParametersError","RtpParametersMappingError","TransportTraceEventData","TransportTraceEventType"],"struct":["TransportId"],"trait":["Transport","TransportGeneric"]};

@@ -1,0 +1,5 @@
+@echo off
+set PACKAGE=com.example.game
+adb shell mkdir -p /sdcard/Android/obb/%PACKAGE%
+adb push main.1.%PACKAGE%.obb /sdcard/Android/obb/%PACKAGE%/
+echo OBB deployed.

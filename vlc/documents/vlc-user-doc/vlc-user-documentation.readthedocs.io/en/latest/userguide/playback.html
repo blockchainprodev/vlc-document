@@ -1,0 +1,340 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+
+<!-- Mirrored from vlc-user-documentation.readthedocs.io/en/latest/userguide/playback.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 08 Dec 2025 01:30:43 GMT -->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Playback &mdash; VLC User Documentation 1.0.0 documentation</title>
+  
+
+  
+  
+    <link rel="shortcut icon" href="../_static/favicon.png"/>
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../_static/jquery.js"></script>
+        <script type="text/javascript" src="../_static/underscore.js"></script>
+        <script type="text/javascript" src="../_static/doctools.js"></script>
+        <script type="text/javascript" src="../_static/language_data.js"></script>
+        
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/theme_overide.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Audio" href="audio.html" />
+    <link rel="prev" title="Media" href="media.html" /> 
+
+<!-- RTD Extra Head -->
+
+<!-- 
+Always link to the latest version, as canonical.
+http://docs.readthedocs.org/en/latest/canonical.html
+-->
+<link rel="canonical" href="playback.html" />
+
+
+
+<script type="text/javascript" src="../_static/readthedocs-data.js"></script>
+
+<!-- Add page-specific data, which must exist in the page js, not global -->
+<script type="text/javascript">
+READTHEDOCS_DATA['page'] = "userguide/playback"
+READTHEDOCS_DATA['source_suffix'] = ".rst"
+</script>
+
+
+
+<!-- end RTD <extrahead> -->
+<script async type="text/javascript" src="../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="vlc-user-documentation" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/userguide/playback.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #4595BA" >
+          
+
+          
+            <a href="../index-2.html" class="icon icon-home"> VLC User Documentation
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="https://vlc-user-documentation.readthedocs.io/en/latest/search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../gettingstarted/index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">User Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="media.html">Media</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Playback</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#bookmarks">Bookmarks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#title">Title</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#chapter">Chapter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#program">Program</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#specify-the-time">Specify the time</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio.html">Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="video.html">Video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="subtitles.html">Subtitles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hotkeys.html">Hotkeys</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../settings/index.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tipsandtricks/index.html">Tips &amp; Tricks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../addons/index.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support/index.html">Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary/index.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index-2.html">VLC User Documentation</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index-2.html">Docs</a> &raquo;</li>
+        
+          <li><a href="index.html">User Guides</a> &raquo;</li>
+        
+      <li>Playback</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://gitlab.com/Didicodes/vlc-user-documentation/blob/master/userguide/playback.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="playback">
+<h1>Playback<a class="headerlink" href="#playback" title="Permalink to this headline">¶</a></h1>
+<p>VLC media player helps you to create media files. After creating media files, the quality has to be tested. You can test the quality and several other parameters using playback. In playback, you can specify parameters such as time, bookmarks, and titles.</p>
+<div class="section" id="bookmarks">
+<h2>Bookmarks<a class="headerlink" href="#bookmarks" title="Permalink to this headline">¶</a></h2>
+<p>You can mark and locate particular places in an audio or video file using the Bookmarks feature of VLC. If you want to view a particular scene in a movie or listen to certain tune in a song repeatedly, you can create bookmarks.</p>
+<p>To bookmark a scene in a video, follow the steps below:</p>
+<ol class="arabic simple">
+<li><p>On the menu bar, click on <span class="menuselection">Menu ‣ Playback</span>.</p></li>
+</ol>
+<div class="figure align-center">
+<img alt="../_images/home_playback.PNG" src="../_images/home_playback.png" />
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Select <span class="guilabel">Custom Bookmarks</span>. When you click on <span class="guilabel">Custom Bookmarks</span>, a dropdown menu would be displayed. Kindly click on <span class="guilabel">Manage</span>
+from the dropdown menu to open the <span class="guilabel">Edit Bookmarks</span> dialog box.</p></li>
+</ol>
+<div class="figure align-center">
+<img alt="../_images/custom_bookmarks.PNG" src="../_images/custom_bookmarks.png" />
+</div>
+<ol class="arabic simple" start="3">
+<li><p>To create a bookmark, click on <span class="guilabel">Create</span> to display the current track. After clicking on <span class="guilabel">Create</span>, the
+created bookmark appears in the <span class="guilabel">Edit Bookmarks</span> dialog box.</p></li>
+</ol>
+<div class="figure align-center">
+<img alt="../_images/edit_bookmarks.PNG" src="../_images/edit_bookmarks.png" />
+</div>
+<ol class="arabic simple" start="4">
+<li><p>To view a scene that is bookmarked, click on <span class="guilabel">Playlist</span>, and select the <span class="guilabel">Custom Bookmarks</span> from the dropdown menu and the bookmarked
+file will be shown directly below <span class="guilabel">Manage</span>.</p></li>
+</ol>
+<div class="figure align-center">
+<img alt="../_images/bookmarked.PNG" src="../_images/bookmarked.png" />
+</div>
+</div>
+<div class="section" id="title">
+<h2>Title<a class="headerlink" href="#title" title="Permalink to this headline">¶</a></h2>
+<p>In a DVD format, each movie is referred to by its title or name. A title is displayed whenever a movie is played by any media player. You can view all titles in a folder in a sequential manner.</p>
+<ol class="arabic simple">
+<li><p>To open a folder, select <span class="menuselection">Menu ‣ Open Folder</span> from the menu. Locate the folder in which the video files are present and click <span class="guilabel">OK</span>.</p></li>
+<li><p>To select a title, click on the <span class="menuselection">Playback ‣ Title</span> menu. The selected title is then played.</p></li>
+</ol>
+</div>
+<div class="section" id="chapter">
+<h2>Chapter<a class="headerlink" href="#chapter" title="Permalink to this headline">¶</a></h2>
+<p>A video can also be divided into chapters. Different chapters can be accessed at random in a video which is being played. Using this option, you can directly view your favourite chapter without having to see the complete video.</p>
+<p>To play a chapter:</p>
+<ol class="arabic simple">
+<li><p>Select <span class="menuselection">Menu ‣ Open Folder</span> menu.</p></li>
+<li><p>Locate the folder in which the video files are present.</p></li>
+<li><p>Select a video file and click <span class="guilabel">OK</span> and the file will be played in the VLC media player.</p></li>
+<li><p>Select <span class="menuselection">Playback ‣ Chapter</span> in the menu to view the list of chapters. Select a chapter of your choice. Then selected chapter is played.</p></li>
+</ol>
+</div>
+<div class="section" id="program">
+<h2>Program<a class="headerlink" href="#program" title="Permalink to this headline">¶</a></h2>
+<p>This option is enabled only if streams of format DVB (Digital Video Broadcasting) and TS are played. Choose the program to select by giving its Service ID. Only use this option if you want to read a multi-program stream (like DVB streams for example). FIXME: Description needs to be improved</p>
+</div>
+<div class="section" id="specify-the-time">
+<h2>Specify the time<a class="headerlink" href="#specify-the-time" title="Permalink to this headline">¶</a></h2>
+<p>This option is used to go to a specific frame in a media file and listen or view once again.</p>
+<ol class="arabic simple">
+<li><p>To specify time select <span class="menuselection">Playback ‣ Jump to Specific Time</span> menu. The <span class="guilabel">Go to Time</span> dialog box is displayed.</p></li>
+<li><p>Enter the time in hh:mm:ss.</p></li>
+<li><p>Click on the <span class="guilabel">Go</span> button. The control moves the tracker to a specific frame and the media file continues from that specified frame.</p></li>
+<li><p>Click on <span class="guilabel">Cancel</span> to exit the dialog box.</p></li>
+</ol>
+<div class="figure align-center">
+<img alt="../_images/jumptotime.PNG" src="../_images/jumptotime.png" />
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Ensure that time limit is within the range of length of the media file.</p>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="audio.html" class="btn btn-neutral float-right" title="Audio" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="media.html" class="btn btn-neutral float-left" title="Media" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2019, Edidiong Asikpo
+      
+        <span class="commit">
+          Revision <code>6bc77f9e</code>.
+        </span>
+      
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+   
+
+</body>
+
+<!-- Mirrored from vlc-user-documentation.readthedocs.io/en/latest/userguide/playback.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 08 Dec 2025 01:30:45 GMT -->
+</html>

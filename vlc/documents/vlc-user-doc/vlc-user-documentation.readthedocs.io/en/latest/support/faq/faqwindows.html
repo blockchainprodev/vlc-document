@@ -1,0 +1,521 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+
+<!-- Mirrored from vlc-user-documentation.readthedocs.io/en/latest/support/faq/faqwindows.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 08 Dec 2025 01:30:59 GMT -->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>FAQs about VLC on Windows &mdash; VLC User Documentation 1.0.0 documentation</title>
+  
+
+  
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png"/>
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../../_static/jquery.js"></script>
+        <script type="text/javascript" src="../../_static/underscore.js"></script>
+        <script type="text/javascript" src="../../_static/doctools.js"></script>
+        <script type="text/javascript" src="../../_static/language_data.js"></script>
+        
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/theme_overide.css" type="text/css" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="FAQs about VLC on Linux" href="faqlinux.html" />
+    <link rel="prev" title="FAQs about VLC on macOS" href="faqmacos.html" /> 
+
+<!-- RTD Extra Head -->
+
+<!-- 
+Always link to the latest version, as canonical.
+http://docs.readthedocs.org/en/latest/canonical.html
+-->
+<link rel="canonical" href="faqwindows.html" />
+
+
+
+<script type="text/javascript" src="../../_static/readthedocs-data.js"></script>
+
+<!-- Add page-specific data, which must exist in the page js, not global -->
+<script type="text/javascript">
+READTHEDOCS_DATA['page'] = "support/faq/faqwindows"
+READTHEDOCS_DATA['source_suffix'] = ".rst"
+</script>
+
+
+
+<!-- end RTD <extrahead> -->
+<script async type="text/javascript" src="../../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="vlc-user-documentation" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/support/faq/faqwindows.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #4595BA" >
+          
+
+          
+            <a href="../../index-2.html" class="icon icon-home"> VLC User Documentation
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="https://vlc-user-documentation.readthedocs.io/en/latest/search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../gettingstarted/index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../userguide/index.html">User Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../settings/index.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tipsandtricks/index.html">Tips &amp; Tricks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../addons/index.html">Add-ons</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Support</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">FAQs</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="videolan.html">VideoLAN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vlcmediaplayer.html">VLC Media Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="faqmacos.html">FAQs about VLC on macOS</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">FAQs about VLC on Windows</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#video-output">Video Output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#audio-output">Audio Output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#user-interface">User interface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#codec-compatibility">Codec compatibility</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#file-and-media-format-compatibility">File and Media Format Compatibility</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#subtitles">Subtitles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#general">General</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="faqlinux.html">FAQs about VLC on Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="legalconcerns.html">Legal concerns</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gethelp.html">Get Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index-2.html">VLC User Documentation</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index-2.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../index.html">Support</a> &raquo;</li>
+        
+          <li><a href="index.html">FAQs</a> &raquo;</li>
+        
+      <li>FAQs about VLC on Windows</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://gitlab.com/Didicodes/vlc-user-documentation/blob/master/support/faq/faqwindows.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="faqs-about-vlc-on-windows">
+<span id="faq-windows"></span><h1>FAQs about VLC on Windows<a class="headerlink" href="#faqs-about-vlc-on-windows" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="video-output">
+<h2>Video Output<a class="headerlink" href="#video-output" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="why-does-vlc-only-give-black-white-or-garbled-video-output">
+<h3>Why does VLC only give black, white or garbled video output?<a class="headerlink" href="#why-does-vlc-only-give-black-white-or-garbled-video-output" title="Permalink to this headline">¶</a></h3>
+<p>Usually the problem lies in display adapter drivers. If you are too scared to update your display adapter drivers, you can change VLC settings to make video work. If you are using Windows XP or older, the easiest fix is usually to disable Accelerated video output/Overlay video output which can be found first opening Tools -&gt; Preferences and then choosing Video. After you have disabled the Accelerated video output, save your changes and restart the VLC media player to ensure that your changes are enabled.</p>
+<p>If disabling Overlay video output doesn’t fix the issue, then the next step is to change the video output module (aka VOUT). Open Tools -&gt; Preferences -&gt; Video  and select the module of your chioce from the Output dropdown menu.</p>
+</div>
+<div class="section" id="how-can-i-adjust-brightness-or-contrast">
+<h3>How can I adjust brightness or contrast?<a class="headerlink" href="#how-can-i-adjust-brightness-or-contrast" title="Permalink to this headline">¶</a></h3>
+<p>You can adjust brightness, contrast and other settings via Extended settings. Open Tools -&gt; Effects and Filters to adjust these settings (Video Effects -&gt; Essential and tick Image adjust). Changes should show up realtime.</p>
+</div>
+<div class="section" id="how-can-i-keep-the-brightness-and-contrast-adjustments-in-memory-forever">
+<h3>How can I keep the brightness and contrast adjustments in memory forever?<a class="headerlink" href="#how-can-i-keep-the-brightness-and-contrast-adjustments-in-memory-forever" title="Permalink to this headline">¶</a></h3>
+<p>Open Tools -&gt; Preferences (set Show Settings to All) and then choosing Video -&gt; Filters -&gt; Image Adjust and set values you want to use (trial and error).</p>
+</div>
+<div class="section" id="can-i-set-file-specific-brightness-or-contrast">
+<h3>Can I set file specific brightness or contrast?<a class="headerlink" href="#can-i-set-file-specific-brightness-or-contrast" title="Permalink to this headline">¶</a></h3>
+<p>Yes, but it isn’t that easy. You have to create a VLC shortcut or .bat file with the proper settings. More info can be found from this thread.</p>
+</div>
+<div class="section" id="how-do-i-set-the-default-deinterlace-method">
+<h3>How do I set the default deinterlace method?<a class="headerlink" href="#how-do-i-set-the-default-deinterlace-method" title="Permalink to this headline">¶</a></h3>
+<p>Tools -&gt; Preferences (Show settings: All) Video -&gt; Filters and tick Deinterlacing video filter from under Video output filter module (NOT FROM UNDER Video filter module!). Then Video -&gt; Filters -&gt; Deinterlace and choose the default mode. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled. [1] image showing the Video output filter module part</p>
+</div>
+<div class="section" id="vlc-crashes-or-gives-garbled-images-when-using-vmware-or-virtualbox">
+<h3>VLC crashes or gives garbled images when using VMWare or VirtualBox<a class="headerlink" href="#vlc-crashes-or-gives-garbled-images-when-using-vmware-or-virtualbox" title="Permalink to this headline">¶</a></h3>
+<p>This is due to buggy direct3d/video emulation. Use the GDI video output in the preferences to work around this.</p>
+</div>
+</div>
+<div class="section" id="audio-output">
+<h2>Audio Output<a class="headerlink" href="#audio-output" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="crackles-pops-hisses-and-other-audio-anomalies">
+<h3>Crackles, pops, hisses and other audio anomalies<a class="headerlink" href="#crackles-pops-hisses-and-other-audio-anomalies" title="Permalink to this headline">¶</a></h3>
+<p>If you hear some unwanted audio problems you can try another audio output module to see if that solves the issue (Save and restart VLC after changes). Open Tools -&gt; Preferences (set Show Settings to All) and then choose Audio -&gt; Output module. There are multiple output modules you can use for audio. DirectX and Win32 waveOut should work in most cases. Unfortunately VLC doesn’t support ASIO.</p>
+</div>
+<div class="section" id="crackles-pops-hisses-and-other-audio-anomalies-with-spdif-passthrough">
+<h3>Crackles, pops, hisses and other audio anomalies with SPDIF passthrough<a class="headerlink" href="#crackles-pops-hisses-and-other-audio-anomalies-with-spdif-passthrough" title="Permalink to this headline">¶</a></h3>
+<p>SPDIF passthrough of Dolby Digital (AC3) and DTS audiotracks don’t work with all soundcards. The Win32 waveOut output module should work better with SPDIF.</p>
+</div>
+<div class="section" id="i-don-t-hear-dialog-conversations-etc-while-playing-5-1-audio">
+<h3>I don’t hear dialog, conversations, etc. while playing 5.1 audio<a class="headerlink" href="#i-don-t-hear-dialog-conversations-etc-while-playing-5-1-audio" title="Permalink to this headline">¶</a></h3>
+<p>Make sure you have selected the proper speaker setup from Windows audio settings or from the soundcard control panel. If you have done so, make sure VLC also has right settings. Audio -&gt; Audio Device to select proper speaker settings during playback.</p>
+</div>
+<div class="section" id="how-do-i-adjust-audio-delay">
+<h3>How do I adjust audio delay?<a class="headerlink" href="#how-do-i-adjust-audio-delay" title="Permalink to this headline">¶</a></h3>
+<p>During playback you can press k or j to adjust audio delay (adjust step is 50 ms).</p>
+</div>
+<div class="section" id="how-can-i-play-external-audio-track-with-video">
+<h3>How can I play external audio track with video?<a class="headerlink" href="#how-can-i-play-external-audio-track-with-video" title="Permalink to this headline">¶</a></h3>
+<p>Media -&gt; Open (Advanced)… and select the video file and after that tick Show more options and then Play another media synchronously… and select the audio file you want to use. Then when playing the video go to Audio -&gt; Audio Track -&gt; Track 2 to select the second (or whichever it is) audio track (this so-called “Slave-mode” doesn’t work correctly).</p>
+</div>
+<div class="section" id="how-do-i-change-my-output-device-in-case-i-have-multiple-audio-devices-connected-to-my-pc">
+<h3>How do I change my output device in case I have multiple audio devices connected to my PC?<a class="headerlink" href="#how-do-i-change-my-output-device-in-case-i-have-multiple-audio-devices-connected-to-my-pc" title="Permalink to this headline">¶</a></h3>
+<p>Open Tools -&gt; Preferences (set Show Settings to All) and if you use DirectX, then Audio -&gt; Output modules -&gt; DirectX and Output device. If you use Waveout, then Audio -&gt; Output modules -&gt; WaveOut and Select Audio Device. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+</div>
+<div class="section" id="how-can-i-override-speaker-setup-e-g-i-want-to-always-default-to-stereo">
+<h3>How can I override speaker setup? (e.g. I want to always default to stereo)<a class="headerlink" href="#how-can-i-override-speaker-setup-e-g-i-want-to-always-default-to-stereo" title="Permalink to this headline">¶</a></h3>
+<p>You can force speaker setup if you use DirectX audio output from Tools -&gt; Preferences (set Show settings to All) Audio -&gt; Output modules -&gt; DirectX and Speaker configuration dropdown menu. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+</div>
+<div class="section" id="why-does-vlc-volume-change-when-i-attach-my-mobile-phone-to-my-computer-during-playback">
+<h3>Why does VLC volume change when I attach my mobile phone to my computer during playback?<a class="headerlink" href="#why-does-vlc-volume-change-when-i-attach-my-mobile-phone-to-my-computer-during-playback" title="Permalink to this headline">¶</a></h3>
+<p>This is a feature of Windows. You can adjust this via Control Panel. Open Sound and go to the Communications tab.</p>
+</div>
+</div>
+<div class="section" id="user-interface">
+<h2>User interface<a class="headerlink" href="#user-interface" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="how-can-i-separate-playback-controls-from-the-playback-window">
+<h3>How can I separate playback controls from the playback window?<a class="headerlink" href="#how-can-i-separate-playback-controls-from-the-playback-window" title="Permalink to this headline">¶</a></h3>
+<p>Go to Tools -&gt; Preferences (set Show Settings to All) and Video and untick Embedded video selection. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+</div>
+<div class="section" id="how-can-i-make-skinned-interface-my-default-interface">
+<h3>How can I make skinned interface my default interface?<a class="headerlink" href="#how-can-i-make-skinned-interface-my-default-interface" title="Permalink to this headline">¶</a></h3>
+<p>Go to Tools -&gt; Preferences (set Show Settings to All) and Interface -&gt; Main interfaces and from the Interface module dropdown box select Skinnable Interface. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled. Image about Skinnable Interface setting</p>
+</div>
+<div class="section" id="can-i-jump-to-a-certain-time">
+<h3>Can I jump to a certain time?<a class="headerlink" href="#can-i-jump-to-a-certain-time" title="Permalink to this headline">¶</a></h3>
+<p>You can use –start-time from command line when you start VLC. There is also Playback -&gt; Jump to Specific Time (Ctrl+T) option in the GUI.</p>
+</div>
+<div class="section" id="how-can-i-change-ui-language">
+<h3>How can I change UI language?<a class="headerlink" href="#how-can-i-change-ui-language" title="Permalink to this headline">¶</a></h3>
+<p>You can use Tools -&gt; Preferences and Interface and select the correct language from the Menus language dropdown list. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+<p>Also you can use –language= from command line if you can’t navigate with the current language or you want to use batch files/scripts.
+For example: vlc –language=en to get English. Other options are auto, en, ar, pt_BR, en_GB, ca, zh_TW, cs, da, nl, fi, fr, gl, ka, de, he, hu, it, ja, ko, ms, oc, fa, pl, pt_PT, ro, ru, zh_CN, sr, sk, sl, es, sv, tr</p>
+</div>
+<div class="section" id="how-can-i-disable-the-fullscreen-controller">
+<h3>How can I disable the fullscreen controller?<a class="headerlink" href="#how-can-i-disable-the-fullscreen-controller" title="Permalink to this headline">¶</a></h3>
+<p>You can use Tools -&gt; Preferences (set Show Settings to All) and Interface -&gt; Main interfaces -&gt; Qt and untick Show a controller in fullscreen mode option. Image about fullscreen controller setting</p>
+</div>
+<div class="section" id="why-doesn-t-the-time-slider-show-up">
+<h3>Why doesn’t the time slider show up?<a class="headerlink" href="#why-doesn-t-the-time-slider-show-up" title="Permalink to this headline">¶</a></h3>
+<p>If you use WindowBlinds or a similar custom skin engine, it usually breaks the QT4 interface in VLC. So either disable that engine with VLC, or change VLC’s GUI to something else (like skins2).</p>
+</div>
+<div class="section" id="how-can-i-disable-showing-of-the-filename-when-video-starts">
+<h3>How can I disable showing of the filename when video starts?<a class="headerlink" href="#how-can-i-disable-showing-of-the-filename-when-video-starts" title="Permalink to this headline">¶</a></h3>
+<p>Go to Tools -&gt; Preferences (set Show Settings to All) and Video and untick Show media title on video. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+</div>
+<div class="section" id="how-do-i-disable-showing-of-the-privacy-and-network-policies-dialog-during-first-vlc-startup">
+<h3>How do I disable showing of the Privacy and Network Policies dialog during first VLC startup?<a class="headerlink" href="#how-do-i-disable-showing-of-the-privacy-and-network-policies-dialog-during-first-vlc-startup" title="Permalink to this headline">¶</a></h3>
+<p>Launch VLC with –no-qt-privacy-ask command-line option.</p>
+</div>
+<div class="section" id="how-do-i-disable-pop-up-track-notification-shown-in-system-tray-systray">
+<h3>How do I disable pop up track notification shown in system tray (systray)?<a class="headerlink" href="#how-do-i-disable-pop-up-track-notification-shown-in-system-tray-systray" title="Permalink to this headline">¶</a></h3>
+<p>Go to Tools -&gt; Preferences (set Show Settings to All) and Interface -&gt; Main interfaces -&gt; Qt then untick Show notification popup on track change. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+</div>
+<div class="section" id="how-do-i-disable-the-recent-media-part-of-qt4-interface">
+<h3>How do I disable the Recent Media part of QT4 interface?<a class="headerlink" href="#how-do-i-disable-the-recent-media-part-of-qt4-interface" title="Permalink to this headline">¶</a></h3>
+<p>Go to Tools -&gt; Preferences (set Show Settings to All) and Interface -&gt; Main interfaces -&gt; Qt then untick Save the recently played items in the menu. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+</div>
+<div class="section" id="how-do-i-disable-the-blank-space-at-the-bottom-of-qt4-interface-aka-status-bar">
+<h3>How do I disable the blank space at the bottom of QT4 interface? (aka Status bar)<a class="headerlink" href="#how-do-i-disable-the-blank-space-at-the-bottom-of-qt4-interface-aka-status-bar" title="Permalink to this headline">¶</a></h3>
+<p>Untick the View -&gt; Status Bar</p>
+</div>
+<div class="section" id="how-do-i-change-playlist-icons-to-list-view-or-vice-versa-in-the-qt4-interface">
+<h3>How do I change playlist icons to list view or vice versa in the QT4 interface?<a class="headerlink" href="#how-do-i-change-playlist-icons-to-list-view-or-vice-versa-in-the-qt4-interface" title="Permalink to this headline">¶</a></h3>
+<p>Click the icon/button in playlist to toggle between modes.</p>
+</div>
+</div>
+<div class="section" id="codec-compatibility">
+<h2>Codec compatibility<a class="headerlink" href="#codec-compatibility" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="how-can-i-identify-what-codecs-the-file-uses">
+<h3>How can I identify what codecs the file uses?<a class="headerlink" href="#how-can-i-identify-what-codecs-the-file-uses" title="Permalink to this headline">¶</a></h3>
+<p>With VLC, Open the file you want and open Tools -&gt; Codec Information.</p>
+</div>
+<div class="section" id="vlc-doesn-t-identify-used-codecs-correctly-or-gives-undf-as-codec-or-i-want-more-information-about-specs">
+<h3>VLC doesn’t identify used codecs correctly or gives “undf” as codec or I want more information about specs<a class="headerlink" href="#vlc-doesn-t-identify-used-codecs-correctly-or-gives-undf-as-codec-or-i-want-more-information-about-specs" title="Permalink to this headline">¶</a></h3>
+<p>There are multiple video and audio identification tools, but one very useful is tool called <a class="reference external" href="https://mediaarea.net/en/MediaInfo">Mediainfo</a>.</p>
+</div>
+<div class="section" id="h-264-mpeg-4-avc-playback-is-too-slow-or-laggy">
+<h3>H.264/MPEG-4 AVC playback is too slow (or laggy)<a class="headerlink" href="#h-264-mpeg-4-avc-playback-is-too-slow-or-laggy" title="Permalink to this headline">¶</a></h3>
+<p>You can speed up the H.264/MPEG-4 AVC playback by disabling loop filter for H.264 decoding. To do this go to Tools -&gt; Preferences and Input / Codecs and in the drop-down box for Skip H.264 in-loop deblocking filter change it to All. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+<p>Also if you have multicore CPU (or one with Intel Hyper-Threading), you can lower the FFMPEG thread count. To do this go to Tools -&gt; Preferences (Show settings: All), then Input / Codecs -&gt; Video codecs -&gt; FFmpeg, then locate Threads, and set it to 4 (or to 2, or to 1). Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+</div>
+<div class="section" id="h-264-mpeg-4-avc-or-vc-1-playback-is-full-of-image-errors">
+<h3>H.264/MPEG-4 AVC or VC-1 playback is full of image errors<a class="headerlink" href="#h-264-mpeg-4-avc-or-vc-1-playback-is-full-of-image-errors" title="Permalink to this headline">¶</a></h3>
+<p>You can also try to enable/disable GPU decoding, and see if it helps. It can be found from Tools -&gt; Preferences and Input &amp; Codecs and tick/untick Use GPU accelerated decoding. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+</div>
+<div class="section" id="problem-with-real-audio-or-real-video-getting-support">
+<h3>Problem with Real Audio or Real Video getting_support<a class="headerlink" href="#problem-with-real-audio-or-real-video-getting-support" title="Permalink to this headline">¶</a></h3>
+<p>Most Real Audio and Real Video should work fine with VLC 2.0.0, but if you have a file that doesn’t work, then post this in a thread to the support forum.</p>
+</div>
+<div class="section" id="why-can-t-vlc-use-coreavc-ffdshow-ac3filter-etc-codecs">
+<h3>Why can’t VLC use CoreAVC, FFDshow, AC3filter, etc. codecs?<a class="headerlink" href="#why-can-t-vlc-use-coreavc-ffdshow-ac3filter-etc-codecs" title="Permalink to this headline">¶</a></h3>
+<p>VLC only uses built-in codecs and as such, it doesn’t support VfW or DirectShow APIs for codecs. However, you are free to hack the source and use it, though; for example it is possible to make VLC into a directshow filter.</p>
+</div>
+</div>
+<div class="section" id="file-and-media-format-compatibility">
+<h2>File and Media Format Compatibility<a class="headerlink" href="#file-and-media-format-compatibility" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="why-does-some-of-my-dvd-movies-crash">
+<h3>Why does some of my DVD movies crash?<a class="headerlink" href="#why-does-some-of-my-dvd-movies-crash" title="Permalink to this headline">¶</a></h3>
+<p>If you open a DVD with the DVD selection, try using the No DVD menus option (aka dvdsimple).</p>
+<p>Some new DVD movies use copy protection mechanisms that VLC doesn’t support. It might help if you rip that movie to your hard drive using tools like DVDFab Decrypter or AnyDVD, and then use VLC to play these files back locally from your hard drive.</p>
+<p>You may also be able to play these copy protected DVDs by opening the movie initialization file directly. Use the Open File function in VLC and navigate to the VIDEO_TS directory on the DVD, then open the VIDEO_TS.IFO file. Some of the newest copy protection schemes have been found to use tricks that confuse many of the current DVD software programs so they cannot locate this file properly to initiate playback on their own. This method has been found to work with some of the newest DVDs that won’t open properly in VLC 1.1.11 using the standard approaches.</p>
+</div>
+<div class="section" id="dvd-movies-don-t-playback-smooth">
+<h3>DVD movies don’t playback smooth<a class="headerlink" href="#dvd-movies-don-t-playback-smooth" title="Permalink to this headline">¶</a></h3>
+<p>One thing that might help is increasing the VLC DVD cache. This can be done from Tools -&gt; Preferences (set Show Settings to All) and Input / Codecs and increasing the value of Disc caching (ms) to maybe 5000 or 20000. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+<p>If DVD files from your hard drive work better, then check that your DVD drive has DMA enabled (if it is a IDE/ATAPI DVD drive).</p>
+</div>
+<div class="section" id="can-i-play-dvd-files-vob-ifo-from-my-hard-drive">
+<h3>Can I play DVD files (VOB+IFO) from my hard drive?<a class="headerlink" href="#can-i-play-dvd-files-vob-ifo-from-my-hard-drive" title="Permalink to this headline">¶</a></h3>
+<p>Yes, you can. Use Media -&gt; Open Disc… and instead of a DVD drive, point to the location of the correct folder by using either Browse… button or the customize field. For example: dvd://”c:moviesBLOOD DIAMONDVIDEO_TS”</p>
+</div>
+<div class="section" id="how-do-i-handle-the-broken-avi-files">
+<h3>How do I handle the broken AVI files?<a class="headerlink" href="#how-do-i-handle-the-broken-avi-files" title="Permalink to this headline">¶</a></h3>
+<p>Some AVI files may give The AVI file is broken. Seeking not work correctly. Do you want to try to repair (this might take a long time) dialog. Those AVI files have some issues and you can try to fix those files temporarily with VLC or permanently with other tools. If you don’t fix those files, seeking won’t work correctly and those files may also crash other players.</p>
+</div>
+<div class="section" id="can-i-always-perform-the-same-repair-action">
+<h3>Can I always perform the same repair action?<a class="headerlink" href="#can-i-always-perform-the-same-repair-action" title="Permalink to this headline">¶</a></h3>
+<p>Yes, you can. This can be done from Tools -&gt; Preferences (set Show Settings to All) and Input / Codecs -&gt; Demuxers -&gt; AVI and select the wanted action from Force index creation dropdown box. Ask is default (it will always ask what you want to do). Always fix tries to always fix AVI files and Never fix always starts the playback without fixing. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+</div>
+<div class="section" id="can-i-fix-those-broken-avi-files-permanently">
+<h3>Can I fix those broken AVI files permanently?<a class="headerlink" href="#can-i-fix-those-broken-avi-files-permanently" title="Permalink to this headline">¶</a></h3>
+<p>Yes. You can try for example <a class="reference external" href="http://www.divfix.org/">DivFix++</a> or <a class="reference external" href="http://www.virtualdub.org/">Virtualdub</a>. If you still encounter any problem, read an answer given to a VLC user on our <a class="reference external" href="https://forum.videolan.org/viewtopic.php?f=14&amp;t=45427&amp;p=143688&amp;hilit=virtualdub#p143688">forum</a> if you encounter any issues.</p>
+</div>
+<div class="section" id="can-i-fix-those-broken-or-partially-downloaded-matroska-mkv-files-too">
+<h3>Can I fix those broken or partially downloaded Matroska/MKV files too?<a class="headerlink" href="#can-i-fix-those-broken-or-partially-downloaded-matroska-mkv-files-too" title="Permalink to this headline">¶</a></h3>
+<p>Yes. You can try <a class="reference external" href="http://www.mkvrepair.com/">Meteorite</a> for fixing.</p>
+</div>
+<div class="section" id="some-mp4-or-3gp-files-don-t-have-audio-at-all">
+<h3>Some MP4 or 3GP files don’t have audio at all<a class="headerlink" href="#some-mp4-or-3gp-files-don-t-have-audio-at-all" title="Permalink to this headline">¶</a></h3>
+<p>If those files have AMR audio (usually ones from mobile phones) they might not work with current stable VLC versions.</p>
+</div>
+<div class="section" id="how-do-i-enable-blu-ray-disc-playback-for-commercially-released-blu-rays">
+<h3>How do I enable Blu-ray disc playback (for commercially released Blu-rays)<a class="headerlink" href="#how-do-i-enable-blu-ray-disc-playback-for-commercially-released-blu-rays" title="Permalink to this headline">¶</a></h3>
+<p>You have to download some additional files, <a class="reference external" href="http://vlc-bluray.whoknowsmy.name/">here</a></p>
+</div>
+</div>
+<div class="section" id="subtitles">
+<h2>Subtitles<a class="headerlink" href="#subtitles" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="how-do-i-adjust-subtitle-delay">
+<h3>How do I adjust subtitle delay?<a class="headerlink" href="#how-do-i-adjust-subtitle-delay" title="Permalink to this headline">¶</a></h3>
+<p>During playback you can press h or g to adjust subtitle delay (adjust step is 50 ms).</p>
+</div>
+<div class="section" id="how-can-i-select-the-right-subtitle-track">
+<h3>How can I select the right subtitle track?<a class="headerlink" href="#how-can-i-select-the-right-subtitle-track" title="Permalink to this headline">¶</a></h3>
+<p>If your video has multiple subtitle tracks, you can select the one you would like to see from Video -&gt; Subtitles Track.</p>
+</div>
+<div class="section" id="can-i-disable-hardcoded-or-burned-subtitles-with-vlc">
+<h3>Can I disable hardcoded or “burned” subtitles with VLC?<a class="headerlink" href="#can-i-disable-hardcoded-or-burned-subtitles-with-vlc" title="Permalink to this headline">¶</a></h3>
+<p>No, you can’t.</p>
+</div>
+<div class="section" id="can-i-change-font-font-size-style-or-color">
+<h3>Can I change font, font size, style or color?<a class="headerlink" href="#can-i-change-font-font-size-style-or-color" title="Permalink to this headline">¶</a></h3>
+<p>You can with text-based subtitle formats (Subtitles codecs). Go to Tools -&gt; Preferences and Subtitles/OSD and adjust anything you want. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+</div>
+<div class="section" id="how-can-i-change-the-subtitles-text-encoding">
+<h3>How can I change the subtitles text encoding?<a class="headerlink" href="#how-can-i-change-the-subtitles-text-encoding" title="Permalink to this headline">¶</a></h3>
+<p>If you see wrong characters on screen or failed to convert subtitle encoding error message you should try to change Default encoding option which can be found from Tools -&gt; Preferences and Subtitles/OSD. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+</div>
+</div>
+<div class="section" id="general">
+<h2>General<a class="headerlink" href="#general" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="how-do-i-reset-my-vlc-settings">
+<h3>How do I reset my VLC settings?<a class="headerlink" href="#how-do-i-reset-my-vlc-settings" title="Permalink to this headline">¶</a></h3>
+<p>If you can start VLC, go to Tools -&gt; Preferences and then click on the Reset Preferences button and Save to reset the existing VLC settings. Remember to restart VLC after that to make sure changes are enabled.</p>
+<p>If you can’t start VLC, go to %appdata% folder and delete the vlc folder from there (Start -&gt; run and type %appdata%vlc there and press OK if you can’t locate %appdata%).</p>
+<p>Also start menu -&gt; VideoLan -&gt; “Reset VLC media preferences …”</p>
+</div>
+<div class="section" id="why-does-my-vlc-media-player-crashe-on-startup">
+<h3>Why does my VLC media player crashe on startup?<a class="headerlink" href="#why-does-my-vlc-media-player-crashe-on-startup" title="Permalink to this headline">¶</a></h3>
+<p>This usually happens because VLC setting files have been corrupted. Resetting VLC settings should fix this.</p>
+</div>
+<div class="section" id="can-vlc-burn-cd-dvd-hd-dvd-or-blu-ray-discs">
+<h3>Can VLC burn CD, DVD, HD DVD or Blu-ray discs?<a class="headerlink" href="#can-vlc-burn-cd-dvd-hd-dvd-or-blu-ray-discs" title="Permalink to this headline">¶</a></h3>
+<p>No, you can’t.</p>
+</div>
+<div class="section" id="is-vlc-legal-in-all-countries">
+<h3>Is VLC legal in all countries?<a class="headerlink" href="#is-vlc-legal-in-all-countries" title="Permalink to this headline">¶</a></h3>
+<p>Probably not. The DeCSS module might violate DMCA (and similar laws), and some codecs would require licenses for personal/commercial use. There haven’t been any court cases related to VLC, but companies should make sure they pay license fees to license holders if they use VLC commercially and use patented formats or codecs.</p>
+</div>
+<div class="section" id="can-i-run-multiple-vlc-instances">
+<h3>Can I run multiple VLC instances?<a class="headerlink" href="#can-i-run-multiple-vlc-instances" title="Permalink to this headline">¶</a></h3>
+<p>Yes, you can.</p>
+</div>
+<div class="section" id="how-can-i-make-vlc-preview-my-emule-downloads">
+<h3>How can I make VLC preview my eMule downloads?<a class="headerlink" href="#how-can-i-make-vlc-preview-my-emule-downloads" title="Permalink to this headline">¶</a></h3>
+<p>Check out this <a class="reference external" href="https://forum.videolan.org/viewtopic.php?f=14&amp;t=61826#p206451">forum post</a>.</p>
+</div>
+<div class="section" id="how-do-i-specify-the-folder-where-the-recorded-files-via-red-rec-button-will-be-stored">
+<h3>How do I specify the folder where the recorded files (via red rec button) will be stored?<a class="headerlink" href="#how-do-i-specify-the-folder-where-the-recorded-files-via-red-rec-button-will-be-stored" title="Permalink to this headline">¶</a></h3>
+<p>Tools → Preferences and Input &amp; Codecs and Record directory or filename. Remember to press Save to save VLC settings and restart VLC after that to make sure changes are enabled.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../gethelp.html#getting-support"><span class="std std-ref">Get Help</span></a> - Find an answer to any question that wasnt answered here.</p>
+</div>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="faqlinux.html" class="btn btn-neutral float-right" title="FAQs about VLC on Linux" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="faqmacos.html" class="btn btn-neutral float-left" title="FAQs about VLC on macOS" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2019, Edidiong Asikpo
+      
+        <span class="commit">
+          Revision <code>6bc77f9e</code>.
+        </span>
+      
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+   
+
+</body>
+
+<!-- Mirrored from vlc-user-documentation.readthedocs.io/en/latest/support/faq/faqwindows.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 08 Dec 2025 01:30:59 GMT -->
+</html>

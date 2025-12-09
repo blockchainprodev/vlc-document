@@ -1,0 +1,3 @@
+MODULES_video_output_metal_SOURCES = mtl_compositor.c mtl_compositor.mm mtl_utils.mm
+MODULES_video_output_metal_LDFLAGS = -framework Metal -framework Foundation -framework CoreVideo -framework CoreMedia
+MODULES_video_output_metal_CFLAGS = -ObjC++

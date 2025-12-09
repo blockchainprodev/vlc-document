@@ -1,0 +1,349 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+
+<!-- Mirrored from vlc-user-documentation.readthedocs.io/en/latest/userguide/video.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 08 Dec 2025 01:30:47 GMT -->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Video &mdash; VLC User Documentation 1.0.0 documentation</title>
+  
+
+  
+  
+    <link rel="shortcut icon" href="../_static/favicon.png"/>
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../_static/jquery.js"></script>
+        <script type="text/javascript" src="../_static/underscore.js"></script>
+        <script type="text/javascript" src="../_static/doctools.js"></script>
+        <script type="text/javascript" src="../_static/language_data.js"></script>
+        
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/theme_overide.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Subtitles" href="subtitles.html" />
+    <link rel="prev" title="Audio" href="audio.html" /> 
+
+<!-- RTD Extra Head -->
+
+<!-- 
+Always link to the latest version, as canonical.
+http://docs.readthedocs.org/en/latest/canonical.html
+-->
+<link rel="canonical" href="video.html" />
+
+
+
+<script type="text/javascript" src="../_static/readthedocs-data.js"></script>
+
+<!-- Add page-specific data, which must exist in the page js, not global -->
+<script type="text/javascript">
+READTHEDOCS_DATA['page'] = "userguide/video"
+READTHEDOCS_DATA['source_suffix'] = ".rst"
+</script>
+
+
+
+<!-- end RTD <extrahead> -->
+<script async type="text/javascript" src="../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="vlc-user-documentation" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/userguide/video.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #4595BA" >
+          
+
+          
+            <a href="../index-2.html" class="icon icon-home"> VLC User Documentation
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="https://vlc-user-documentation.readthedocs.io/en/latest/search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../gettingstarted/index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">User Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="media.html">Media</a></li>
+<li class="toctree-l2"><a class="reference internal" href="playback.html">Playback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio.html">Audio</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Video</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#playing-a-video-track">Playing a Video Track</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#full-screen">Full Screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#snapshot">Snapshot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#zoom">Zoom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#aspect-ratio">Aspect Ratio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#crop">Crop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#deinterlace">Deinterlace</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="subtitles.html">Subtitles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hotkeys.html">Hotkeys</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../settings/index.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tipsandtricks/index.html">Tips &amp; Tricks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../addons/index.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support/index.html">Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary/index.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index-2.html">VLC User Documentation</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index-2.html">Docs</a> &raquo;</li>
+        
+          <li><a href="index.html">User Guides</a> &raquo;</li>
+        
+      <li>Video</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://gitlab.com/Didicodes/vlc-user-documentation/blob/master/userguide/video.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="video">
+<h1>Video<a class="headerlink" href="#video" title="Permalink to this headline">¶</a></h1>
+<p>You can play video files, video clips and other video media using the VLC media player. You can resize, change aspect ratio, crop videos, load subtitles, deinterlace, save snapshots, and convert videos to DirectX wallpaper.</p>
+<p>Video tracks of the .asf, .avi, .divx, .dv, .mxf, .ogg, .gm, .ps, .ts, .vob, and .wmv formats are supported.</p>
+<div class="section" id="playing-a-video-track">
+<h2>Playing a Video Track<a class="headerlink" href="#playing-a-video-track" title="Permalink to this headline">¶</a></h2>
+<p>There are two main ways to open and play a video track:</p>
+<ol class="arabic simple">
+<li><p>Select <span class="menuselection">Media ‣ Open File</span>.</p></li>
+</ol>
+<div class="figure align-center">
+<img alt="../_images/open_file.PNG" src="../_images/open_file.png" />
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Select a video track and double-click it or click the <span class="guilabel">Open</span> button to play the file.</p></li>
+</ol>
+<div class="figure align-center">
+<img alt="../_images/movie.PNG" src="../_images/movie.png" />
+</div>
+</div>
+<div class="section" id="full-screen">
+<h2>Full Screen<a class="headerlink" href="#full-screen" title="Permalink to this headline">¶</a></h2>
+<p>This option is useful if you want to watch the video in the full screen mode.</p>
+<ol class="arabic simple">
+<li><p>Select <span class="menuselection">Video ‣ Full Screen</span>. The video will then occupy the entire screen.</p></li>
+</ol>
+<div class="figure align-center">
+<img alt="../_images/fullscreen.png" src="../_images/fullscreen.png" />
+</div>
+<ol class="arabic simple" start="2">
+<li><p>To return to the original mode, press <kbd class="kbd docutils literal notranslate">Esc</kbd> on the keyboard or right-click the mouse and select the <span class="guilabel">Leave Full Screen</span> option. The video will then return to its original mode.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When you switch to full screen, the controls may appear for a short period of time. To restore the controls after they disappear, move the mouse or press any key on the keyboard.</p>
+</div>
+</div>
+<div class="section" id="snapshot">
+<h2>Snapshot<a class="headerlink" href="#snapshot" title="Permalink to this headline">¶</a></h2>
+<p>This option is useful if you want to capture a portion of the video as an image. To capture an image from the video, Click on <span class="menuselection">Video ‣ Take Snapshot</span>.</p>
+<p>The image is captured in the .png picture format and is saved in the <code class="file docutils literal notranslate"><span class="pre">My</span> <span class="pre">Pictures</span></code> folder by default (<code class="file docutils literal notranslate"><span class="pre">C:\Users\Username\Pictures</span></code>).</p>
+<div class="figure align-center">
+<img alt="../_images/snapshot1.PNG" src="../_images/snapshot1.png" />
+</div>
+</div>
+<div class="section" id="zoom">
+<h2>Zoom<a class="headerlink" href="#zoom" title="Permalink to this headline">¶</a></h2>
+<p>You can enlarge videos in different sizes. This option is useful if you want to change the size of a video track which is being played.
+The supported sizes are 1:4 Quarter, 1:2 Half, 1:1 Original (default) and 2:1 Double. To view a video in a particular dimension, select a dimension in <span class="menuselection">Video ‣ Zoom</span>.</p>
+<div class="figure align-center">
+<img alt="../_images/zoom.PNG" src="../_images/zoom.png" />
+</div>
+<p>The track is then resized based on the selected zoom ratio.</p>
+</div>
+<div class="section" id="aspect-ratio">
+<h2>Aspect Ratio<a class="headerlink" href="#aspect-ratio" title="Permalink to this headline">¶</a></h2>
+<p>Aspect ratio refers to the width of a picture in relation to its height. For example, the ratio 4:3 means four units wide to three units high. VLC provides a list of aspect ratio values which are Default, 1:1, 4:3, 16:9, 16:10, 2.21:1, 2.35:1, 2.39:1 and 5:4.</p>
+<p>To select an aspect ratio, select a value from <span class="menuselection">Video ‣ Aspect Ratio</span> menu. Then video is then adjusted based on the selected ratio.</p>
+<div class="figure align-center">
+<img alt="../_images/aspect_ratio.PNG" src="../_images/aspect_ratio.png" />
+</div>
+</div>
+<div class="section" id="crop">
+<h2>Crop<a class="headerlink" href="#crop" title="Permalink to this headline">¶</a></h2>
+<p>This option is helpful if you want to capture a small portion of a video as an image. This also helps crop the black bars of the top and bottom of a video.</p>
+<p>The cropping values that are supported are Default, 16:10, 16:9, 1.85:1, 2.21:1, 2.35:1, 2.39:1, 5:3, 4:3, 5:4, and 1:1.</p>
+<div class="figure align-center">
+<img alt="../_images/crop.PNG" src="../_images/crop.png" />
+</div>
+<p>To crop a video that is played, select a value from <span class="menuselection">Video ‣ Crop</span> menu. The video is then cropped based on the selected value.</p>
+</div>
+<div class="section" id="deinterlace">
+<h2>Deinterlace<a class="headerlink" href="#deinterlace" title="Permalink to this headline">¶</a></h2>
+<p>Deinterlace refers to a process where interlaced video signals are converted into non-interlaced signals.
+VLC provides the Discard, Blend, Mean, Bob, Linear, X, Yadif and Yadif (2x) deinterlacement modes.</p>
+<p>You can achieve deinterlace by following the steps below:</p>
+<ol class="arabic simple">
+<li><p>Select <span class="menuselection">Video ‣ Deinterlace</span> menu and choose the appropriate setting.</p></li>
+<li><p>To change the deinterlacement mode select <span class="menuselection">Video ‣ Deinterlace mode</span></p></li>
+<li><p>Select a mode and observe the change in the video being played.</p></li>
+</ol>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="subtitles.html" class="btn btn-neutral float-right" title="Subtitles" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="audio.html" class="btn btn-neutral float-left" title="Audio" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2019, Edidiong Asikpo
+      
+        <span class="commit">
+          Revision <code>6bc77f9e</code>.
+        </span>
+      
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+   
+
+</body>
+
+<!-- Mirrored from vlc-user-documentation.readthedocs.io/en/latest/userguide/video.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 08 Dec 2025 01:30:50 GMT -->
+</html>
